@@ -1402,7 +1402,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.11.29.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.11.29.2'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1732,15 +1732,16 @@ const dest=()=>CUR_BUS||MASTER||AC.destination;
 function schedule(key,offset,fn){cancelSched(key);if(!AC||offset<0)return;const bus=AC.createGain();bus.connect(MASTER||AC.destination);const r=reverb();if(r)bus.connect(r);
   CUR_BUS=bus;SOFF=offset;try{fn()}catch{}CUR_BUS=null;SOFF=0;SCH[key]={bus,at:AC.currentTime+offset,endAt:Date.now()+offset*1000}}
 function cancelSched(key){const x=SCH[key];if(x){try{x.bus.disconnect()}catch{}delete SCH[key]}}
-function endSound(key,fn,title,body){const x=SCH[key];if(x&&AC&&AC.currentTime>=x.at-.3){delete SCH[key]}else{cancelSched(key);fn()}
-  try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch{}notify(title,body)}
+function endSound(key,fn,title,body,later){const x=SCH[key];if(x&&AC&&AC.currentTime>=x.at-.3){delete SCH[key]}else{cancelSched(key);fn()}
+  if(later)return;endAlert(title,body)}
+function endAlert(title,body){try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch{}notify(title,body)}
 async function notify(title,body){if(!title||!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;
   try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body:body||'',tag:'rike-timer',renotify:true,icon:'icon-192.png'};if(reg&&reg.showNotification)reg.showNotification(title,o);else new Notification(title,o)}catch{}}
 let KA=null,KAOFF=null;
 function silentWav(){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
   for(let i=0;i<n;i++)b[44+i]=128;let s='';b.forEach(x=>s+=String.fromCharCode(x));return 'data:audio/wav;base64,'+btoa(s)}
-function kaRunning(){return P.running||MT.running||T.running||(['flow','yoga','hiit','rest'].includes(ST.k)&&ST.running)}
+function kaRunning(){return P.running||MT.running||mHold()||T.running||(['flow','yoga','hiit','rest'].includes(ST.k)&&ST.running)}
 function keepAlive(on){try{if(on){if(!KA){KA=new Audio(silentWav());KA.loop=true;KA.setAttribute('playsinline','');KA.volume=0;KA.muted=false;
       KA.addEventListener('pause',()=>{if(KA._self){KA._self=false;return}if(kaRunning())msPause()})}if(KA.paused)KA.play().catch(()=>{})}else if(KA&&!KA.paused){KA._self=true;KA.pause()}}catch{}}
 function kaHold(){try{if(KA&&!KA.paused){KA._self=true;KA.pause()}}catch{}} // 暫停時讓背景音也停，鎖定畫面才會顯示「已暫停」
@@ -2027,6 +2028,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 const WHATSNEW=[{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-11-29',lv:'fix',t:'靜心結束的通知和震動，也改到鈴聲後一分鐘才出現'},
  {d:'2026-11-29',lv:'minor',t:'靜心結束前先響兩聲木魚（節奏和開始一樣，每 6 秒一聲），再響引磬；鈴聲後一分鐘內不出現任何填寫提示，讓你先安靜坐一會兒'},
  {d:'2026-11-28',lv:'minor',t:'雁書回信改成像一封真正的長信：先接住你的心情，再從幾個不同的角度幫你轉念，給一兩個做得到的小方法，最後陪你一起；長度約是原本的三倍，不再列出書名出處'},
  {d:'2026-11-28',lv:'fix',t:'雁書更能分辨你在煩惱什麼（例如「和家人吵架」「要不要換工作」），並新增「想早點睡卻一直拖到很晚」這類煩惱的回信'},
@@ -4026,13 +4028,13 @@ function bell(n){if(!AC)return;try{const out=outNode();for(let i=0;i<n;i++){cons
   [[f0,.34,2.8],[f0*2,.12,1.8],[f0*3,.05,1.0]].forEach(([f,a,dur])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(out);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.01);g.gain.exponentialRampToValueAtTime(a*.4,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.05)})}}catch{}}
 // 結束：鈴聲前兩聲木魚（和開始一樣，每 6 秒一聲），第二聲後 6 秒響鈴
 function mEndSeq(){const wf=WF;smallWoodfish(2,6);WF=wf;SOFF+=MZ_END_WF;try{yinqing(1,0)}finally{SOFF-=MZ_END_WF}}
-const mHold=()=>((day(today()).j||{}).practice||[]).some(x=>x.hold&&x.hold>Date.now());
+function mHold(){return ((day(today()).j||{}).practice||[]).some(x=>x.hold&&x.hold>Date.now())}
 function mComplete(){
   const min=Math.round((MT.min*60-(MT.left??0))/60)||MT.min;
-  MT.running=false;MT.left=null;savMT();endSound('m',()=>yinqing(1,0),'靜心結束','慢慢睜開眼睛，回到這裡。');
+  MT.running=false;MT.left=null;savMT();endSound('m',()=>yinqing(1,0),'','',true);
   editDay(today(),d=>{d.j.practice=d.j.practice||[];d.j.practice.push({id:rid(),min:MT.min,method:MT.method,q:null,note:'',hold:Date.now()+MZ_HOLD,t:(()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())})()})});
   if(R==='journal'||R==='today'||R==='mind')render();
-  setTimeout(()=>{toast('靜心 '+MT.min+' 分鐘，已記錄');if(R==='journal'||R==='today'||R==='mind')render()},MZ_HOLD+300);
+  setTimeout(()=>{endAlert('靜心結束','這次練習已記錄。想寫的話，現在可以記下觀察。');toast('靜心 '+MT.min+' 分鐘，已記錄');syncSched();if(R==='journal'||R==='today'||R==='mind')render()},MZ_HOLD+300);
 }
 function emoGrid(k){
   const j=day(k).j||{},e=j.emo||{};

@@ -6,7 +6,7 @@ const ok=(cond,msg)=>{console.log((cond?'ok   ':'FAIL ')+msg);if(!cond)fail++};
 const c=await b.newContext(devices['iPhone 13']);
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   if(!localStorage.getItem('sd-mtimer'))localStorage.setItem('sd-mtimer',JSON.stringify({min:1,method:'感受呼吸',running:false,endAt:0,left:null}));
-  window.__st=[];const o=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){window.__st.push({d:Math.round(((t||0)-this.context.currentTime)*10)/10,f:this.frequency.value});return o.apply(this,arguments)};
+  window.__vib=0;try{navigator.vibrate=()=>{window.__vib++;return true}}catch{}window.__st=[];const o=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){window.__st.push({d:Math.round(((t||0)-this.context.currentTime)*10)/10,f:this.frequency.value});return o.apply(this,arguments)};
   const D=Date;window.__off=+(sessionStorage.getItem('__off')||0);class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+SP+'tmend.html#mind');await pg.waitForTimeout(700);
@@ -21,6 +21,7 @@ const jump=async s=>{await pg.evaluate(s=>{window.__off+=s*1000;sessionStorage.s
 await jump(61);
 const held=await pg.evaluate(()=>({rows:document.querySelectorAll('.prhold').length,inputs:document.querySelectorAll('[data-act=prQ]').length,hint:/點一筆可以展開/.test(document.querySelector('main').textContent)}));
 ok(held.rows===1&&held.inputs===0&&!held.hint,'鈴聲後一分鐘內：只列出這次練習，沒有填寫欄位和提示');
+ok(await pg.evaluate(()=>window.__vib)===0,'鈴聲時不震動（震動和通知延到一分鐘後）');
 await jump(62);await pg.reload();await pg.waitForTimeout(800);
 const after=await pg.evaluate(()=>({rows:document.querySelectorAll('.prhold').length,inputs:document.querySelectorAll('[data-act=prQ]').length}));
 ok(after.rows===0&&after.inputs>0,'一分鐘後：出現安住程度、觀察筆記等填寫欄位');

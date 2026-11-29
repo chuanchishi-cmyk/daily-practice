@@ -624,6 +624,7 @@ main .grid2+.setgrp{margin-top:26px}
 .prrow{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px}
 .prrow>summary{display:flex;gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
 .prrow>summary::-webkit-details-marker{display:none}
+.prrow.prhold{display:flex;gap:10px;align-items:center;padding:10px 12px}
 .prrow>summary .prn{font-weight:700;white-space:nowrap}
 .prrow>summary .prq{font-size:calc(12px * var(--fs,1))}
 .prrow>summary .grow{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1374,7 +1375,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.11.28.5'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.11.29.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1683,6 +1684,7 @@ setInterval(()=>tick(false),250);
 
 /* ---------- audio ---------- */
 let AC=null,MASTER=null,CUR_BUS=null,SOFF=0;const SCH={};
+const MZ_END_WF=12,MZ_HOLD=60000; // 靜心結束：鈴聲前 12 秒起兩聲木魚；鈴聲後一分鐘內不出現任何填寫提示
 function volPref(){const v=+lsGet('sd-vol',80);return v>=0&&v<=100?v:80}
 if(lsGet('sd-bg-v2',false)!==true){lsSet('sd-bg',true);lsSet('sd-bg-v2',true)}
 function bgPref(){return lsGet('sd-bg',true)!==false}
@@ -1743,10 +1745,10 @@ function syncSched(){
   const want={};
   if(P.running)want.p={end:P.endAt,fn:ring};
   if(T.running){const last=T.seg>=tPreset().segs.length-1;want.t={end:T.endAt,fn:ring}}
-  if(MT.running)want.m={end:MT.endAt,fn:()=>yinqing(1,0)};
+  if(MT.running){const pre=MT.min*60>MZ_END_WF+8&&MT.endAt-MZ_END_WF*1000>Date.now()+300;want.m=pre?{end:MT.endAt-MZ_END_WF*1000,fn:mEndSeq}:{end:MT.endAt,fn:()=>yinqing(1,0)}}
   if(T.running&&xwarnOn()){const tot=tSegSec();[300,60].forEach(th=>{if(tot>th+5&&T.endAt-th*1000>Date.now()+200)want['w'+th]={end:T.endAt-th*1000,fn:warnTone}})}
-  ['p','t','m','w300','w60'].forEach(k=>{const w=want[k],x=SCH[k];if(!w){if(x&&!(AC&&AC.currentTime>=x.at-.3))cancelSched(k);return}
-    if(AC&&(!x||Math.abs(x.endAt-w.end)>1500))schedule(k,(w.end-Date.now())/1000,w.fn)});
+  ['p','t','m','w300','w60'].forEach(k=>{const w=want[k],x=SCH[k];if(!w){if(x&&!(AC&&AC.currentTime>=x.at+(x.seq||0)-.3))cancelSched(k);return}
+    if(AC&&(!x||Math.abs(x.endAt-w.end)>1500)){schedule(k,(w.end-Date.now())/1000,w.fn);if(w.fn===mEndSeq&&SCH[k])SCH[k].seq=MZ_END_WF}});
   const any=kaRunning();
   // paused: keep the lock-screen controls for a few minutes so the timer can be resumed from there
   const tg=msTarget();
@@ -1998,6 +2000,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 const WHATSNEW=[{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-11-29',lv:'minor',t:'靜心結束前先響兩聲木魚（節奏和開始一樣，每 6 秒一聲），再響引磬；鈴聲後一分鐘內不出現任何填寫提示，讓你先安靜坐一會兒'},
  {d:'2026-11-28',lv:'minor',t:'雁書回信改成像一封真正的長信：先接住你的心情，再從幾個不同的角度幫你轉念，給一兩個做得到的小方法，最後陪你一起；長度約是原本的三倍，不再列出書名出處'},
  {d:'2026-11-28',lv:'fix',t:'雁書更能分辨你在煩惱什麼（例如「和家人吵架」「要不要換工作」），並新增「想早點睡卻一直拖到很晚」這類煩惱的回信'},
  {d:'2026-11-28',lv:'minor',t:'靜心書目新增阿姜查《寧靜的森林水池》、印達卡西亞多《慈心》、雷迪大師《觀禪手冊》，依狀況和練習方法分類放進回饋：慈心、默念標記、走路靜心多了詳細做法，昏沉、聲音、身體痛、期待、念頭、懷疑等也多了新的說法'},
@@ -3994,11 +3997,15 @@ async function syncNoise(){
   catch{}finally{NZBUSY=false}}
 function bell(n){if(!AC)return;try{const out=outNode();for(let i=0;i<n;i++){const t=T0()+.05+i*1.0,f0=i%2===0?784:659;
   [[f0,.34,2.8],[f0*2,.12,1.8],[f0*3,.05,1.0]].forEach(([f,a,dur])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(out);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.01);g.gain.exponentialRampToValueAtTime(a*.4,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.05)})}}catch{}}
+// 結束：鈴聲前兩聲木魚（和開始一樣，每 6 秒一聲），第二聲後 6 秒響鈴
+function mEndSeq(){const wf=WF;smallWoodfish(2,6);WF=wf;SOFF+=MZ_END_WF;try{yinqing(1,0)}finally{SOFF-=MZ_END_WF}}
+const mHold=()=>((day(today()).j||{}).practice||[]).some(x=>x.hold&&x.hold>Date.now());
 function mComplete(){
   const min=Math.round((MT.min*60-(MT.left??0))/60)||MT.min;
   MT.running=false;MT.left=null;savMT();endSound('m',()=>yinqing(1,0),'靜心結束','慢慢睜開眼睛，回到這裡。');
-  editDay(today(),d=>{d.j.practice=d.j.practice||[];d.j.practice.push({id:rid(),min:MT.min,method:MT.method,q:null,note:'',t:(()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())})()})});
-  toast('靜心 '+MT.min+' 分鐘，已記錄');if(R==='journal'||R==='today'||R==='mind')render();
+  editDay(today(),d=>{d.j.practice=d.j.practice||[];d.j.practice.push({id:rid(),min:MT.min,method:MT.method,q:null,note:'',hold:Date.now()+MZ_HOLD,t:(()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())})()})});
+  if(R==='journal'||R==='today'||R==='mind')render();
+  setTimeout(()=>{toast('靜心 '+MT.min+' 分鐘，已記錄');if(R==='journal'||R==='today'||R==='mind')render()},MZ_HOLD+300);
 }
 function emoGrid(k){
   const j=day(k).j||{},e=j.emo||{};
@@ -4035,7 +4042,7 @@ function practiceHTML(k){
     <div class="row" style="justify-content:center;margin-top:8px">${methodSelect('mMethod')}<button class="sec" data-act="mToggle">${playLbl(MT.running,'開始')}</button><button data-act="mReset">重設</button></div>
     <p class="muted" style="text-align:center;margin:8px 0 0">找一個舒服的姿勢，選好時間就開始。鐘聲響起時，輕輕回到呼吸；結束後會自動記下這次練習。</p></div>`:''}
   <h3>練習紀錄 <span class="muted">${tot} 分鐘</span></h3>
-  <div class="list">${ps.map(p=>`<div class="li" style="align-items:flex-start"><span class="num">${p.min}′</span><div class="grow"><div>${esc(p.method)}</div>
+  <div class="list">${ps.map(p=>p.hold&&p.hold>Date.now()?`<div class="li"><span class="num">${p.min}′</span><div class="grow">${esc(p.method)}</div></div>`:`<div class="li" style="align-items:flex-start"><span class="num">${p.min}′</span><div class="grow"><div>${esc(p.method)}</div>
     <div class="row" style="margin-top:4px"><span class="muted">安住程度</span><div class="mood">${[1,2,3,4,5].map(n=>`<button class="sm" data-act="prQ" data-k="${k}" data-id="${p.id}" data-n="${n}" aria-pressed="${p.q===n}">${n}</button>`).join('')}</div></div>
     <input type="text" id="prn${p.id}" data-in="prNote" data-k="${k}" data-id="${p.id}" value="${esc(p.note)}" placeholder="觀察到什麼（念頭、身體、聲音）" style="width:100%;margin-top:6px"></div><button class="ghost sm" data-act="prDel" data-k="${k}" data-id="${p.id}" aria-label="刪除">×</button></div>`).join('')||'<p class="empty">還沒有練習紀錄。</p>'}</div>
   <div class="row" style="margin-top:8px"><input id="prMin" type="number" min="1" value="10" aria-label="分鐘"><select id="prM" aria-label="方法">${medMethods().map(x=>`<option>${esc(x)}</option>`).join('')}</select><button class="sm" data-act="prAdd" data-k="${k}">補登練習</button></div>`;
@@ -4053,7 +4060,7 @@ function mindTimerHTML(){
   return `<div class="mclock-wrap" style="border:0;padding-bottom:0"><div class="mclock" id="mTime">--:--</div>
     <div class="row" style="justify-content:center">${minChips()}</div>
     <div class="row" style="justify-content:center;margin-top:8px">${methodSelect('mMethod')}<button class="sec" data-act="mToggle">${playLbl(MT.running,((day(today()).j||{}).practice||[]).length&&MT.left==null?'再靜心一次':'開始')}</button><button data-act="mReset">重設</button></div>
-    ${(()=>{const L=lastNext();return L&&!MT.running?`<p class="lastnext"><span class="muted">上次給自己的提醒</span>${esc(L.p.next.trim())}</p>`:''})()}<p class="muted" style="text-align:center;margin:8px 0 0">${(()=>{const n=((day(today()).j||{}).practice||[]).length;return n?`今天已經靜心 ${n} 次。想再坐一會兒，選好時間按「再靜心一次」，三聲木魚後開始。`:'找一個舒服的姿勢，選好時間就開始。三聲木魚後開始，一聲引磬結束，會自動記下這次練習。'})()}</p></div>`;
+    ${(()=>{const L=lastNext();return L&&!MT.running&&!mHold()?`<p class="lastnext"><span class="muted">上次給自己的提醒</span>${esc(L.p.next.trim())}</p>`:''})()}<p class="muted" style="text-align:center;margin:8px 0 0">${(()=>{const n=((day(today()).j||{}).practice||[]).length;return n?`今天已經靜心 ${n} 次。想再坐一會兒，選好時間按「再靜心一次」，三聲木魚後開始。`:'找一個舒服的姿勢，選好時間就開始。三聲木魚後開始，一聲引磬結束，會自動記下這次練習。'})()}</p></div>`;
 }
 function methodTally(){const o={};Object.keys(S.days).forEach(d=>((day(d).j||{}).practice||[]).forEach(x=>{const m=x.method||'其他';o[m]=o[m]||{n:0,min:0};o[m].n++;o[m].min+=+x.min||0}));return Object.entries(o).sort((a,b)=>b[1].n-a[1].n)}
 function tallyHTML(){const t=methodTally();if(!t.length)return '';return `<div class="mtally"><h3>各方法累計</h3><div class="chips">${t.map(([m,v])=>`<span class="chip">${esc(m)} <b>${v.n}</b> 次・${fmtMin(v.min)}</span>`).join('')}</div></div>`}
@@ -4375,8 +4382,9 @@ function mindRecordHTML(){
   const TL=tallyHTML();
   if(!ps.length)return `<p class="empty">今天還沒有靜心紀錄。完成一次練習後，這裡會出現今天的紀錄欄。</p>${L?`<p class="muted" style="margin:0">上一次：${fmtMD(L.d)}（週${wdName(L.d)}）${L.p.min} 分鐘・${esc(L.p.method)}${L.p.q?`・安住 ${L.p.q}`:''}</p>`:''}${TL}${add}`;
   const tot=ps.reduce((a,x)=>a+(+x.min||0),0);
-  return `<p class="mtoday"><b>今天 ${ps.length} 次・${tot} 分鐘</b><span class="muted">點一筆可以展開，寫下安住程度和觀察。</span></p>
-    <div class="prlist">${ps.map((x,i)=>({x,i})).reverse().map(({x,i},j)=>`<details class="prrow"${j===0?' open':''}><summary><span class="prn">第 ${i+1} 次</span><span class="num muted">${esc(x.t||'')}</span><span class="grow">${x.min} 分・${esc(x.method)}</span>${x.q?`<span class="pill good">安住 ${x.q}</span>`:'<span class="muted prq">未填</span>'}</summary>${practiceCard(k,x)}</details>`).join('')}</div>
+  const held=x=>x.hold&&x.hold>Date.now();
+  return `<p class="mtoday"><b>今天 ${ps.length} 次・${tot} 分鐘</b>${ps.some(held)?'':'<span class="muted">點一筆可以展開，寫下安住程度和觀察。</span>'}</p>
+    <div class="prlist">${ps.map((x,i)=>({x,i})).reverse().map(({x,i},j)=>held(x)?`<div class="prrow prhold"><span class="prn">第 ${i+1} 次</span><span class="num muted">${esc(x.t||'')}</span><span class="grow">${x.min} 分・${esc(x.method)}</span></div>`:`<details class="prrow"${j===0?' open':''}><summary><span class="prn">第 ${i+1} 次</span><span class="num muted">${esc(x.t||'')}</span><span class="grow">${x.min} 分・${esc(x.method)}</span>${x.q?`<span class="pill good">安住 ${x.q}</span>`:'<span class="muted prq">未填</span>'}</summary>${practiceCard(k,x)}</details>`).join('')}</div>
     <p class="muted" style="margin:8px 0 0">輸入後會自動儲存，也會整理到「統計」的靜心區。</p>${TL}${add}`;
 }
 function vMind(){

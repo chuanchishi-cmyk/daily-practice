@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js）
 ```
 
 ---
@@ -707,6 +707,11 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **AI 回信（claude.ai）**：提示改成 700–1000 字、解憂雜貨店式，可融合多本書與老師的觀點，不寫書名出處。
 - 回信下方不再顯示「依你信裡提到的主題整理，參考《…》」；AI 回信仍註明由 AI 書寫。
 - 測試：`tools/tests/letter-sleep.js`（≥ 450 字、不列出處、署名雁書）。
+
+## 36r. 靜心結束：木魚＋鈴聲，鈴後一分鐘再提示（2026-11-29）
+- 結束前 12 秒起響兩聲木魚（`smallWoodfish(2,6)`，和開始的三聲同樣每 6 秒一聲），第二聲後 6 秒響引磬（`mEndSeq`，用音訊時鐘排程，螢幕鎖定也會響）。剩不到 20 秒才開始、或從最後 12 秒內繼續時，只響鈴。最後 12 秒內暫停，還沒響的鈴聲會取消。
+- 鈴聲後一分鐘（`MZ_HOLD`）：練習照常記錄（`hold` 時間戳），但靜心頁、日記頁只列出「第 n 次・分鐘・方法」，不顯示安住程度、干擾、筆記、回饋按鈕，也不顯示「上次給自己的提醒」與「已記錄」的提示；一分鐘後才出現。
+- 測試：`tools/tests/med-end.js`。
 
 ## 37. 設計大方向（之後的文字、主題、插畫可參照，尚未全面套用）
 

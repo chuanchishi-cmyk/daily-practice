@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js）
 ```
 
 ---
@@ -712,6 +712,16 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 結束前 12 秒起響兩聲木魚（`smallWoodfish(2,6)`，和開始的三聲同樣每 6 秒一聲），第二聲後 6 秒響引磬（`mEndSeq`，用音訊時鐘排程，螢幕鎖定也會響）。剩不到 20 秒才開始、或從最後 12 秒內繼續時，只響鈴。最後 12 秒內暫停，還沒響的鈴聲會取消。
 - 鈴聲後一分鐘（`MZ_HOLD`）：練習照常記錄（`hold` 時間戳），但靜心頁、日記頁只列出「第 n 次・分鐘・方法」，不顯示安住程度、干擾、筆記、回饋按鈕，也不顯示「上次給自己的提醒」與「已記錄」的提示；一分鐘後才出現。鎖定畫面的通知與震動（`endAlert`）也一起延後；這一分鐘內背景靜音音訊繼續播放（`kaRunning` 含 `mHold()`），讓延後的通知在鎖定時也送得出去。
 - 測試：`tools/tests/med-end.js`。
+
+## 36s. 作息觀測・第一期：睡眠模式、收工、早上標籤、兩週小實驗（2026-11-30）
+不是新選單，而是接在現有的今日頁、睡眠卡、我的節奏、週報上，形成「看見 → 選一個小實驗 → 提醒 → 用自己的紀錄看效果」的循環。
+- **預定睡覺／起床時間**：`slpBed()`／`slpWake()` 用「我的節奏」算出來的作息（含調整 `rhAdj`）；沒做測驗時 23:30／07:30。
+- **收工卡**（今日頁，睡前 60 分鐘內；有晚上的實驗時 75 分鐘）：寫下明天的三件事（明天已有三件事就自動打勾）、手機放到房間外充電、燈光調暗，記在這一晚 `day(晚上).wind`。有計時器在跑時，剛好到睡前一小時會 toast＋通知一次（`slpTick`，每晚一次 `sd-slpnudge`）。
+- **睡眠模式（調暗）**：從預定睡覺時間到起床前一小時（最多 10 小時），每一頁都蓋一層半透明暗色（`body.sleepmode::after`），上方說明原因，提供「身體放鬆掃描」；0–5 點加一句「躺著超過二十分鐘睡不著，可以起來做點安靜的事」。「今晚不要調暗」只對這一晚有效（`sd-slpoff`）。
+- **早上標籤**：睡眠卡（記錄前、記錄後都可以點）多一排可複選的「昨晚」：入睡困難、半夜醒來、太早醒、睡前滑手機、晚上喝咖啡或茶、有運動、晚餐吃得晚，存在 `day(今天).slpT`。
+- **兩週小實驗**（我的節奏，睡眠圖下方，`cfg().slpExp={k,start}`）：固定起床時間、早 15 分鐘上床、睡前一小時收工、睡前一小時不滑手機、下午兩點後不喝咖啡、起床後曬太陽。依近 14 晚的紀錄推薦一個（起床變動 > 45 分 → 固定起床；平均 < 6.5 小時 → 早上床；常滑手機、喝咖啡、入睡困難 → 對應的實驗）。提醒時間：早上型（起床後到中午，記完睡眠後）、午後型（13:00–14:30）、晚上型（收工卡裡）。滿 14 天顯示結果：和前兩週比平均睡眠、起床時間變動、睡得如何、相關標籤的比例（各至少 4 晚才比較），可以「再試兩週」或「換一個」。週報在沒有實驗時會提一句可以選。
+- 測試：`tools/tests/sleep-mode.js`。
+- 第二期（之後）：睡眠和白天狀態（專注、安住、心情、運動）的對照。
 
 ## 37. 設計大方向（之後的文字、主題、插畫可參照，尚未全面套用）
 

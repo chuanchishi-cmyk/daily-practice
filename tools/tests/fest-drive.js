@@ -4,7 +4,7 @@ const {chromium,devices}=require('playwright');const fs=require('fs');const SP=r
 fs.writeFileSync(SP+'tfd.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));
 const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const open=async(at,seed,hash)=>{const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Taipei'});
-  await c.addInitScript(([at,seed])=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  await c.addInitScript(([at,seed])=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
     const D=Date,off=new D(at).getTime()-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}};window.Date=FD;
     if(seed&&!localStorage.getItem('studydesk-v1'))localStorage.setItem('studydesk-v1',JSON.stringify(seed))},[at,seed]);
   const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+SP+'tfd.html'+(hash||'#today'));await pg.waitForTimeout(700);return [c,pg]};

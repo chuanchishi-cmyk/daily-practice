@@ -6,7 +6,7 @@ const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Taipei'});
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   const D=Date;window.__off=new D((new URLSearchParams(location.search).get('t'))||'2026-11-27T10:00:00+08:00')-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
-  if(localStorage.getItem('studydesk-v1'))return;localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  if(localStorage.getItem('studydesk-v1'))return;localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
   localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{}},days:{},mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 const DB=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('studydesk-v1')));
@@ -40,7 +40,7 @@ db=await DB();ok(db.pages[pid].blocks.find(x=>x.type==='habit').days['2026-12-01
 // 全 App：休一天提醒接回來、隔好幾天從兩分鐘開始；統計與靜心的連續天數休一天不算斷
 {const c2=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Taipei'});
  await c2.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');const D=Date;window.__off=new D((new URLSearchParams(location.search).get('t'))||'2026-11-27T10:00:00+08:00')-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
-  if(localStorage.getItem('studydesk-v1'))return;localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  if(localStorage.getItem('studydesk-v1'))return;localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
   const ss=k=>({date:k,sessions:[{t:k+'T09:00:00+08:00',min:25,sub:'R'}],j:{practice:[{id:'m'+k,t:k+'T07:00:00+08:00',min:10}]}});
   const days={};['2026-11-22','2026-11-23','2026-11-25'].forEach(k=>days[k]=ss(k));
   localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{hidden:[]}},days,mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))});

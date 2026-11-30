@@ -7,7 +7,7 @@ const QF=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/quiz-v3.json')
 const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,timezoneId:'Asia/Taipei'});
 await c.addInitScript(QF=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   const D=Date,off=new D('2026-11-26T10:00:00+08:00')-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}};window.Date=FD;
-  if(localStorage.getItem('studydesk-v1'))return;localStorage.setItem('sd-first','"2026-09-01"');localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  if(localStorage.getItem('studydesk-v1'))return;localStorage.setItem('sd-first','"2026-09-01"');localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
   const ad=n=>{const d=new D('2026-11-26T12:00:00+08:00');d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};const S={meta:{main:{rhAdj:{sleep:120,wake:600,at:'2026-11-01'}}},days:{},mocks:{},mistakes:{},projects:{},reviews:{},quiz:{q1:QF},quotes:{},pnotes:{},pages:{}};
   for(let i=0;i<60;i++){const k=ad(i);S.days[k]={date:k,j:{},counts:{},slp:{bed:'02:00',wake:'10:00',q:3},sessions:[{t:new D(k+'T21:10:00+08:00').getTime(),min:50,sub:'T'}]}}
   localStorage.setItem('studydesk-v1',JSON.stringify(S))},QF);

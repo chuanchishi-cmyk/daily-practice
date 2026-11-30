@@ -7,7 +7,7 @@ const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTou
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   const D=Date;window.__off=new D('2026-11-23T10:00:00+08:00')-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
   if(localStorage.getItem('studydesk-v1'))return;
-  localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
   localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{hidden:[],optIn:{work:true},purposes:['work']}},days:{},mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+SP+'tnm.html#today');await pg.waitForTimeout(700);

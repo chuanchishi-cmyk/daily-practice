@@ -7,7 +7,7 @@ const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTou
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   const D=Date;window.__off=new D(sessionStorage.getItem('__t')||'2026-11-23T10:00:00+08:00')-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
   if(localStorage.getItem('studydesk-v1'))return;
-  localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
   localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{hidden:[],optIn:{},mkSubjects:[{id:'mkA',n:'數學',c:1},{id:'mkB',n:'英文',c:3}],todayWidgets:['due','sessions']}},days:{},mocks:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{},
     mistakes:{old1:{sub:'mkA',q:'舊卡：二次函數頂點',a:'配方',causes:['觀念'],created:'2026-11-20',stage:1,due:'2026-11-23',hist:[{d:'2026-11-21',ok:true}]},old2:{sub:'mkB',q:'舊卡：假設語氣',causes:['單字'],created:'2026-11-22',stage:0,due:'2026-11-23',hist:[]}}}))});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
@@ -77,7 +77,7 @@ await pg.screenshot({path:SP+'mistakes-v2.png'});
 await c2.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   const D=Date;window.__off=new D(sessionStorage.getItem('__t')||'2026-11-23T10:00:00+08:00')-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
   if(localStorage.getItem('studydesk-v1'))return;
-  localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes'},last:'',cur:null}));
+  localStorage.setItem('sd-tips',JSON.stringify({done:{'n-qn':'yes','n-work':'yes','n-sleep':'yes'},last:'',cur:null}));
   const M={};for(let i=1;i<=26;i++){M['c'+i]={sub:i%2?'mkA':'mkB',q:'卡 '+i+(i===5?'：分數的通分':''),causes:[i<=3?'粗心':'觀念'],src:i===7?'第 2 回模考・第 7 題':'',rule:i===9?'先畫數線':'',created:i<=3?'2026-11-21':'2026-10-01',stage:1,due:i<=10?'2026-11-20':'2026-11-23',hist:[]}}
   M.c3.due='2026-11-23';M.c3.created='2026-11-22';
   localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{hidden:[],optIn:{},mkSubjects:[{id:'mkA',n:'數學',c:1},{id:'mkB',n:'英文',c:3}],todayWidgets:['due'],timers:[{id:'t1',name:'數學限時',segs:[{n:'作答',s:60}]}]}},days:{'2026-11-23':{j:{park:[{id:'p1',t:'09:00',text:'三角函數的正負號又搞錯',done:false}]}}},mocks:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{},mistakes:M}))});

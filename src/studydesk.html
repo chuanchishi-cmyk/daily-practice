@@ -243,6 +243,9 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .ltsrc{margin:10px 0 0;font-size:calc(12px * var(--fs,1))}
 .ltrow{width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 2px}
 .slpcard{margin-bottom:14px}
+.impbox textarea{width:100%;margin-top:8px}.impsteps{padding-left:20px;margin:8px 0}.impsteps li{margin-bottom:8px}
+.impprev{max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px}.impprev h3{margin:10px 0 4px}
+.impit{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}.impit:last-child{border-bottom:0}.impit small{display:block}
 body.sleepmode::after{content:'';position:fixed;inset:0;background:rgba(12,9,6,.38);pointer-events:none;z-index:9000;transition:opacity 1s}
 .slpmode{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;background:var(--card)}
 .slpmode p{margin:0}.slpmode .row{margin-top:8px;gap:8px}
@@ -1327,9 +1330,10 @@ function dataCardHTML(){
       ${canShare&&!gd?'<button class="sec" data-act="shareBackup">存到雲端硬碟或傳給自己</button>':''}
       <button class="${canShare&&!gd?'':'sec'}" data-act="export">下載備份檔</button>
       ${canShare&&gd?'<button class="ghost sm" data-act="shareBackup">傳給自己</button>':''}
-      <label class="btn" for="impF" style="cursor:pointer">從備份還原</label><input id="impF" type="file" accept="application/json,.json" hidden data-ch="import"><span class="muted">${esc(impMsg)}</span>
+      <button class="sec" data-act="impOpen">從 Claude 匯入規劃</button><label class="btn" for="impF" style="cursor:pointer">從備份還原</label><input id="impF" type="file" accept="application/json,.json" hidden data-ch="import"><span class="muted">${esc(impMsg)}</span>
     </div>
     <p class="muted" style="margin:8px 0 0">${gd?'雲端已經有一份。備份檔是額外的保險，每月下載一次、存在 Google 以外的地方就好；不小心刪錯東西時，也可以用下面的自動快照救回來（同步會把刪除帶到每台裝置）。':(canShare?'「存到雲端硬碟」會打開分享選單，可以選 iCloud 雲碟、Google 雲端硬碟、LINE Keep 或 Email 寄給自己。':'備份檔是一個小小的 .json 檔，建議存到雲端硬碟或寄給自己。')+'換裝置時，在新裝置按「從備份還原」就能接著用。'}</p>
+    ${impHistHTML()}
     ${!cloud&&ss.length?`<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">自動快照（最近 ${ss.length} 天）</summary><p class="muted" style="margin:6px 0">每天第一次打開時，自動在這台裝置留一份快照。不小心刪錯東西時，可以回到某一天的狀態。（清除瀏覽資料時快照也會一起消失，所以仍要備份。）</p>
       <div class="list">${ss.map(x=>`<div class="li"><span class="num">${fmtMD(x.d)}</span><span class="grow muted">當天打開時的狀態・共 ${x.n} 天紀錄</span><button class="ghost sm" data-act="snapRestore" data-d="${x.d}">回到這天</button></div>`).join('')}</div></details>`:''}
   </section>`;
@@ -1381,7 +1385,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.11.30.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.01.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2007,6 +2011,9 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-01',lv:'minor',t:'新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）'},
+ {d:'2026-12-01',lv:'minor',t:'claude.ai 版的匯入，也可以直接貼一般文字的規劃，由 AI 整理成可以匯入的格式'},
+ {d:'2026-12-01',lv:'minor',t:'月曆可以顯示匯入的行程，工作上班頁的「行程」也會一起列出'},
  {d:'2026-11-30',lv:'major',t:'作息觀測：睡前一小時的收工卡、過了睡覺時間畫面自動調暗、早上記錄昨晚的情況，還能選一個兩週的睡眠小實驗'},
  {d:'2026-11-30',lv:'minor',t:'睡前一小時，今日頁出現「收工時間」：寫下明天三件事、手機放到房間外、燈光調暗，點一下就記下；有計時器在跑時也會提醒一次'},
  {d:'2026-11-30',lv:'minor',t:'過了你預定的睡覺時間（依「我的節奏」算出來的作息），畫面會自動調暗，並提供身體放鬆掃描；半夜打開時提醒睡不著可以先起來；可以按「今晚不要調暗」'},
@@ -2178,6 +2185,7 @@ function dayMarks(k){
   const t=[];
   cfg().exams.forEach(e=>{if(e.date===k)t.push({c:'ex',n:e.name})});
   Object.keys(S.projects).forEach(id=>{const p=proj(id);if(p.deadline===k&&!p.flex)t.push({c:'ex',n:p.name+' 截止'});if(p.next&&p.next.date===k)t.push({c:'ex',n:'會談：'+p.name});p.stages.forEach(st=>{if(st.end===k&&!stageDone(st))t.push({c:'ms',n:st.name+' 結束'});st.steps.forEach(x=>{if(x.due===k&&!x.done)t.push({c:'ms',n:x.t})})})});
+  (day(k).ev||[]).forEach(e=>t.push({c:'ev',n:(e.t?e.t+' ':'')+e.n}));
   return t;
 }
 // 月曆：格子只放日期、專注小圓點（越大越多）、重要日期／步驟／行程的小色點、節氣與節日名
@@ -2190,7 +2198,7 @@ function vCalendar(){
   if(gcOn()&&GC.key!==calM&&GC.state!=='loading')setTimeout(()=>gcLoad(false),0);
   const gce=k=>gcOn()&&GC.key===calM?(GC.events[k]||[]):[];
   const cells=days.map(k=>{const mn=mins(k),mk=dayMarks(k),ev=gce(k),sz=mn?Math.round(6+10*Math.min(1,mn/max)):0;
-    const dots=mk.filter(x=>x.c==='ex').slice(0,1).map(()=>'<i class="cdot cd-ex"></i>').join('')+mk.filter(x=>x.c==='ms').slice(0,1).map(()=>'<i class="cdot cd-ms"></i>').join('')+(ev.length?'<i class="cdot cd-gc"></i>':'');
+    const dots=mk.filter(x=>x.c==='ex').slice(0,1).map(()=>'<i class="cdot cd-ex"></i>').join('')+mk.filter(x=>x.c==='ms').slice(0,1).map(()=>'<i class="cdot cd-ms"></i>').join('')+(ev.length||mk.some(x=>x.c==='ev')?'<i class="cdot cd-gc"></i>':'');
     const tip=[mn?`專注 ${fmtMin(mn)}`:'',...mk.map(x=>x.n),...ev.map(e=>e.n),lab[k]||''].filter(Boolean).join('、');
     return `<button class="cell2${k.slice(0,7)!==calM?' out':''}${k===t?' today':''}${k===calSel?' sel':''}" data-act="calSel" data-k="${k}" aria-label="${fmtLong(k)}${tip?'：'+esc(tip):''}" title="${esc(tip)}">
       <span class="d">${parseD(k).getDate()}</span>${lab[k]?`<span class="clab">${lab[k]}</span>`:'<span class="clab"></span>'}
@@ -2198,12 +2206,12 @@ function vCalendar(){
   const mt=days.filter(k=>k.slice(0,7)===calM),tot=mt.reduce((a,k)=>a+mins(k),0),act=mt.filter(k=>mins(k)>0).length;
   let t3=0,t3d=0;mt.forEach(k=>{const tp=(((day(k).j||{}).top3)||[]).filter(x=>x&&x.t);t3+=tp.length;t3d+=tp.filter(x=>x.done).length});
   return `<header class="ph"><div><p class="eyebrow">月曆</p><h1 class="calh"><button class="ghost calarr" data-act="calNav" data-d="-1" aria-label="上個月">‹</button>${y} 年 ${m} 月<button class="ghost calarr" data-act="calNav" data-d="1" aria-label="下個月">›</button></h1></div>
-    <div class="row">${calM!==t.slice(0,7)||calSel!==t?'<button class="sm" data-act="calNav" data-d="0">回到今天</button>':''}</div></header>
+    <div class="row">${calM!==t.slice(0,7)||calSel!==t?'<button class="sm" data-act="calNav" data-d="0">回到今天</button>':''}<button class="ghost sm" data-act="impOpen">從 Claude 匯入</button></div></header>
   ${gcBar()}
   <p class="calsum">本月 <b>${act}</b> 天有專注・共 <b>${fmtMin(tot)}</b>${t3?`・三件事完成 <b>${Math.round(t3d/t3*100)}%</b>`:''}</p>
   <div class="gridA"><section class="card calcard">
     <div class="cal">${WD.map(w=>`<div class="hd">${w}</div>`).join('')}${cells}</div>
-    <div class="legend callegend"><span><i class="cfocus" style="width:9px;height:9px"></i>專注（越大越多）</span><span><i class="cdot cd-ex"></i>重要日期</span><span><i class="cdot cd-ms"></i>計畫步驟</span>${gcOn()?'<span><i class="cdot cd-gc"></i>Google 日曆</span>':''}</div>
+    <div class="legend callegend"><span><i class="cfocus" style="width:9px;height:9px"></i>專注（越大越多）</span><span><i class="cdot cd-ex"></i>重要日期</span><span><i class="cdot cd-ms"></i>計畫步驟</span><span><i class="cdot cd-gc"></i>${gcOn()?'行程、Google 日曆':'行程'}</span></div>
   </section>
   <aside class="card">${dayDetail(calSel)}</aside></div>`;
 }
@@ -2214,7 +2222,8 @@ function dayDetail(k){
   const ov=[ss.length?`番茄 ${ss.length} 個・${fmtMin(ss.reduce((a,s)=>a+(+s.min||0),0))}`:'',ts.L.length?`${exL('timer')} ${ts.sets} 組・${fmtMin(ts.min)}`:'',pm?`靜心 ${pm} 分`:'',sp.length?`運動 ${sp.length} 次`:'',tp.length?`三件事 ${tp.filter(x=>x.done).length}/${tp.length}`:''].filter(Boolean);
   return `<h2>${fmtMD(k)}（週${wdName(k)}）${lab?` <span class="pill mut">${lab}</span>`:''}</h2>
   <p class="dayov">${ov.length?ov.map(x=>`<span>${x}</span>`).join(''):'<span class="muted">這天還沒有紀錄。</span>'}</p>
-  ${mk.length?`<div class="chips" style="margin-bottom:10px">${mk.map(x=>`<span class="chip${x.c==='ex'?' hot':''}">${esc(x.n)}</span>`).join('')}</div>`:''}
+  ${(d.ev||[]).length?`<h3 style="margin-top:0">行程</h3><div class="list" style="margin-bottom:10px">${d.ev.slice().sort((a,b)=>(a.t||'')<(b.t||'')?-1:1).map(e=>`<div class="li"><span class="dot" style="background:var(--c3)"></span><span class="num muted">${esc(e.t||'全天')}${e.end?'–'+esc(e.end):''}</span><span class="grow">${esc(e.n)}</span><button class="ghost sm" data-act="evDel" data-k="${k}" data-id="${e.id}" aria-label="刪除這個行程">×</button></div>`).join('')}</div>`:''}
+  ${mk.filter(x=>x.c!=='ev').length?`<div class="chips" style="margin-bottom:10px">${mk.filter(x=>x.c!=='ev').map(x=>`<span class="chip${x.c==='ex'?' hot':''}">${esc(x.n)}</span>`).join('')}</div>`:''}
   ${gcOn()&&GC.key===calM&&(GC.events[k]||[]).length?`<h3 style="margin-top:0">Google 日曆</h3><div class="list" style="margin-bottom:10px">${GC.events[k].map(e=>`<div class="li"><span class="dot" style="background:var(--c3)"></span><span class="num muted">${e.t||'全天'}</span><span class="grow">${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.n)}</a>`:esc(e.n)}</span></div>`).join('')}</div>`:''}
   ${sessionsHTML(k)}
   <div style="margin:8px 0 4px"><button class="sm" data-act="manual" data-k="${k}">補登這天</button> <a class="btn sm" href="#journal" data-act="toJournal" data-k="${k}">寫這天的日記</a> ${isOn('stats')?`<a class="btn sm" href="#stats" data-act="go" data-to="stats" data-m="week" data-k="${k}">看這週統計</a>`:''}</div>
@@ -4762,7 +4771,7 @@ function careHTML(){const c=careOf(today()),goal=+cfg().waterGoal||8,sit=sitMin(
     ${sit>=50?`<p class="banner" style="margin:0 0 10px">已經坐著專注了 ${sit} 分鐘，起來走走吧。</p>`:''}
     <div class="caregrid">${CARE.map(([k,n,d,ic])=>`<button class="caretile${CARE_T&&k==='eye'?' on':''}" data-act="care" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${n}</b><span>${CARE_T&&k==='eye'?`看遠方… <b id="careT">${Math.ceil((CARE_T.end-Date.now())/1000)}</b> 秒`:d}</span><i class="num">${k==='water'?`${c.water} / ${goal} 杯`:`今天 ${c[k]} 次`}</i></button>`).join('')}</div>
     <p class="muted" style="margin:8px 0 0;font-size:calc(12px * var(--fs,1))">護眼：每專注 20 分鐘，看 6 公尺外 20 秒（20-20-20）。番茄鐘休息時，今日頁的計時下方也會提示一件。</p></section>`}
-function vWork(){if(gcOn()&&calM===today().slice(0,7)&&GC.key!==calM&&GC.state!=='loading')setTimeout(()=>{Promise.resolve(gcLoad(false)).then(()=>{if(R==='work')render()}).catch(()=>{})},0);const k=today(),ss=day(k).sessions||[],mins=ss.reduce((a,x)=>a+(+x.min||0),0)+testSum([k]).min,tp=((day(k).j||{}).top3||[]).filter(x=>x&&x.t),ev=gcOn()&&GC.events&&GC.events[k]||null;
+function vWork(){if(gcOn()&&calM===today().slice(0,7)&&GC.key!==calM&&GC.state!=='loading')setTimeout(()=>{Promise.resolve(gcLoad(false)).then(()=>{if(R==='work')render()}).catch(()=>{})},0);const k=today(),ss=day(k).sessions||[],mins=ss.reduce((a,x)=>a+(+x.min||0),0)+testSum([k]).min,tp=((day(k).j||{}).top3||[]).filter(x=>x&&x.t),ev=(()=>{const g=gcOn()&&GC.events&&GC.events[k]||null,l=(day(k).ev||[]).map(e=>({t:e.t,n:e.n}));return g||l.length?(g||[]).concat(l).sort((a,b)=>(a.t||'')<(b.t||'')?-1:1):null})();
   const meets=isOn('plan')?Object.keys(S.projects||{}).map(id=>({id,p:proj(id)})).filter(x=>x.p.next&&x.p.next.date&&x.p.next.date>=k&&diffDays(k,x.p.next.date)<=7).sort((a,b)=>(a.p.next.date+(a.p.next.time||''))<(b.p.next.date+(b.p.next.time||''))?-1:1):[];
   return `<header class="ph"><div><p class="eyebrow">${fmtLong(k)}</p><h1>工作上班</h1></div><div class="chips"><span class="chip">今天專注 <b>${fmtMin(mins)}</b></span>${(()=>{const c=parkOf(k,'work').filter(x=>x.callMin);return c.length?`<span class="chip">通話 <b>${c.length}</b> 通・${c.reduce((a,x)=>a+x.callMin,0)} 分</span>`:''})()}</div></header>
   ${JSON.stringify(cfg().subjects.map(x=>x.name))===JSON.stringify(DEF.subjects.map(x=>x.name))?`<div class="banner row sb" style="margin-bottom:12px"><span>紀錄標籤還是讀書用的（論文、閱讀…）。要換成上班用的「專案、會議、信件與聯絡、學習成長」嗎？以前的紀錄不受影響。</span><button class="sm" data-act="wkTags">換成上班用的</button></div>`:''}
@@ -5448,8 +5457,8 @@ Object.assign(A,{
 
 /* ---------- 作息觀測・第一期：睡眠模式（調暗）、收工、早上標籤、兩週小實驗 ---------- */
 // 預定睡覺／起床時間：用「我的節奏」算出來的作息（有調整就用調整後的），沒做測驗時用 23:30／07:30
-function slpBed(){const R=myRhythm();return R&&R.sleep!=null?R.sleep:1410}
-function slpWake(){const R=myRhythm();return R&&R.wake!=null?R.wake:450}
+function slpBed(){const R=myRhythm(),a=cfg().rhAdj||{};return R&&R.sleep!=null?R.sleep:a.sleep!=null?a.sleep:1410}
+function slpWake(){const R=myRhythm(),a=cfg().rhAdj||{};return R&&R.wake!=null?R.wake:a.wake!=null?a.wake:450}
 function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes()}
 function toBed(){return ((slpBed()-nowMin())%1440+1440)%1440}
 function slpNightKey(){return new Date().getHours()<12?addDays(today(),-1):today()} // 這一晚屬於哪一天的晚上
@@ -5512,6 +5521,94 @@ Object.assign(A,{
   slpExpGo:el=>{editCfg(c=>{c.slpExp={k:el.dataset.k,start:today()}});toast('好，這兩週就試試看。');render()},
   slpExpStop:()=>{editCfg(c=>{delete c.slpExp});render()},
 });
+
+/* ---------- 從 Claude 匯入：行程、三件事、計畫、目標日、作息設定、睡眠紀錄、筆記 ---------- */
+// 只新增或更新單一項目，不刪資料；每一批都有 imp 記號，可以整批復原（快照存在 sd-imp）
+const IMP_PROMPT=`請把我們剛才討論的規劃，整理成「日課」可以匯入的 JSON，只輸出一個 \`\`\`json 程式碼區塊，格式如下（用不到的欄位整個省略；日期用 YYYY-MM-DD，時間用 24 小時制 HH:MM）：
+{
+  "rike": 1,
+  "events": [{"date": "2026-12-05", "time": "09:00", "end": "10:30", "title": "行程名稱"}],
+  "top3": [{"date": "2026-12-02", "items": ["最重要的事 1", "最重要的事 2", "最重要的事 3"]}],
+  "projects": [{"name": "計畫名稱", "deadline": "2027-03-01", "stages": [{"name": "階段名稱", "start": "2026-12-01", "end": "2026-12-31", "steps": [{"title": "步驟", "due": "2026-12-10"}]}]}],
+  "goals": [{"name": "考試或目標名稱", "date": "2027-01-20"}],
+  "rhythm": {"sleep": "23:30", "wake": "07:00", "peak": "09:00"},
+  "sleep": [{"date": "起床那天的日期", "bed": "23:40", "wake": "07:10", "quality": 4}],
+  "notes": [{"date": "2026-12-01", "text": "觀察心得或規劃說明"}]
+}
+說明：events 是有日期的行程；top3 是某天最重要的三件事（最多三件）；projects 是有階段與步驟的計畫；goals 是考試或目標日；rhythm 是建議的作息（幾點睡、幾點起、精神最好的時段開始時間）；sleep 是過去的睡眠紀錄（quality 1–5）；notes 是想留下的心得。`;
+const IMP_KEYS=['events','top3','projects','goals','rhythm','sleep','notes'];
+let IMPV=null,impBusy=false,impErr='';
+const impD=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?String(v):'';
+const impT=v=>{const m=/^(\d{1,2})[:：](\d{2})/.exec(String(v||'').trim());return m&&+m[1]<24&&+m[2]<60?pad(+m[1])+':'+m[2]:''};
+const impS=(v,n)=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,n||200);
+function impParse(text){text=String(text||'');const m=/```(?:json)?\s*([\s\S]*?)```/.exec(text);let body=m?m[1]:text;const a=body.indexOf('{'),b=body.lastIndexOf('}');if(a<0||b<a)return null;
+  try{const o=JSON.parse(body.slice(a,b+1));return o&&typeof o==='object'&&IMP_KEYS.some(k=>o[k])?o:null}catch{return null}}
+// 把解析結果整理成一筆一筆可勾選的項目
+function impItems(o){const L=[],add=(k,label,data,warn)=>L.push({id:L.length,k,label,data,warn:warn||'',on:true});
+  (Array.isArray(o.events)?o.events:[]).forEach(e=>{const d=impD(e.date),t=impT(e.time),n=impS(e.title||e.name,120);if(!d||!n)return;const dup=(day(d).ev||[]).some(x=>x.n===n&&(x.t||'')===t);add('events',`${fmtMD(d)}${t?' '+t:''}${impT(e.end)?'–'+impT(e.end):''}　${n}`,{d,t,end:impT(e.end),n},dup?'已經有同樣的行程，會略過':'')});
+  (Array.isArray(o.top3)?o.top3:[]).forEach(e=>{const d=impD(e.date),its=(Array.isArray(e.items)?e.items:[]).map(x=>impS(typeof x==='string'?x:x&&(x.title||x.t),120)).filter(Boolean).slice(0,3);if(!d||!its.length)return;
+    const cur=(((day(d).j||{}).top3)||[]).filter(x=>x&&x.t),free=3-cur.length;add('top3',`${fmtMD(d)} 三件事：${its.join('、')}`,{d,its},free<its.length?`這天已經寫了 ${cur.length} 件，只會補上 ${Math.max(0,free)} 件`:'')});
+  (Array.isArray(o.projects)?o.projects:[]).forEach(p=>{const n=impS(p.name,60);if(!n)return;const ex=Object.keys(S.projects).find(id=>proj(id).name===n),st=(Array.isArray(p.stages)?p.stages:[]),ns=st.reduce((a,x)=>a+((x.steps||[]).length),0)+((p.steps||[]).length||0);
+    add('projects',`計畫「${n}」${impD(p.deadline)?'・截止 '+fmtMD(impD(p.deadline)):''}・${st.length} 個階段、${ns} 個步驟`,p,ex?'已經有同名的計畫，會把新的階段和步驟併進去':'')});
+  (Array.isArray(o.goals)?o.goals:[]).forEach(g=>{const n=impS(g.name,60),d=impD(g.date);if(!n||!d)return;const ex=(cfg().exams||[]).find(x=>x.name===n);add('goals',`目標日「${n}」：${d}`,{n,d},ex&&ex.date&&ex.date!==d?`原本是 ${ex.date}，會改成新的日期`:'')});
+  if(o.rhythm&&typeof o.rhythm==='object'){const r=o.rhythm,sl=impT(r.sleep),wk=impT(r.wake),pk=impT(r.peak);if(sl||wk||pk)add('rhythm',`作息設定：${[sl&&'睡 '+sl,wk&&'起 '+wk,pk&&'高峰從 '+pk].filter(Boolean).join('、')}`,{sl,wk,pk},'會調整「我的節奏」，之後可以在我的節奏改回測驗結果')}
+  (Array.isArray(o.sleep)?o.sleep:[]).forEach(x=>{const d=impD(x.date),b=impT(x.bed),w=impT(x.wake),q=Math.max(0,Math.min(5,Math.round(+x.quality||0)));if(!d||!b||!w)return;add('sleep',`${fmtMD(d)} 早上：${b} 睡、${w} 起${q?'・'+q+' 分':''}`,{d,b,w,q},day(d).slp?'這天已有睡眠紀錄，會被取代':'')});
+  (Array.isArray(o.notes)?o.notes:[]).forEach(x=>{const d=impD(x.date)||today(),t=impS(x.text,1000);if(!t)return;add('notes',`${fmtMD(d)} 筆記：${t.slice(0,40)}${t.length>40?'…':''}`,{d,t})});
+  return L}
+const IMP_LAB={events:'行程',top3:'三件事',projects:'計畫',goals:'目標日',rhythm:'作息設定',sleep:'睡眠紀錄',notes:'筆記'};
+function impBody(){const v=IMPV;
+  if(!v)return `<h2 id="impT">從 Claude 匯入</h2><p class="muted" style="margin-top:0">把在 Claude 對話裡整理好的規劃，直接放進日課：行程、每天的三件事、計畫、目標日、作息設定、睡眠紀錄和筆記。</p>
+    <ol class="impsteps"><li>在 Claude 的對話裡貼上這段說明，請它整理成日課的格式。<div class="row" style="margin-top:6px"><button class="sm sec" data-act="impCopy">複製給 Claude 的說明</button></div></li><li>把 Claude 的回覆整段貼到下面${STANDALONE?'':'；也可以直接貼一般的文字，例如「12/5 前交報告初稿，每天 9–11 點寫論文」，由 AI 幫你整理'}。</li></ol>
+    <textarea id="impIn" rows="7" placeholder="${STANDALONE?'貼上 Claude 整理好的回覆（含 ```json 區塊）':'貼上 Claude 整理好的回覆，或一般文字的規劃'}"></textarea>
+    ${impErr?`<p class="warn" style="margin:8px 0 0">${esc(impErr)}</p>`:''}
+    <div class="row sb" style="margin-top:12px"><button class="ghost" data-act="close">取消</button><button class="pri" data-act="impGo"${impBusy?' disabled':''}>${impBusy?'AI 整理中…':'預覽'}</button></div>`;
+  const groups=IMP_KEYS.filter(k=>v.some(x=>x.k===k));
+  return `<h2 id="impT">確認要匯入的內容</h2><p class="muted" style="margin-top:0">取消勾選就不會匯入。只會新增或更新，不會刪除任何資料；匯入後也可以整批復原。</p>
+    <div class="impprev">${groups.map(k=>`<h3>${IMP_LAB[k]}</h3>${v.filter(x=>x.k===k).map(x=>`<label class="impit"><input type="checkbox" data-ch="impTog" data-i="${x.id}"${x.on?' checked':''}><span class="grow">${esc(x.label)}${x.warn?`<small class="muted">${esc(x.warn)}</small>`:''}</span></label>`).join('')}`).join('')}</div>
+    <div class="row sb" style="margin-top:12px"><button class="ghost" data-act="impBack">上一步</button><button class="pri" data-act="impApply">匯入 ${v.filter(x=>x.on).length} 項</button></div>`}
+function impOpen(){IMPV=null;impErr='';$('#modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="impT"><div class="box impbox">${impBody()}</div></div>`}
+function impRefresh(){const b=document.querySelector('#modal .impbox');if(b)b.innerHTML=impBody()}
+async function impAI(text){let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch{}if(!sample)return null;
+  try{const res=await sample(`今天是 ${today()}（週${wdName(today())}）。以下是使用者寫的規劃或作息觀察，請整理成 JSON。\n\n${IMP_PROMPT}\n\n若文字裡的日期沒有寫年份，取今天之後最近的那一天；「每天」「每週一」這類重複的安排，展開成接下來兩週的 events。不確定的內容就省略，不要自己編。\n\n使用者的文字：\n${text.slice(0,8000)}`,{modelTier:'default'});return impParse(res&&res.text)}catch{return null}}
+function impApply(){const v=(IMPV||[]).filter(x=>x.on);if(!v.length)return toast('沒有勾選要匯入的項目');const bid='imp'+Date.now().toString(36),snap={days:[],projects:[],slp:{},exams:{},rh:undefined};let n=0;
+  const keepDay=d=>{if(!snap.days.includes(d))snap.days.push(d)},keepProj=id=>{if(!snap.projects.includes(id))snap.projects.push(id)};
+  v.forEach(({k,data:x,warn})=>{
+    if(k==='events'){if(warn)return;keepDay(x.d);editDay(x.d,d=>{d.ev=(d.ev||[]).concat([{id:rid(),t:x.t,end:x.end,n:x.n,imp:bid}])});n++}
+    if(k==='top3'){keepDay(x.d);editDay(x.d,d=>{const t=d.j.top3=d.j.top3||[];x.its.forEach(it=>{const i=[0,1,2].find(i=>!(t[i]&&t[i].t));if(i!==undefined){t[i]={t:it,done:false,imp:bid};if(x.d>today())t[i].pre=1}})});n++}
+    if(k==='projects'){const name=impS(x.name,60),dl=impD(x.deadline),stIn=(Array.isArray(x.stages)&&x.stages.length?x.stages:[{name:'進行中',steps:x.steps||[]}]);
+      const mkSteps=a=>(Array.isArray(a)?a:[]).map(s=>({id:rid(),t:impS(typeof s==='string'?s:s&&(s.title||s.t),120),done:false,due:impD(s&&s.due),imp:bid})).filter(s=>s.t);
+      const id0=Object.keys(S.projects).find(id=>proj(id).name===name);
+      if(id0){keepProj(id0);const p=clone(proj(id0));if(dl&&!p.deadline)p.deadline=dl;stIn.forEach(si=>{const sn=impS(si.name,60)||'進行中',st=p.stages.find(z=>z.name===sn);const steps=mkSteps(si.steps);
+          if(st){steps.forEach(s=>{if(!st.steps.some(z=>z.t===s.t))st.steps.push(s)});if(!st.end&&impD(si.end))st.end=impD(si.end);if(!st.start&&impD(si.start))st.start=impD(si.start)}
+          else p.stages.push({id:rid(),name:sn,start:impD(si.start),end:impD(si.end),status:'',note:'',steps,imp:bid})});save('projects',id0,p)}
+      else{const id=rid();keepProj(id);save('projects',id,{flex:!dl,name,type:'other',method:'',deadline:dl,typeName:'',methodName:'',created:today(),imp:bid,stages:stIn.map(si=>({id:rid(),name:impS(si.name,60)||'進行中',start:impD(si.start),end:impD(si.end),status:'',note:'',steps:mkSteps(si.steps)})),meetings:[],wins:[],prep:[],next:null})}n++}
+    if(k==='goals'){editCfg(c=>{c.exams=c.exams||[];const e=c.exams.find(z=>z.name===x.n);if(e){if(!(e.id in snap.exams))snap.exams[e.id]=e.date||'';e.date=x.d}else c.exams.push({id:rid(),name:x.n,date:x.d,imp:bid})});n++}
+    if(k==='rhythm'){if(snap.rh===undefined)snap.rh=cfg().rhAdj?clone(cfg().rhAdj):null;editCfg(c=>{const o=Object.assign({},c.rhAdj||{});if(x.sl)o.sleep=hm2m(x.sl);if(x.wk)o.wake=hm2m(x.wk);if(x.pk){const b=blOfHour(+x.pk.slice(0,2));if(b)o.peak=b}o.at=today();o.imp=bid;c.rhAdj=o});n++}
+    if(k==='sleep'){keepDay(x.d);if(!(x.d in snap.slp))snap.slp[x.d]=day(x.d).slp?clone(day(x.d).slp):null;editDay(x.d,d=>{d.slp=Object.assign({bed:x.b,wake:x.w},x.q?{q:x.q}:{},{imp:bid});const du=slpDur(d.slp);if(du&&d.j.sleep==null)d.j.sleep=Math.round(du/30)/2});n++}
+    if(k==='notes'){keepDay(x.d);editDay(x.d,d=>{d.j.park=d.j.park||[];d.j.park.push({id:rid(),t:'00:00',text:x.t,kind:'想法',done:false,imp:bid})});n++}});
+  const H=lsGet('sd-imp',[])||[];H.unshift({id:bid,at:new Date().toISOString(),n,snap});try{lsSet('sd-imp',H.slice(0,3))}catch{try{lsSet('sd-imp',H.slice(0,1))}catch{}}
+  closeModal();toast(`已匯入 ${n} 項`);render()}
+// 復原：只拿掉這次匯入加進來的項目（行程、三件事、筆記、計畫的階段與步驟、目標），被取代的睡眠紀錄、目標日期與作息設定改回匯入前；匯入後自己記的東西不受影響
+function impUndo(id){const H=lsGet('sd-imp',[])||[],h=H.find(x=>x.id===id);if(!h)return;const sn=h.snap||{};
+  (sn.days||[]).forEach(k=>{if(!S.days[k])return;const d=clone(day(k));if(d.ev)d.ev=d.ev.filter(x=>x.imp!==id);if(d.j){if(d.j.top3)d.j.top3=d.j.top3.map(x=>x&&x.imp===id?null:x);if(d.j.park)d.j.park=d.j.park.filter(x=>x.imp!==id)}
+    if(d.slp&&d.slp.imp===id){const p=(sn.slp||{})[k];if(p)d.slp=p;else delete d.slp}save('days',k,d)});
+  (sn.projects||[]).forEach(pid=>{if(!S.projects[pid])return;const p=clone(proj(pid));if(p.imp===id)return remove('projects',pid);p.stages=p.stages.filter(st=>st.imp!==id).map(st=>Object.assign(st,{steps:st.steps.filter(x=>x.imp!==id)}));save('projects',pid,p)});
+  editCfg(c=>{c.exams=(c.exams||[]).filter(e=>e.imp!==id);Object.entries(sn.exams||{}).forEach(([eid,dt])=>{const e=c.exams.find(z=>z.id===eid);if(e)e.date=dt});if(sn.rh!==undefined&&c.rhAdj&&c.rhAdj.imp===id){if(sn.rh)c.rhAdj=sn.rh;else delete c.rhAdj}});
+  lsSet('sd-imp',H.filter(x=>x.id!==id));toast('已復原這次匯入');render()}
+function impHistHTML(){const H=lsGet('sd-imp',[])||[];if(!H.length)return '';return `<div class="list" style="margin-top:8px">${H.map(h=>`<div class="li"><span class="grow muted">${fmtMD(h.at.slice(0,10))} ${h.at.slice(11,16)} 從 Claude 匯入 ${h.n} 項</span><button class="ghost sm" data-act="impUndo" data-id="${h.id}">復原這次匯入</button></div>`).join('')}</div>`}
+Object.assign(A,{
+  evDel:el=>{editDay(el.dataset.k,d=>{d.ev=(d.ev||[]).filter(x=>x.id!==el.dataset.id)});render()},
+  impOpen:()=>impOpen(),
+  impCopy:async()=>{try{await navigator.clipboard.writeText(IMP_PROMPT);toast('已複製，貼到 Claude 的對話裡')}catch{toast('這裡無法複製，請手動選取')}},
+  impGo:async()=>{const t=($('#impIn')||{}).value||'';if(!t.trim()){impErr='先貼上內容';return impRefresh()}impErr='';let o=impParse(t);
+    if(!o&&!STANDALONE){impBusy=true;impRefresh();const keep=t;o=await impAI(t);impBusy=false;if(!o){impErr='AI 沒辦法整理這段文字，可以寫得更具體一點（日期、時間、事項），或請 Claude 用說明裡的格式整理。';impRefresh();const i=$('#impIn');if(i)i.value=keep;return}}
+    if(!o){impErr='找不到可以匯入的資料。請確認貼上的是 Claude 依說明整理出的 JSON（```json 區塊）。';impRefresh();const i=$('#impIn');if(i)i.value=t;return}
+    const L=impItems(o);if(!L.length){impErr='資料裡沒有可以匯入的項目（日期要寫成 YYYY-MM-DD）。';impRefresh();const i=$('#impIn');if(i)i.value=t;return}IMPV=L;impRefresh()},
+  impBack:()=>{IMPV=null;impRefresh()},
+  impApply:()=>impApply(),
+  impUndo:el=>impUndo(el.dataset.id),
+});
+Object.assign(C,{impTog:el=>{const x=(IMPV||[]).find(z=>z.id===+el.dataset.i);if(x)x.on=el.checked;const b=document.querySelector('[data-act=impApply]');if(b)b.textContent=`匯入 ${(IMPV||[]).filter(z=>z.on).length} 項`}});
 let slpPickK=null;
 Object.assign(A,{slpSave:()=>{const k=$('#slpK').value,b=$('#slpEB').value,w=$('#slpEW').value,q=+$('#slpEQ').value||null;if(!b||!w)return toast('填一下時間');editDay(k,d=>{const auto=d.slp&&d.j.sleep===Math.round((slpDur(d.slp)||0)/30)/2;d.slp={bed:b,wake:w,q};const du=slpDur(d.slp);if(du&&(d.j.sleep==null||auto))d.j.sleep=Math.round(du/30)/2});slpPickK=k;toast('已更新');render()}});
 Object.assign(C,{slpPick:el=>{slpPickK=el.value;render();setTimeout(()=>{const d=document.querySelector('details.slpedit');if(d)d.open=true},0)},slpF:el=>{const {k,f}=el.dataset;editDay(k,d=>{const x=Object.assign({},d.slp||{});if(f==='q')x.q=+el.value||null;else x[f]=el.value;d.slp=x;const du=slpDur(x);if(du&&(d.j.sleep==null))d.j.sleep=Math.round(du/30)/2});render()}});

@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js）
 ```
 
 ---
@@ -722,6 +722,23 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **兩週小實驗**（我的節奏，睡眠圖下方，`cfg().slpExp={k,start}`）：固定起床時間、早 15 分鐘上床、睡前一小時收工、睡前一小時不滑手機、下午兩點後不喝咖啡、起床後曬太陽。依近 14 晚的紀錄推薦一個（起床變動 > 45 分 → 固定起床；平均 < 6.5 小時 → 早上床；常滑手機、喝咖啡、入睡困難 → 對應的實驗）。提醒時間：早上型（起床後到中午，記完睡眠後）、午後型（13:00–14:30）、晚上型（收工卡裡）。滿 14 天顯示結果：和前兩週比平均睡眠、起床時間變動、睡得如何、相關標籤的比例（各至少 4 晚才比較），可以「再試兩週」或「換一個」。週報在沒有實驗時會提一句可以選。
 - 測試：`tools/tests/sleep-mode.js`。
 - 第二期（之後）：睡眠和白天狀態（專注、安住、心情、運動）的對照。
+
+## 36t. 從 Claude 匯入規劃（2026-12-01）
+- 入口：設定 → 資料「從 Claude 匯入規劃」、月曆右上「從 Claude 匯入」。
+- 流程：①「複製給 Claude 的說明」（`IMP_PROMPT`，含 JSON 格式）→ ② 把 Claude 的回覆整段貼上（自動找出 ```json 區塊或第一個 `{…}`）；claude.ai 版也可以貼一般文字，由 `claude.use('sample')` 轉成同一格式（`impAI`，重複安排展開成兩週）→ ③ 預覽，每項可取消勾選，標出衝突 → ④ 匯入。
+- 格式（`rike: 1`）與去處：
+  | 欄位 | 去處 | 規則 |
+  |---|---|---|
+  | `events` {date,time,end,title} | `day(d).ev`（新的「行程」） | 同一天同時間同名略過；月曆顯示（藍點、當天詳情可刪），工作上班頁的行程一起列 |
+  | `top3` {date,items[≤3]} | `day(d).j.top3` | 只補空格，原本寫的保留 |
+  | `projects` {name,deadline,stages[{name,start,end,steps[{title,due}]}]} | 計畫地圖 | 同名計畫：新階段加入、同名階段補步驟（同名步驟略過）；新計畫 type=other |
+  | `goals` {name,date} | 目標衝刺 `exams` | 同名更新日期 |
+  | `rhythm` {sleep,wake,peak} | `rhAdj`（同「調整我的節奏」） | peak 轉成時段；沒做測驗時，睡前收工與睡眠模式也用這裡的時間 |
+  | `sleep` {date=起床那天,bed,wake,quality} | `day(d).slp` | 取代那天原有的紀錄 |
+  | `notes` {date,text} | 隨手記（想法） | — |
+- 只新增或更新，不刪資料。每筆匯入的項目都帶 `imp` 批次記號；`sd-imp` 保留最近 3 批（存在這台裝置）。「復原這次匯入」只拿掉這批加的項目，被取代的睡眠紀錄、目標日期、作息設定改回原值，匯入後自己記的東西不受影響。
+- 不匯入番茄、專注等「做過了」的統計。
+- 測試：`tools/tests/import-claude.js`。
 
 ## 37. 設計大方向（之後的文字、主題、插畫可參照，尚未全面套用）
 

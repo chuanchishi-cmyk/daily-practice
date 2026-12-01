@@ -2265,3 +2265,16 @@
 =換一個	Pick another
 =小實驗結束了	Experiment finished
 =好，這兩週就試試看。	OK — let's try it for two weeks.
+=新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）	New "Import from Claude": paste the schedule, daily top three, plans and steps, goal dates, rhythm settings, sleep records and notes you organized with Claude, and they go straight into Rike — preview first, untick anything, nothing is deleted, and each import can be undone (from Settings or the Calendar)
+=claude.ai 版的匯入，也可以直接貼一般文字的規劃，由 AI 整理成可以匯入的格式	In the claude.ai version you can also paste a plan in plain words and AI turns it into importable data
+=月曆可以顯示匯入的行程，工作上班頁的「行程」也會一起列出	The calendar shows imported events, and they also appear under Schedule on the Work page
+=從 Claude 匯入規劃	Import plan from Claude
+=從 Claude 匯入	Import from Claude
+=複製給 Claude 的說明	Copy instructions for Claude
+=確認要匯入的內容	Review what will be imported
+=取消勾選就不會匯入。只會新增或更新，不會刪除任何資料；匯入後也可以整批復原。	Untick anything you don't want. Items are only added or updated, never deleted, and you can undo the whole import afterwards.
+=復原這次匯入	Undo this import
+=已復原這次匯入	Import undone
+=上一步	Back
+=預覽	Preview
+=行程	Schedule

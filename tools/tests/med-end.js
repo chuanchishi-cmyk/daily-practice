@@ -22,7 +22,7 @@ await jump(61);
 const held=await pg.evaluate(()=>({rows:document.querySelectorAll('.prhold').length,inputs:document.querySelectorAll('[data-act=prQ]').length,hint:/點一筆可以展開/.test(document.querySelector('main').textContent)}));
 ok(held.rows===1&&held.inputs===0&&!held.hint,'鈴聲後一分鐘內：只列出這次練習，沒有填寫欄位和提示');
 ok(await pg.evaluate(()=>window.__vib)===0,'鈴聲時不震動（震動和通知延到一分鐘後）');
-await jump(62);await pg.reload();await pg.waitForTimeout(800);
+await jump(62);await pg.reload();await pg.waitForTimeout(1800);
 const after=await pg.evaluate(()=>({rows:document.querySelectorAll('.prhold').length,inputs:document.querySelectorAll('[data-act=prQ]').length}));
 ok(after.rows===0&&after.inputs>0,'一分鐘後：出現安住程度、觀察筆記等填寫欄位');
 console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

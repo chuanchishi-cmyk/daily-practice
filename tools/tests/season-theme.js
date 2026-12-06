@@ -14,9 +14,10 @@ await at('2026-12-14T10:00:00+08:00',async pg=>{const w=await pg.evaluate(()=>({
 await at('2026-12-07T10:00:00+08:00',async pg=>{const w=await pg.evaluate(()=>({cls:document.getElementById('spFx').className,n:document.querySelectorAll('#spFx i').length,glow:document.getElementById('spGlow').className}));
   ok(/fx-snow/.test(w.cls)&&w.n>0&&!/on/.test(w.glow),'節氣前後（大雪）：細雪（'+w.n+' 片）')},true);
 await at('2027-03-21T10:00:00+08:00',async pg=>{ok(/fx-petal/.test(await pg.evaluate(()=>document.getElementById('spFx').className)),'春分：花瓣')},true);
-await at('2026-12-10T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(248, 238, 232)','冬天的底色是暖杏（'+bg+'）')});
-await at('2027-05-07T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(237, 243, 241)','夏天的底色是淡青（'+bg+'）');
+await at('2026-12-10T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(249, 241, 236)','初冬的底色是淡暖杏（'+bg+'）')});
+await at('2027-05-07T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(240, 245, 243)','初夏的底色是淡青（'+bg+'）');
   await pg.goto('file://'+SP+'tseason.html#prefs');await pg.waitForTimeout(500);await pg.$eval('[data-act=seasonSet][data-v=off]',e=>e.click());await pg.waitForTimeout(300);
   ok(!(await se(pg)),'設定關掉「隨四季變換」：回到原本的底色');
   await pg.reload();await pg.waitForTimeout(600);ok(!(await se(pg)),'重新打開也維持關閉')});
+await at('2027-01-12T10:00:00+08:00',async pg=>{const v=await pg.evaluate(()=>[document.documentElement.dataset.phase,getComputedStyle(document.body).backgroundColor]);ok(v[0]==='late'&&v[1]==='rgb(246, 233, 225)','深冬（小寒）：同色系、濃一點（'+v.join('、')+'）')});
 console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

@@ -29,19 +29,31 @@
   --c0:#8bbab6; --c1:#dcb872; --c2:#b3a5d6; --c3:#96b4d6; --c4:#e08d6b; --c5:#a5c290; --c6:#d3a2bf; --c7:#c3bc8a; --c8:#d4ab84; --c9:#88c2ae; --c10:#e09cab; --c11:#a8b3cc;
   --shadow:0 1px 2px rgba(0,0,0,.25);
   color-scheme:dark}
-:root[data-season="spring"]:not([data-theme="dark"]){--bg:#f2f4ec;--surface:#fdfdf8;--sunk:#e9eee1;--line:#dfe6d5}
-:root[data-season="summer"]:not([data-theme="dark"]){--bg:#edf3f1;--surface:#fbfdfc;--sunk:#e2ebe8;--line:#d8e3df}
-:root[data-season="autumn"]:not([data-theme="dark"]){--bg:#f6efe5;--surface:#fffcf6;--sunk:#efe5d6;--line:#e7dac8}
-:root[data-season="winter"]:not([data-theme="dark"]){--bg:#f8eee8;--surface:#fffaf7;--sunk:#f2e4db;--line:#ecdbd0}
+:root[data-season="spring"][data-phase="early"]:not([data-theme="dark"]){--bg:#f4f6ee;--surface:#fdfdf9;--sunk:#ebf0e2;--line:#e2e8d8}
+:root[data-season="spring"][data-phase="late"]:not([data-theme="dark"]){--bg:#eff3e8;--surface:#fcfdf8;--sunk:#e6ecdb;--line:#dce4d0}
+:root[data-season="summer"][data-phase="early"]:not([data-theme="dark"]){--bg:#f0f5f3;--surface:#fbfdfc;--sunk:#e5eeeb;--line:#dbe6e2}
+:root[data-season="summer"][data-phase="late"]:not([data-theme="dark"]){--bg:#e9f2ef;--surface:#f9fcfb;--sunk:#dde9e5;--line:#d1e0db}
+:root[data-season="autumn"][data-phase="early"]:not([data-theme="dark"]){--bg:#f7f1e7;--surface:#fffcf6;--sunk:#efe6d7;--line:#e8dcc9}
+:root[data-season="autumn"][data-phase="late"]:not([data-theme="dark"]){--bg:#f4ece0;--surface:#fffaf3;--sunk:#ece2d1;--line:#e4d7c3}
+:root[data-season="winter"][data-phase="early"]:not([data-theme="dark"]){--bg:#f9f1ec;--surface:#fffaf7;--sunk:#f3e7df;--line:#ecdfd5}
+:root[data-season="winter"][data-phase="late"]:not([data-theme="dark"]){--bg:#f6e9e1;--surface:#fff8f4;--sunk:#efe0d6;--line:#e8d5c9}
 @media (prefers-color-scheme: dark){
-:root[data-season="spring"]:not([data-theme="light"]){--bg:#1a1c17;--surface:#22261f;--sunk:#1c1f19;--line:#3e4537}
-:root[data-season="summer"]:not([data-theme="light"]){--bg:#171c1b;--surface:#1f2624;--sunk:#191f1e;--line:#37433f}
-:root[data-season="autumn"]:not([data-theme="light"]){--bg:#1e1a16;--surface:#28221c;--sunk:#201c18;--line:#4a4037}
-:root[data-season="winter"]:not([data-theme="light"]){--bg:#1f1916;--surface:#2a211c;--sunk:#221b17;--line:#4c3d34}}
-:root[data-theme="dark"][data-season="spring"]{--bg:#1a1c17;--surface:#22261f;--sunk:#1c1f19;--line:#3e4537}
-:root[data-theme="dark"][data-season="summer"]{--bg:#171c1b;--surface:#1f2624;--sunk:#191f1e;--line:#37433f}
-:root[data-theme="dark"][data-season="autumn"]{--bg:#1e1a16;--surface:#28221c;--sunk:#201c18;--line:#4a4037}
-:root[data-theme="dark"][data-season="winter"]{--bg:#1f1916;--surface:#2a211c;--sunk:#221b17;--line:#4c3d34}
+:root[data-season="spring"][data-phase="early"]:not([data-theme="light"]){--bg:#1b1d18;--surface:#23271f;--sunk:#1d2019;--line:#3f4538}
+:root[data-season="spring"][data-phase="late"]:not([data-theme="light"]){--bg:#191d16;--surface:#21271d;--sunk:#1b1f18;--line:#3b4434}
+:root[data-season="summer"][data-phase="early"]:not([data-theme="light"]){--bg:#181c1b;--surface:#202624;--sunk:#1a1f1e;--line:#384340}
+:root[data-season="summer"][data-phase="late"]:not([data-theme="light"]){--bg:#161c1a;--surface:#1e2623;--sunk:#181f1d;--line:#34423d}
+:root[data-season="autumn"][data-phase="early"]:not([data-theme="light"]){--bg:#1e1a16;--surface:#29231d;--sunk:#211c18;--line:#4a4037}
+:root[data-season="autumn"][data-phase="late"]:not([data-theme="light"]){--bg:#1f1a14;--surface:#2a221a;--sunk:#221c16;--line:#4c4033}
+:root[data-season="winter"][data-phase="early"]:not([data-theme="light"]){--bg:#1f1a17;--surface:#2a221d;--sunk:#221c18;--line:#4c3e35}
+:root[data-season="winter"][data-phase="late"]:not([data-theme="light"]){--bg:#201915;--surface:#2b211b;--sunk:#231b17;--line:#4e3d33}}
+:root[data-theme="dark"][data-season="spring"][data-phase="early"]{--bg:#1b1d18;--surface:#23271f;--sunk:#1d2019;--line:#3f4538}
+:root[data-theme="dark"][data-season="spring"][data-phase="late"]{--bg:#191d16;--surface:#21271d;--sunk:#1b1f18;--line:#3b4434}
+:root[data-theme="dark"][data-season="summer"][data-phase="early"]{--bg:#181c1b;--surface:#202624;--sunk:#1a1f1e;--line:#384340}
+:root[data-theme="dark"][data-season="summer"][data-phase="late"]{--bg:#161c1a;--surface:#1e2623;--sunk:#181f1d;--line:#34423d}
+:root[data-theme="dark"][data-season="autumn"][data-phase="early"]{--bg:#1e1a16;--surface:#29231d;--sunk:#211c18;--line:#4a4037}
+:root[data-theme="dark"][data-season="autumn"][data-phase="late"]{--bg:#1f1a14;--surface:#2a221a;--sunk:#221c16;--line:#4c4033}
+:root[data-theme="dark"][data-season="winter"][data-phase="early"]{--bg:#1f1a17;--surface:#2a221d;--sunk:#221c18;--line:#4c3e35}
+:root[data-theme="dark"][data-season="winter"][data-phase="late"]{--bg:#201915;--surface:#2b211b;--sunk:#231b17;--line:#4e3d33}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{--fs:var(--fsu,1);accent-color:var(--focus);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:calc(14px * var(--fs,1));line-height:1.55}
@@ -1060,12 +1072,19 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
 /* ---- splash ---- */
 #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f3ece0;color:#3b3631;cursor:pointer;transition:opacity .55s ease,visibility .55s}
 #splash.out{opacity:0;visibility:hidden}
-:root[data-season="spring"] #splash{background:#edf1e4}:root[data-season="spring"] #splash .sp-ring circle{stroke:#9db27a}:root[data-season="spring"] #splash .sp-ring .dot{fill:#c3d4a3}
-:root[data-season="summer"] #splash{background:#e5efec}:root[data-season="summer"] #splash .sp-ring circle{stroke:#6fa39a}:root[data-season="summer"] #splash .sp-ring .dot{fill:#a6cdc5}
-:root[data-season="winter"] #splash{background:#f6e8df}:root[data-season="winter"] #splash .sp-ring circle{stroke:#c98a6b}:root[data-season="winter"] #splash .sp-ring .dot{fill:#e8b9a0}
-#splash .sp-glow{position:absolute;left:50%;top:50%;width:min(110vw,560px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-66%);background:radial-gradient(circle,var(--glow,rgba(235,190,120,.5)) 0%,transparent 60%);opacity:0;pointer-events:none;animation:glowIn 1.8s .15s ease forwards}
+:root[data-season="spring"] #splash .sp-ring circle{stroke:#9db27a}:root[data-season="spring"] #splash .sp-ring .dot{fill:#c3d4a3}
+:root[data-season="summer"] #splash .sp-ring circle{stroke:#6fa39a}:root[data-season="summer"] #splash .sp-ring .dot{fill:#a6cdc5}
+:root[data-season="winter"] #splash .sp-ring circle{stroke:#c98a6b}:root[data-season="winter"] #splash .sp-ring .dot{fill:#e8b9a0}
+#splash .sp-glow{position:absolute;left:50%;top:50%;width:min(110vw,560px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-66%);background:radial-gradient(circle,var(--glow,rgba(235,190,120,.5)) 0%,transparent 60%);opacity:0;pointer-events:none;animation:glowIn 2.3s .2s ease forwards}
 #splash .sp-glow.on{display:block}#splash .sp-glow:not(.on){display:none}
-:root[data-season="spring"] #splash{--glow:rgba(196,218,150,.6)}:root[data-season="summer"] #splash{--glow:rgba(150,208,200,.55)}:root[data-season="autumn"] #splash{--glow:rgba(236,192,120,.55)}:root[data-season="winter"] #splash{--glow:rgba(248,176,128,.6)}
+:root[data-season="spring"][data-phase="early"] #splash{background:#eef3e5;--glow:rgba(196,218,150,.48)}
+:root[data-season="spring"][data-phase="late"] #splash{background:#e9efe0;--glow:rgba(196,218,150,.56)}
+:root[data-season="summer"][data-phase="early"] #splash{background:#e8f2ef;--glow:rgba(150,208,200,.48)}
+:root[data-season="summer"][data-phase="late"] #splash{background:#e0ede9;--glow:rgba(150,208,200,.56)}
+:root[data-season="autumn"][data-phase="early"] #splash{background:#f3ebdf;--glow:rgba(236,192,120,.48)}
+:root[data-season="autumn"][data-phase="late"] #splash{background:#f0e6d6;--glow:rgba(236,192,120,.56)}
+:root[data-season="winter"][data-phase="early"] #splash{background:#f7ece5;--glow:rgba(248,176,128,.48)}
+:root[data-season="winter"][data-phase="late"] #splash{background:#f3e3d8;--glow:rgba(248,176,128,.56)}
 #splash .sp-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #splash .sp-fx i{position:absolute;top:-6vh;display:block;opacity:0;animation:fxFall linear forwards}
 #splash .fx-snow i{border-radius:50%;background:#fff;box-shadow:0 0 2px 1px rgba(176,128,100,.45)}
@@ -1077,20 +1096,22 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
 @keyframes fxLeaf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}30%{transform:translate(calc(var(--dx,30px)*-.6),30vh) rotate(120deg)}60%{transform:translate(var(--dx,30px),62vh) rotate(260deg)}90%{opacity:.85}100%{opacity:0;transform:translate(calc(var(--dx,30px)*.3),112vh) rotate(380deg)}}
 @keyframes fxGlint{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#splash .sp-fx{display:none}#splash .sp-glow{animation:none;opacity:1}}
-#splash .sp-art{position:relative;width:min(56vw,300px);aspect-ratio:1;border-radius:22%;overflow:hidden;box-shadow:0 18px 50px rgba(90,60,30,.18);animation:spIn .9s cubic-bezier(.2,.7,.2,1) both}
+#splash .sp-art{position:relative;width:min(56vw,300px);aspect-ratio:1;border-radius:22%;overflow:hidden;box-shadow:0 18px 50px rgba(90,60,30,.18);animation:spIn 1.15s cubic-bezier(.2,.7,.2,1) both}
 #splash .sp-art img{width:100%;height:100%;display:block}
 #splash .sp-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#splash .sp-ring circle{fill:none;stroke:#c9a35a;stroke-width:.9;stroke-linecap:round;stroke-dasharray:196;stroke-dashoffset:196;transform:rotate(-90deg);transform-origin:50% 38%;animation:spDraw 1.5s .35s cubic-bezier(.45,.05,.3,1) forwards}
-#splash .sp-ring .dot{fill:#e8c98a;stroke:none;transform-origin:50% 38%;animation:spDot 1.5s .35s cubic-bezier(.45,.05,.3,1) forwards;opacity:0}
-#splash .sp-name{font-family:var(--f-display);font-size:30px;letter-spacing:.35em;margin:6px 0 0 .35em;animation:spUp .7s .8s both}
-#splash .sp-line{font-size:15px;color:#7d7268;letter-spacing:.12em;margin:0;animation:spUp .7s 1.15s both}
-#splash .sp-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:12px;color:#a59a8f;animation:spUp .5s 1.6s both}
+#splash .sp-ring circle{fill:none;stroke:#c9a35a;stroke-width:.9;stroke-linecap:round;stroke-dasharray:196;stroke-dashoffset:196;transform:rotate(-90deg);transform-origin:50% 38%;animation:spDraw 1.9s .4s cubic-bezier(.45,.05,.3,1) forwards}
+#splash .sp-ring .dot{fill:#e8c98a;stroke:none;transform-origin:50% 38%;animation:spDot 1.9s .4s cubic-bezier(.45,.05,.3,1) forwards;opacity:0}
+#splash .sp-name{font-family:var(--f-display);font-size:30px;letter-spacing:.35em;margin:6px 0 0 .35em;animation:spUp .9s .95s both}
+#splash .sp-line{font-size:15px;color:#7d7268;letter-spacing:.12em;margin:0;animation:spUp .9s 1.35s both}
+#splash .sp-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:12px;color:#a59a8f;animation:spUp .7s 1.9s both}
 @keyframes spIn{from{opacity:0;transform:scale(.92);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes spDraw{to{stroke-dashoffset:0}}
 @keyframes spDot{0%{opacity:1;transform:rotate(0)}95%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
 @keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #splash{background:#1f1c19;color:#eee7dc}:root:not([data-theme="light"]) #splash .sp-line{color:#b3a899}}
 :root[data-theme="dark"] #splash{background:#1f1c19;color:#eee7dc}
+@media (prefers-color-scheme:dark){:root[data-season][data-phase]:not([data-theme="light"]) #splash{background:#1f1c19}}
+:root[data-theme="dark"][data-season][data-phase] #splash{background:#1f1c19}
 :root[data-theme="dark"] #splash .sp-line{color:#b3a899}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #splash .sp-glow{filter:opacity(.45)}}
 :root[data-theme="dark"] #splash .sp-glow{filter:opacity(.45)}
@@ -1106,7 +1127,7 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
 <p class="sp-name">日課</p><p class="sp-line" id="spLine">每天一點，日積月累</p><span class="sp-skip">輕觸任意處進入</span></div>
 <script>(function(){try{var so=localStorage.getItem('sd-season')==='"off"';var d0=new Date(),md=(d0.getMonth()+1)*100+d0.getDate();
   var JD=[105,120,204,219,305,320,404,420,505,521,605,621,707,722,807,823,907,923,1008,1023,1107,1122,1207,1221],NM='小寒 大寒 立春 雨水 驚蟄 春分 清明 穀雨 立夏 小滿 芒種 夏至 小暑 大暑 立秋 處暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至'.split(' '),PL='竹 梅花 梅花 杏花 油菜花 桃花 柳枝 牡丹 荷花 鳶尾 麥穗 向日葵 梔子花 石榴花 菊花 木槿 桂花 楓葉 蘆葦 山茶 水仙 臘梅 松枝 冬青'.split(' '),PY='xiaohan dahan lichun yushui jingzhe chunfen qingming guyu lixia xiaoman mangzhong xiazhi xiaoshu dashu liqiu chushu bailu qiufen hanlu shuangjiang lidong xiaoxue daxue dongzhi'.split(' ');
-  var i=23;for(var j=0;j<24;j++)if(md>=JD[j])i=j;var se=i>=2&&i<=7?'spring':i>=8&&i<=13?'summer':i>=14&&i<=19?'autumn':'winter';if(!so)document.documentElement.setAttribute('data-season',se);
+  var i=23;for(var j=0;j<24;j++)if(md>=JD[j])i=j;var se=i>=2&&i<=7?'spring':i>=8&&i<=13?'summer':i>=14&&i<=19?'autumn':'winter';var ph=[2,3,4,8,9,10,14,15,16,20,21,22].indexOf(i)>=0?'early':'late';if(!so){document.documentElement.setAttribute('data-season',se);document.documentElement.setAttribute('data-phase',ph)}
   var y=d0.getFullYear(),t0=new Date(y,d0.getMonth(),d0.getDate()),near=false;[y-1,y,y+1].forEach(function(yy){JD.forEach(function(m){var x=new Date(yy,Math.floor(m/100)-1,m%100);if(Math.abs(Math.round((x-t0)/864e5))<=2)near=true})});
   window.__SPS={se:so?'':se,near:near};
   if(!so){var LS={spring:['春天，慢慢醒來','萬物生長，也包括你','新的一頁，輕輕翻開','春雨細細，慢慢累積就好','花開有時，不必著急','窗外綠了，心也鬆一點'],summer:['夏日，留一點清涼給自己','天熱，慢一點','蟬聲裡，專心一件事','喝口水，再開始','日長，事一件一件來','樹蔭下的片刻，也是好時光'],autumn:['秋天，適合收成','風涼了，心也靜了','一片葉子落下，一件事完成','把累積的，好好收起來','秋高氣爽，做一件想做的事','慢慢走，抬頭看看天'],winter:['冬日，慢一點也好','先暖暖手，再開始','天冷，記得早點睡','圍爐的心情，一件一件來','冬天藏著春天的力氣','一杯熱茶的時間，就夠了']}[se];window.__SPL=LS[Math.floor((d0-new Date(y,0,0))/864e5)%LS.length];
@@ -1115,14 +1136,14 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
     else if(fx){var K={winter:['fx-snow',10],spring:['fx-petal',5],autumn:['fx-leaf',2],summer:['fx-glint',7]}[se];fx.className='sp-fx '+K[0];
       for(var n=0;n<K[1];n++){var e=document.createElement('i'),r=Math.random,sz=se==='winter'?2+r()*3:se==='spring'?7+r()*5:se==='autumn'?11+r()*5:6+r()*8;
         e.style.left=(6+r()*88)+'%';e.style.width=sz+'px';e.style.height=(se==='spring'?sz*.7:sz)+'px';e.style.setProperty('--dx',((r()-.4)*80)+'px');e.style.setProperty('--rot',(r()*240)+'deg');
-        if(se==='summer'){e.style.top=(10+r()*70)+'%';e.style.animationDuration=(1.6+r()*1.4)+'s';e.style.animationDelay=(r()*1.2)+'s'}else{e.style.animationDuration=(se==='winter'?4+r()*3:se==='spring'?3.6+r()*2:4.2+r()*1.5)+'s';e.style.animationDelay=(-r()*1.8)+'s'}fx.appendChild(e)}}}}catch(e){}})();
+        if(se==='summer'){e.style.top=(10+r()*70)+'%';e.style.animationDuration=(2.2+r()*1.8)+'s';e.style.animationDelay=(r()*1.2)+'s'}else{e.style.animationDuration=(se==='winter'?5.2+r()*3.5:se==='spring'?4.6+r()*2.4:5.4+r()*1.8)+'s';e.style.animationDelay=(-r()*1.8)+'s'}fx.appendChild(e)}}}}catch(e){}})();
 (function(){var sp=document.getElementById('splash');var off=false;try{off=localStorage.getItem('sd-splash')==='"off"'||sessionStorage.getItem('sd-splash-seen')==='1'}catch(e){}
 if(off){sp.remove();return}
 try{sessionStorage.setItem('sd-splash-seen','1')}catch(e){}
 var L=['日日是好日','每天一點，日積月累','此刻，只做眼前這一件事','呼吸一下，再開始','心在哪裡，時間就在哪裡','分心了，就回到這一頁','一次一件事，一步一個腳印','把心安住在這一頁','慢慢來，比較快','當下，就是最好的開始','靜下來，答案會浮現','專注，是給自己最好的禮物','今天，只做好一件事','不急，一呼一吸之間'];var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);document.getElementById('spLine').textContent=window.__SPL||L[n%L.length];
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function go(){if(!sp.parentNode)return;sp.classList.add('out');setTimeout(function(){sp.remove()},600)}
-sp.addEventListener('click',go);setTimeout(go,rm?1200:2600);})();</script>
+sp.addEventListener('click',go);setTimeout(go,rm?1200:(window.__SPS&&window.__SPS.near&&window.__SPS.se?3400:2900));})();</script>
 
 <div class="app">
   <nav class="rail" id="rail" aria-label="主要區塊">
@@ -1438,7 +1459,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.6'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.7'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1927,7 +1948,8 @@ function jqDate(y,i){if(JQ_FIX[y+'-'+i])return JQ_FIX[y+'-'+i];const Y=y%100,L=i
 function seasonOf(k){const q=jqNow(k);if(!q)return 'winter';const i=q.i;return i>=2&&i<=7?'spring':i>=8&&i<=13?'summer':i>=14&&i<=19?'autumn':'winter'}
 const SEASON_N={spring:'春',summer:'夏',autumn:'秋',winter:'冬'};
 function seasonOn(){return lsGet('sd-season','on')!=='off'}
-function applySeason(){try{const r=document.documentElement;if(seasonOn())r.setAttribute('data-season',seasonOf(today()));else r.removeAttribute('data-season')}catch{}}
+function seasonPhase(k){const q=jqNow(k);return q&&[2,3,4,8,9,10,14,15,16,20,21,22].includes(q.i)?'early':'late'}
+function applySeason(){try{const r=document.documentElement;if(seasonOn()){r.setAttribute('data-season',seasonOf(today()));r.setAttribute('data-phase',seasonPhase(today()))}else{r.removeAttribute('data-season');r.removeAttribute('data-phase')}}catch{}}
 function jqNow(k){const y=+k.slice(0,4);for(const yy of [y,y-1])for(let i=23;i>=0;i--){const d=jqDate(yy,i);if(d<=k)return {i,d,n:diffDays(d,k),j:JQ[i]}}return null}
 // 節氣卡：節氣前三天到後兩天（共六天）；之前「再過 N 天是…」，當天「今天…」
 // 插畫依植物的樣子放在不同角落：垂枝從右上角垂下、直立的從右下角長出、橫展的靠右側
@@ -2076,6 +2098,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'minor',t:'四季的底色再分前後兩段（初春／春末、初夏／夏末、初秋／深秋、初冬／深冬），同一個顏色，季節越深顏色越濃一點；App 內和開場畫面一起換。開場動畫放慢一點，節氣前後的開場多停留半秒（輕觸任何地方都能直接進入）'},
  {d:'2026-12-06',lv:'minor',t:'開場畫面有了四季的樣子：每季有自己的一句話；平常日子是當季顏色的柔和光暈，節氣前後兩天換成春天的花瓣、夏天的光點、秋天的落葉、冬天的細雪。節氣小圖示從開場畫面拿掉（今日頁的節氣卡不變）'},
  {d:'2026-12-06',lv:'minor',t:'更新紀錄變短了：最上面只列「你上次看過之後」的重要更新（最多 5 則），更早的收在下面，小調整預設不顯示'},
  {d:'2026-12-06',lv:'minor',t:'冬天的底色改成暖杏色：夏天用涼的青、冬天用暖色，看起來更舒服；開場畫面的冬天也換成紅泥色的圓環'},

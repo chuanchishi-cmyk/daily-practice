@@ -1,0 +1,60 @@
+~這週到目前專注了 (.+?)，比上週同一時間多一些。	Tuần này bạn đã tập trung $1 — nhiều hơn một chút so với cùng thời điểm tuần trước.
+~^(.+?) 這一週$	Tuần $1
+~・練習 (\d+) 組，共 (.+)	・$1 hiệp luyện, tổng $2
+~：新增 (\d+) 題，複習 (\d+) 次	: thêm $1 câu, ôn $2 lần
+~^第 (\d+) 次$	Lần $1
+~近 (\d+) 天・(\d+) 晚	$1 ngày qua · $2 đêm
+~^([\d.]+) 時$	$1 giờ
+~更早的更新（(\d+)）	Cập nhật cũ hơn ($1)
+~也看小調整（(\d+)）	Xem cả các chỉnh sửa nhỏ ($1)
+~（本月第 (\d+) 次）	 (lần $1 trong tháng)
+=最常錯	Sai nhiều nhất
+=已連續兩週在目標內，可以減量	Đạt mục tiêu hai tuần liền — có thể giảm bớt
+=冬天	mùa đông
+=春天	mùa xuân
+=夏天	mùa hạ
+=秋天	mùa thu
+=這次注意到什麼？例：念頭常跑到工作上，後半段比較安定	Lần này bạn nhận thấy gì? VD: ý nghĩ hay chạy về công việc; nửa sau an định hơn
+=今天被誰幫助、看見了什麼美好	Hôm nay ai đã giúp bạn? Bạn thấy điều gì tốt đẹp?
+=今天注意到什麼？明天想調整什麼？	Hôm nay bạn nhận thấy gì? Ngày mai muốn điều chỉnh gì?
+=念頭、心得、任何想寫下的事	Ý nghĩ, cảm nhận, bất cứ điều gì muốn ghi lại
+=例：重要的事排在上午；每天留一個番茄處理專案	VD: việc quan trọng xếp buổi sáng; mỗi ngày dành một Pomodoro cho dự án
+=起床	Dậy
+=寫下最近的心事、煩惱，或任何想說的話。交給雁子後，明天起床後會收到回信	Viết ra nỗi lòng, điều phiền muộn, hay bất cứ điều gì bạn muốn nói. Gửi theo cánh nhạn, sáng mai thức dậy sẽ có thư hồi âm
+=交給雁子，起床後收到回信	Gửi theo cánh nhạn; thức dậy sẽ nhận thư hồi âm
+=工作上班	Công việc
+=計畫地圖	Bản đồ kế hoạch
+=從 Claude 匯入	Nhập từ Claude
+=月曆與統計	Lịch & thống kê
+=雁書	Thư nhạn
+=運動	Vận động
+=隨手記	Ghi nhanh
+=今日	Hôm nay
+=目標準備	Chuẩn bị mục tiêu
+=虛雲老和尚	Hòa thượng Hư Vân
+=憨山大師	Đại sư Hám Sơn
+=一行禪師	Thiền sư Thích Nhất Hạnh
+=雷迪大師	Thiền sư Ledi
+=每天一點，日積月累	Mỗi ngày một chút, tích tiểu thành đại
+=託雁捎書，起床後收到回信	Gửi thư theo cánh nhạn; thức dậy sẽ có hồi âm
+~^(\s*)組(・|$)	$1hiệp$2
+~^(\s*)組(\s*)$	$1hiệp$2
+~^再過 1 天是(.+)$	Ngày mai — $1
+~^再過 (\d+) 天是(.+)$	Còn $1 ngày — $2
+~^明天是(.+)$	Ngày mai — $1
+~^後天是(.+)$	Ngày kia — $1
+=今天	Hôm nay
+=本月	Tháng này
+=還有	còn
+=昨天還有	Hôm qua còn
+=開	Bật
+=關	Tắt
+~(專注|休息)關	$1 tắt
+~：開$	: bật
+~：關$	: tắt
+~手機預設 (\d+)%。	Mặc định trên điện thoại: $1%.
+~白噪音：專注\s*(.+?)、休息\s*(.+?)・倒數提醒([：:]\s*)	Tiếng nền: tập trung $1, nghỉ $2 · Nhắc đếm ngược$3
+=海潮	Sóng biển
+=依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt	Nền và màn hình mở đầu đổi theo tiết khí; sáng, tối, cỡ chữ và thu phóng; bản website chuyển được giữa tiếng Trung, tiếng Anh và tiếng Việt
+=語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示	Ngôn ngữ: bản website có thêm tiếng Việt; chuyển giữa tiếng Trung, tiếng Anh và tiếng Việt trong Cài đặt. Giao diện đã được dịch sang tiếng Việt; nội dung dài như phản hồi thiền tạm hiển thị bằng tiếng Anh
+=語言	Ngôn ngữ

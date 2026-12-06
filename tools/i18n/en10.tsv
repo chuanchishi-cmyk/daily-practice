@@ -1,0 +1,80 @@
+~這週到目前專注了 (.+?)，比上週同一時間多一些。	So far this week you've focused $1 — a little more than this time last week.
+~^(.+?) 這一週$	Week of $1
+~・練習 (\d+) 組，共 (.+)	・$1 practice sets, $2 in total
+~：新增 (\d+) 題，複習 (\d+) 次	: $1 added, $2 reviewed
+~ (\d+) 題(、|$)	 ×$1$2
+~^第 (\d+) 次$	#$1
+~近 (\d+) 天・(\d+) 晚	Last $1 days · $2 nights
+~^([\d.]+) 時$	$1 h
+~更早的更新（(\d+)）	Earlier updates ($1)
+~也看小調整（(\d+)）	Show minor fixes too ($1)
+~（本月第 (\d+) 次）	 (#$1 this month)
+=更新	Updates
+=最常錯	Most missed
+=已連續兩週在目標內，可以減量	On target two weeks running — can ease off
+=冬天	winter
+=春天	spring
+=夏天	summer
+=秋天	autumn
+=念頭很多	Many thoughts
+=這次注意到什麼？例：念頭常跑到工作上，後半段比較安定	What did you notice this time? e.g. thoughts kept drifting to work; the second half was steadier
+=今天被誰幫助、看見了什麼美好	Who helped you today? What good did you see?
+=今天注意到什麼？明天想調整什麼？	What did you notice today? What would you adjust tomorrow?
+=念頭、心得、任何想寫下的事	Thoughts, reflections, anything you'd like to write down
+=例：重要的事排在上午；每天留一個番茄處理專案	e.g. important things in the morning; one pomodoro a day for the project
+=起床	Wake
+=番茄鐘、休息時護眼喝水走走、今天的行程與會談	Pomodoro; breaks to rest your eyes, drink water and move; today's schedule and meetings
+=番茄鐘、休息時護眼喝水走走、行程與會談	Pomodoro; breaks to rest your eyes, drink water and move; schedule and meetings
+=每天的專注量、行程與 Google 日曆	Daily focus, schedule and Google Calendar
+=日、週、月的圖表與週回顧	Daily, weekly and monthly charts, plus a weekly review
+=考試、比賽、演出或發表的倒數、分段計時、紀錄與複習	Countdowns for exams, races, performances or talks; segment timing, records and review
+=論文、研究或任何長期計畫，拆成階段與小步驟，含書摘與會談紀錄	Thesis, research or any long-term plan, broken into stages and small steps, with reading notes and meeting notes
+=意向、身心狀態、情緒覺察、回顧	Intention, body and mind, noticing emotions, review
+=計時、練習紀錄與累積	Timer, practice log and totals
+=瑜珈序列、健身組數與休息、跑步單車游泳、每日步數	Yoga sequences, strength sets and rest, running, cycling and swimming, daily steps
+=找出最佳狀態的測驗	Quizzes to find your best state
+=寫下最近的心事、煩惱，或任何想說的話。交給雁子後，明天起床後會收到回信	Write about what's on your mind, a worry, or anything you'd like to say. Hand it to the geese, and a reply will be waiting when you wake up tomorrow
+=交給雁子，起床後收到回信	Hand it to the geese; a reply arrives when you wake up
+=依節氣微調底色與開場畫面：春淡綠、夏青、秋赭、冬暖杏。現在是	The background and opening screen shift with the solar terms: pale green in spring, teal in summer, ochre in autumn, warm apricot in winter. It's now
+=番茄鐘與白噪音	Pomodoro & white noise
+=我的節奏與作息觀測	My rhythm & routine tracking
+=四季與外觀	Seasons & appearance
+=靜心與覺察日記	Meditation & reflection journal
+=月曆與統計	Calendar & stats
+=從 Claude 匯入	Import from Claude
+=工作上班	Work
+=計畫地圖	Plan map
+=聖嚴法師	Master Sheng Yen
+=智者大師	Master Zhiyi
+=達賴喇嘛	The Dalai Lama
+=馬哈希大師	Mahasi Sayadaw
+=帕奧禪師	Pa-Auk Sayadaw
+=阿姜查	Ajahn Chah
+=印達卡西亞多	Sayadaw U Indaka
+=雷迪大師	Ledi Sayadaw
+=比約恩．納提科	Björn Natthiko Lindeblad
+=虛雲老和尚	Venerable Xuyun
+=憨山大師	Master Hanshan
+=一行禪師	Thich Nhat Hanh
+=每天一點，日積月累	A little each day adds up
+=託雁捎書，起床後收到回信	Send it with the geese; a reply arrives when you wake
+~^(\s*)組(・|$)	$1sets$2
+~^(\s*)組(\s*)$	$1sets$2
+~^再過 1 天是(.+)$	Tomorrow — $1
+~^再過 (\d+) 天是(.+)$	In $1 days — $2
+~^明天是(.+)$	Tomorrow — $1
+~^後天是(.+)$	In 2 days — $1
+=今天	Today
+=本月	This month
+=還有	more
+=開	On
+=關	Off
+~(專注|休息)關	$1 off
+~：開$	: on
+~：關$	: off
+~手機預設 (\d+)%。	Phone default: $1%.
+~白噪音：專注\s*(.+?)、休息\s*(.+?)・倒數提醒([：:]\s*)	White noise: focus $1, break $2 · Countdown alerts$3
+=海潮	Ocean tide
+=依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt	The background and opening screen shift with the solar terms; light, dark, font size and zoom; the website version switches between Chinese, English and Vietnamese
+=語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示	Languages: the website version now has Vietnamese (Tiếng Việt); switch between Chinese, English and Vietnamese in Settings. The interface is in Vietnamese; longer content such as meditation feedback shows in English for now
+=英文版整理：補齊靜心回饋、功能說明、提示文字等整句翻譯，不再出現中英夾雜；雁書頁的說明改成現在的寫法	English cleanup: full-sentence translations for meditation feedback, feature descriptions and hints, so Chinese and English no longer mix; the Yanshu page description is up to date

@@ -186,6 +186,7 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .jqh{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .jqh b{font-family:var(--f-display);font-size:calc(17px * var(--fs,1));letter-spacing:.12em}
 .jqh span{font-size:calc(12px * var(--fs,1));color:var(--muted);letter-spacing:.06em}
+html[lang=en] .jqh b,html[lang=vi] .jqh b,html[lang=en] .welcome h2,html[lang=vi] .welcome h2{letter-spacing:.01em}html[lang=en] .jqh span,html[lang=vi] .jqh span{letter-spacing:.02em}
 .jql{margin:3px 0 0;font-family:var(--f-display);font-size:calc(13.5px * var(--fs,1));line-height:1.7;color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
 .adapt{margin:-6px 2px 14px;font-size:calc(12.5px * var(--fs,1));color:var(--muted)}
 .adapt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--focus);margin-right:8px;vertical-align:2px;opacity:.7}
@@ -1161,7 +1162,7 @@ sp.addEventListener('click',go);setTimeout(go,rm?1200:(window.__SPS&&window.__SP
     <div id="navLinks" class="navlinks"></div>
     <button class="sharebtn" data-act="share">複製連結・分享</button>
     <button class="ghost sm fbbtn" data-act="fbOpen">問題回報</button>
-    <button class="ghost sm fbbtn langbtn" id="langBtn" data-act="langToggle" data-nt title="中文 / English" aria-label="Switch language / 切換語言">EN</button><script>(function(){var b=document.getElementById("langBtn");if(!window.APPLANG){b.hidden=true;return}b.textContent=window.APPLANG==="en"?"中文":"EN"})()</script>
+    <button class="ghost sm fbbtn langbtn" id="langBtn" data-act="langToggle" data-nt title="中文 / English / Tiếng Việt" aria-label="Switch language / 切換語言 / Đổi ngôn ngữ">EN</button><script>(function(){var b=document.getElementById("langBtn");if(!window.APPLANG){b.hidden=true;return}b.textContent={zh:"EN",en:"VI",vi:"中文"}[window.APPLOC||window.APPLANG]||"EN"})()</script>
     <button class="ghost sm syncchip" id="syncChip" data-act="syncChip" hidden></button>
     <div class="mini" id="miniClock"></div>
     <div class="foot" id="storeNote">連線中…</div>
@@ -1189,9 +1190,9 @@ const diffDays=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
 const weekStart=k=>{const d=parseD(k);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ymd(d)};
 const WD=['一','二','三','四','五','六','日'];
 const wdName=k=>'日一二三四五六'[parseD(k).getDay()];
-const fmtLong=k=>{const d=parseD(k);if(window.APPLANG==='en')return d.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（週${wdName(k)}）`};
+const fmtLong=k=>{const d=parseD(k);if(window.APPLANG==='en')return d.toLocaleDateString(window.APPLOC==='vi'?'vi-VN':'en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（週${wdName(k)}）`};
 const fmtMD=k=>{const d=parseD(k);return `${d.getMonth()+1}/${d.getDate()}`};
-const fmtMin=m=>{m=Math.round(m);if(window.APPLANG==='en'){if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return r?`${h} h ${r} min`:`${h} h`}if(m<60)return m+' 分';const h=Math.floor(m/60),r=m%60;return r?`${h} 時 ${r} 分`:`${h} 小時`};
+const fmtMin=m=>{m=Math.round(m);if(window.APPLOC==='vi'){if(m<60)return m+' phút';const h=Math.floor(m/60),r=m%60;return r?`${h} giờ ${r} phút`:`${h} giờ`}if(window.APPLANG==='en'){if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return r?`${h} h ${r} min`:`${h} h`}if(m<60)return m+' 分';const h=Math.floor(m/60),r=m%60;return r?`${h} 時 ${r} 分`:`${h} 小時`};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${pad(m)}:${pad(x)}`};
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -1469,7 +1470,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.8'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.9'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1851,7 +1852,7 @@ function syncSched(){
   if(!any){if(!KAOFF)KAOFF=setTimeout(()=>{KAOFF=null;if(!kaRunning())keepAlive(false)},tg?300000:20000)}else if(KAOFF){clearTimeout(KAOFF);KAOFF=null}
   wakeLock(any&&wakePref());
   if(tg==='f'||tg==='s'){}else if(!tg)mediaMeta(null);else{const run=tg==='p'?P.running:tg==='m'?MT.running:T.running,left=tg==='p'?pLeft():tg==='m'?mLeft():tLeft(),tot=tg==='p'?modeSec(P.mode):tg==='m'?MT.min*60:tSegSec(),mins=Math.ceil(left/60);
-    const en=window.APPLANG==='en',nm=tg==='p'?(en?(P.mode==='work'?'Pomodoro · Focus':'Pomodoro · Break'):(P.mode==='work'?'番茄鐘・專注':'番茄鐘・休息')):tg==='m'?(en?'Meditation':'靜心'):(en?'Timer':exL('timerRun').replace(/中$/,''));
+    const en=window.APPLANG==='en',vi=window.APPLOC==='vi',nm=tg==='p'?(vi?(P.mode==='work'?'Pomodoro · Tập trung':'Pomodoro · Nghỉ'):en?(P.mode==='work'?'Pomodoro · Focus':'Pomodoro · Break'):(P.mode==='work'?'番茄鐘・專注':'番茄鐘・休息')):tg==='m'?(vi?'Thiền':en?'Meditation':'靜心'):(vi?'Hẹn giờ':en?'Timer':exL('timerRun').replace(/中$/,''));
     mediaMeta(nm+(run?(en?'':'中'):(en?' · Paused':'・已暫停')),(en?mins+' min left · Rike':'剩 '+mins+' 分・日課'),run?'playing':'paused',[tot,tot-left])}
 }
 function beep(n){if(!AC)return;try{for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i%2?660:880;o.connect(g);g.connect(dest());const t=T0()+i*.32;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.27)}}catch{}}
@@ -2102,12 +2103,14 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  fix   調整除錯 → 靜默更新，只寫進 CHANGELOG
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 // 功能一覽：設定的「使用說明」和 guide.html 共用這一份（tools/build.py 會依它和 CHANGELOG 重寫 guide.html 的功能區）
-const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，明天起床後收到一封為你寫的長信","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放","kw":["四季","外觀","開場畫面"]}];
+const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，明天起床後收到一封為你寫的長信","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 function featSum(t){const i=t.indexOf('：'),body=i>=0&&i<=8?t.slice(i+1):t;const x=body.split(/[，；：（]/)[0];return x.length>24?x.split('、')[0]:x}
 function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANGELOG.filter(c=>c.lv!=='fix'&&c.d>=from&&f.kw.some(k=>c.t.split(/[，：（]/)[0].includes(k))).slice(0,2)}
-function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
+function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'minor',t:'語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示'},
+ {d:'2026-12-06',lv:'fix',t:'英文版整理：補齊靜心回饋、功能說明、提示文字等整句翻譯，不再出現中英夾雜；雁書頁的說明改成現在的寫法'},
  {d:'2026-12-06',lv:'minor',t:'開場圖示的紙底也染上當季的顏色，和背景融在一起；節氣前後的飄落動態更慢、更輕，細雪分遠近、會隨風輕輕飄'},
  {d:'2026-12-06',lv:'fix',t:'深色模式的節氣卡：插畫縮小放在標題旁，說明文字不再被插畫擋住'},
  {d:'2026-12-06',lv:'minor',t:'四季的底色再分前後兩段（初春／春末、初夏／夏末、初秋／深秋、初冬／深冬），同一個顏色，季節越深顏色越濃一點；App 內和開場畫面一起換。開場動畫放慢一點，節氣前後的開場多停留半秒（輕觸任何地方都能直接進入）'},
@@ -2437,7 +2440,7 @@ function vStats(){
     ${stMode==='week'?weekReview(keys,A,subs):''}`;
   }
   return `<header class="ph"><div><p class="eyebrow">統計</p><h1>${title}</h1></div>
-    <div class="row"><div class="seg">${(window.APPLANG==='en'?[['day','Day'],['week','Week'],['month','Month']]:[['day','日'],['week','週'],['month','月']]).map(([m,n])=>`<button data-act="stMode" data-m="${m}" aria-pressed="${stMode===m}">${n}</button>`).join('')}</div>
+    <div class="row"><div class="seg">${(window.APPLOC==='vi'?[['day','Ngày'],['week','Tuần'],['month','Tháng']]:window.APPLANG==='en'?[['day','Day'],['week','Week'],['month','Month']]:[['day','日'],['week','週'],['month','月']]).map(([m,n])=>`<button data-act="stMode" data-m="${m}" aria-pressed="${stMode===m}">${n}</button>`).join('')}</div>
     <button data-act="stNav" data-d="-1" aria-label="上一段">‹</button><button data-act="stNav" data-d="0">今天</button><button data-act="stNav" data-d="1" aria-label="下一段">›</button></div></header>
   <div class="kpis">
     <div class="kpi"><div class="l">專注時間 <span class="muted">番茄鐘</span></div><div class="n">${fmtN(A.mins/60)}<small>小時</small></div>${(()=>{const t=testSum(keys).min;return t?`<div class="ksub">另有${esc(exL('timer'))} ${fmtN(t/60)} 小時・合計 ${fmtN((A.mins+t)/60)}</div>`:''})()}</div>
@@ -3187,7 +3190,7 @@ function vPrefs(){
   ${IS_PHONE?`<section class="card" style="margin-bottom:16px"><div class="row sb"><div><h2 style="margin:0">橫拿手機時</h2><p class="muted" style="margin:4px 0 0">把手機轉成橫的，畫面要怎麼顯示？選「寬版」會用滿整個螢幕；選「窄欄」會和直拿時一樣，內容排在中間。</p></div>
     <div class="seg">${[['full','寬版'],['column','窄欄']].map(([v,n])=>`<button data-act="landSet" data-v="${v}" aria-pressed="${landPref()===v}">${n}</button>`).join('')}</div></div></section>`:''}
   ${STANDALONE?`<section class="card" style="margin-bottom:16px"><div class="row sb"><div><h2 style="margin:0" data-nt>語言 · Language</h2><p class="muted" style="margin:4px 0 0">切換介面語言。你的紀錄內容不會被翻譯或修改。</p></div>
-    <div class="seg" data-nt><button data-act="lang" data-v="zh" aria-pressed="${window.APPLANG!=='en'}">中文</button><button data-act="lang" data-v="en" aria-pressed="${window.APPLANG==='en'}">English</button></div></div></section>`:''}
+    <div class="seg" data-nt><button data-act="lang" data-v="zh" aria-pressed="${window.APPLANG!=='en'}">中文</button><button data-act="lang" data-v="en" aria-pressed="${window.APPLANG==='en'&&window.APPLOC!=='vi'}">English</button><button data-act="lang" data-v="vi" aria-pressed="${window.APPLOC==='vi'}">Tiếng Việt</button></div></div></section>`:''}
   <h3 class="setgrp">資料與同步</h3>
   ${dataCardHTML()}${syncCardHTML()}
   <h3 class="setgrp">分享與說明</h3>
@@ -4022,8 +4025,8 @@ Object.assign(A,{
   landSet:el=>{lsSet('sd-land',el.dataset.v);applyScale();render()},
   theme:el=>{lsSet('sd-theme',el.dataset.v);applyTheme();render()},
   seasonSet:el=>{lsSet('sd-season',el.dataset.v);applySeason();render()},
-  lang:el=>{const v=el.dataset.v==='en'?'en':'zh';if(v===window.APPLANG)return;lsSet('sd-lang',v);location.reload()},
-  langToggle:()=>{lsSet('sd-lang',window.APPLANG==='en'?'zh':'en');location.reload()},
+  lang:el=>{const v=['en','vi'].includes(el.dataset.v)?el.dataset.v:'zh';if(v===(window.APPLOC||window.APPLANG))return;lsSet('sd-lang',v);location.reload()},
+  langToggle:()=>{lsSet('sd-lang',{zh:'en',en:'vi',vi:'zh'}[window.APPLOC||window.APPLANG]||'en');location.reload()},
   fontSize:el=>{lsSet('sd-fs',el.dataset.v);applyScale();render()},
   zoomStep:el=>{const d=+el.dataset.d;if(d)lsSet('sd-zoom',Math.min(150,Math.max(80,zoomPref()+d)));else{try{localStorage.removeItem('sd-zoom')}catch{}}applyScale();render()},
   copyLink:async()=>{const i=$('#shUrl');try{await navigator.clipboard.writeText(SHARE_URL);toast('已複製連結')}catch{i.focus();i.select();toast('請按 Ctrl+C 複製')}},
@@ -4061,7 +4064,7 @@ Object.assign(A,{
     if(!sample){out.innerHTML='<span class="muted">這個環境不能呼叫 Claude。報告內的指南仍然完整可用。</span>';return}
     el.disabled=true;out.textContent='Claude 正在閱讀你的報告…';
     const M=energyModel(r.energy);
-    const prompt=`你是一位熟悉學習科學與時間管理的教練。以下是一位使用者的自我評估結果，他可能在學習、工作或準備考試。${window.APPLANG==='en'?'請用英文（English）寫':'請用繁體中文寫'} 6 到 8 條具體、可立即執行的建議，每條一到兩句，盡量引用他簡答裡的內容，避免空泛。不要重述分數，不要寫開場白和結語，用「- 」開頭的條列。\n\n作息類型：${TYPE5[M.sl.type].n}（休假日睡眠中點 ${hm(M.sl.msf*60)}${M.sl.sj>=1?`，社會時差約 ${fmtN(M.sl.sj)} 小時`:''}）。高峰時段：${blName(M.peak)}；低潮：${blName(M.low)}${M.idea?`；靈感時段：${blName(M.idea)}`:''}。午後低潮：${['很少','有時','幾乎每天'][r.energy.dip]}；一次專注約 ${r.energy.span} 分鐘。\n價值輪廓（Chris Bailey《Intentional》的 12 個基本價值）：${LAYERS.map(([L,ln])=>{const ks=DK.filter(k=>r.vals.layerOf[k]===L);return ks.length?ln+'＝'+ks.map(k=>DRV[k].n+(r.vals.why[k]?'（'+r.vals.why[k]+'）':'')).join('、'):''}).filter(Boolean).join('；')}。${r.other?`\n自己補充的推動力：${r.other}`:''}\n簡答：\n${SHORT.map(([k,q])=>`${q}：${r.short[k]||'（未填）'}`).join('\n')}`;
+    const prompt=`你是一位熟悉學習科學與時間管理的教練。以下是一位使用者的自我評估結果，他可能在學習、工作或準備考試。${window.APPLOC==='vi'?'請用越南文（Tiếng Việt）寫':window.APPLANG==='en'?'請用英文（English）寫':'請用繁體中文寫'} 6 到 8 條具體、可立即執行的建議，每條一到兩句，盡量引用他簡答裡的內容，避免空泛。不要重述分數，不要寫開場白和結語，用「- 」開頭的條列。\n\n作息類型：${TYPE5[M.sl.type].n}（休假日睡眠中點 ${hm(M.sl.msf*60)}${M.sl.sj>=1?`，社會時差約 ${fmtN(M.sl.sj)} 小時`:''}）。高峰時段：${blName(M.peak)}；低潮：${blName(M.low)}${M.idea?`；靈感時段：${blName(M.idea)}`:''}。午後低潮：${['很少','有時','幾乎每天'][r.energy.dip]}；一次專注約 ${r.energy.span} 分鐘。\n價值輪廓（Chris Bailey《Intentional》的 12 個基本價值）：${LAYERS.map(([L,ln])=>{const ks=DK.filter(k=>r.vals.layerOf[k]===L);return ks.length?ln+'＝'+ks.map(k=>DRV[k].n+(r.vals.why[k]?'（'+r.vals.why[k]+'）':'')).join('、'):''}).filter(Boolean).join('；')}。${r.other?`\n自己補充的推動力：${r.other}`:''}\n簡答：\n${SHORT.map(([k,q])=>`${q}：${r.short[k]||'（未填）'}`).join('\n')}`;
     try{const res=await sample(prompt,{onText:({text})=>{out.textContent=text},cache:false});const t=(res.text||'').trim();out.textContent=t;const nr=clone(r);nr.ai=t;save('quiz',id,nr)}
     catch(e){out.innerHTML=`<span class="muted">${e&&e.code==='not_granted'?'你沒有允許這個頁面使用 Claude。指南的其他部分仍然可用。':e&&e.code==='rate_limited'?'使用次數暫時太多，請過幾分鐘再試。':'暫時無法產生建議，請稍後再試。'}</span>`}
     el.disabled=false;
@@ -5592,10 +5595,10 @@ function vLetter(){if(lettersAll().some(x=>!x.reply&&ltArrived(x)))setTimeout(lt
     <p class="ltw1">${wait.length>1?`${wait.length} 封信`:'你的信'}正由雁子帶往遠方</p>
     <p class="muted" style="margin:4px 0 0">明天 ${hm(w)} 起床後，回信會送到這裡${isOn('today')?'，今日頁也會提醒你':''}。今晚就把心事交給雁子，安心休息吧。</p>
     <div class="row" style="justify-content:center;margin-top:12px"><button class="sm" data-act="ltOpen" data-id="${onway.id}">看看寄出的信</button><button class="ghost sm" data-act="ltComposeT">再寫一封</button></div></section>`:''}
-  ${showCompose?`  <section class="card"><p class="muted" style="margin-top:0">寫下最近的心事、煩惱，或任何想說的話。交給雁子後，明天${hm(w)}起床後會收到回信。</p>
+  ${showCompose?`  <section class="card"><p class="muted" style="margin-top:0"><span>寫下最近的心事、煩惱，或任何想說的話。交給雁子後，明天起床後會收到回信</span><span class="num">（${hm(w)}）</span></p>
     <textarea id="ltText" rows="8" placeholder="例：最近工作很多，晚上總是睡不好，腦袋一直在想明天的事……"></textarea>
     <div class="row sb" style="margin-top:8px"><span class="muted">信只存在你自己的紀錄裡。</span><span class="row">${onway?'<button class="ghost sm" data-act="ltComposeT">取消</button>':''}<button class="pri" data-act="ltSend">交給雁子</button></span></div>
-    ${STANDALONE?`<p class="muted" style="margin:10px 0 0;font-size:calc(12px * var(--fs,1))">這個版本的回信，會依你信裡提到的主題，從書裡核對過的段落組成，並標出出處。想要由 AI 讀完你的信、親自回信，可以在 <a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">claude.ai 版</a> 打開日課。</p>`:''}</section>`:''}
+    ${STANDALONE?`<p class="muted" style="margin:10px 0 0;font-size:calc(12px * var(--fs,1))"><span>這個版本的回信，由日課依你信裡提到的煩惱，從事先整理好的內容組成。想要由 AI 讀完你的信、親自寫一封回信，可以使用</span> <a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">claude.ai 版的日課</a></p>`:''}</section>`:''}
   <section class="card" style="margin-top:16px"><h2>信匣</h2>${L.length?`<div class="list">${L.map(x=>`<button class="li ltrow" data-act="ltOpen" data-id="${x.id}"><span class="num muted" style="flex:none">${fmtMD(x.k)}</span><span class="grow">${esc(x.text.slice(0,30))}${x.text.length>30?'…':''}</span>${x.reply?(x.read?'<span class="muted">已讀</span>':'<span class="pill good">新回信</span>'):'<span class="muted">在路上</span>'}</button>`).join('')}</div>`:'<p class="empty">還沒有信。</p>'}</section>`}
 Object.assign(A,{
   ltSend:()=>{const t=$('#ltText').value.trim();if(t.length<5)return toast('多寫幾句吧');ltSafety=MZ_CRISIS.test(t)||MZ_DISTRESS.test(t);editDay(today(),d=>{d.letters=d.letters||[];d.letters.push({id:rid(),t:new Date().toISOString(),text:t,due:ltDue()})});ltCompose=false;ltJustSent=true;setTimeout(()=>{ltJustSent=false},3000);render();window.scrollTo(0,0)},

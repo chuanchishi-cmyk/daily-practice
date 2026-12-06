@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}window.APPLANG=L==="en"?"en":"zh";if(window.APPLANG==="en"){document.documentElement.lang="en";document.write('<script src="i18n-en.js?v=2"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=3"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>日課・使用說明</title>
 <meta name="description" content="番茄鐘、計畫地圖、覺察日記與靜心。免下載、免註冊，加到手機主畫面就是 App。">
@@ -76,14 +76,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <li><b>運動</b><span>瑜珈序列、健身連續模式、跑步配速、每日步數</span><small>最近：健身新增連續模式（11/20）</small></li>
     <li><b>雁書</b><span>把心事寫成信交給雁子，明天起床後收到一封為你寫的長信</span><small>最近：雁書回信改成像一封真正的長信（11/28）</small></li>
     <li><b>從 Claude 匯入</b><span>把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原</span><small>最近：新增「從 Claude 匯入規劃」（12/01）</small></li>
-    <li><b>四季與外觀</b><span>依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放</span><small>最近：四季的底色再分前後兩段（12/06）</small></li>
+    <li><b>四季與外觀</b><span>依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt</span><small>最近：網站版新增越南語（12/06）</small></li>
   </ul>
   <!--/AUTO-FEAT-->
 </section>
 
 <section>
-  <h2>最近更新 <span class="muted" style="font-weight:400"><!--AUTO-VER-->版本 2026.12.06.8<!--/AUTO-VER--></span></h2>
+  <h2>最近更新 <span class="muted" style="font-weight:400"><!--AUTO-VER-->版本 2026.12.06.9<!--/AUTO-VER--></span></h2>
   <ul><!--AUTO-NEWS-->
+    <li><span class="muted">12/06</span>　語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示</li>
     <li><span class="muted">12/06</span>　開場圖示的紙底也染上當季的顏色，和背景融在一起；節氣前後的飄落動態更慢、更輕，細雪分遠近、會隨風輕輕飄</li>
     <li><span class="muted">12/06</span>　四季的底色再分前後兩段（初春／春末、初夏／夏末、初秋／深秋、初冬／深冬），同一個顏色，季節越深顏色越濃一點；App 內和開場畫面一起換。開場動畫放慢一點，節氣前後的開場多停留半秒（輕觸任何地方都能直接進入）</li>
     <li><span class="muted">12/06</span>　開場畫面有了四季的樣子：每季有自己的一句話；平常日子是當季顏色的柔和光暈，節氣前後兩天換成春天的花瓣、夏天的光點、秋天的落葉、冬天的細雪。節氣小圖示從開場畫面拿掉（今日頁的節氣卡不變）</li>
@@ -91,7 +92,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <li><span class="muted">12/06</span>　冬天的底色改成暖杏色：夏天用涼的青、冬天用暖色，看起來更舒服；開場畫面的冬天也換成紅泥色的圓環</li>
     <li><span class="muted">12/06</span>　設定 → 使用說明多了「功能一覽」，網站版的使用指南也用同一份清單，每次更新都會一起換，並附上各功能最近新增的內容</li>
     <li><span class="muted">12/06</span>　日課隨四季變換：依節氣微調底色，春淡綠、夏青、秋赭、冬灰白；開場畫面也換成當季的顏色，附上當令節氣與植物插畫。設定 → 外觀可以關掉</li>
-    <li><span class="muted">12/06</span>　作息觀測第二期：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則</li>
   <!--/AUTO-NEWS--></ul>
   <p class="muted" style="margin:10px 0 0">完整的更新紀錄在 App 的「設定 → 更新紀錄」。</p>
 </section>

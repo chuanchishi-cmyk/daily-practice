@@ -35,8 +35,9 @@
 :root[data-season="summer"][data-phase="late"]:not([data-theme="dark"]){--bg:#e9f2ef;--surface:#f9fcfb;--sunk:#dde9e5;--line:#d1e0db}
 :root[data-season="autumn"][data-phase="early"]:not([data-theme="dark"]){--bg:#f7f1e7;--surface:#fffcf6;--sunk:#efe6d7;--line:#e8dcc9}
 :root[data-season="autumn"][data-phase="late"]:not([data-theme="dark"]){--bg:#f4ece0;--surface:#fffaf3;--sunk:#ece2d1;--line:#e4d7c3}
-:root[data-season="winter"][data-phase="early"]:not([data-theme="dark"]){--bg:#f9f1ec;--surface:#fffaf7;--sunk:#f3e7df;--line:#ecdfd5}
-:root[data-season="winter"][data-phase="late"]:not([data-theme="dark"]){--bg:#f6e9e1;--surface:#fff8f4;--sunk:#efe0d6;--line:#e8d5c9}
+:root[data-season="winter"][data-phase="early"]:not([data-theme="dark"]){--bg:#f1f2f0;--surface:#fffdfa;--sunk:#e9ebe8;--line:#dfe2de;--hint:#a8714b;--pop:#fffaf4}
+:root[data-season="winter"][data-phase="late"]:not([data-theme="dark"]){--bg:#edf0f2;--surface:#fefdfb;--sunk:#e4e8eb;--line:#d9dfe3;--hint:#a8714b;--pop:#fffaf4}
+:root[data-season="summer"]:not([data-theme="dark"]){--hint:#a87548;--pop:#fffbf5}
 @media (prefers-color-scheme: dark){
 :root[data-season="spring"][data-phase="early"]:not([data-theme="light"]){--bg:#1b1d18;--surface:#23271f;--sunk:#1d2019;--line:#3f4538}
 :root[data-season="spring"][data-phase="late"]:not([data-theme="light"]){--bg:#191d16;--surface:#21271d;--sunk:#1b1f18;--line:#3b4434}
@@ -44,16 +45,16 @@
 :root[data-season="summer"][data-phase="late"]:not([data-theme="light"]){--bg:#161c1a;--surface:#1e2623;--sunk:#181f1d;--line:#34423d}
 :root[data-season="autumn"][data-phase="early"]:not([data-theme="light"]){--bg:#1e1a16;--surface:#29231d;--sunk:#211c18;--line:#4a4037}
 :root[data-season="autumn"][data-phase="late"]:not([data-theme="light"]){--bg:#1f1a14;--surface:#2a221a;--sunk:#221c16;--line:#4c4033}
-:root[data-season="winter"][data-phase="early"]:not([data-theme="light"]){--bg:#1f1a17;--surface:#2a221d;--sunk:#221c18;--line:#4c3e35}
-:root[data-season="winter"][data-phase="late"]:not([data-theme="light"]){--bg:#201915;--surface:#2b211b;--sunk:#231b17;--line:#4e3d33}}
+:root[data-season="winter"][data-phase="early"]:not([data-theme="light"]){--bg:#1b1c1d;--surface:#25272a;--sunk:#1d1e20;--line:#3f4246;--hint:#d6a17a;--pop:#2b2622}
+:root[data-season="winter"][data-phase="late"]:not([data-theme="light"]){--bg:#191b1d;--surface:#22262a;--sunk:#1b1d20;--line:#3b4045;--hint:#d6a17a;--pop:#2b2622}:root[data-season="summer"]:not([data-theme="light"]){--hint:#d9a878;--pop:#29251f}}
 :root[data-theme="dark"][data-season="spring"][data-phase="early"]{--bg:#1b1d18;--surface:#23271f;--sunk:#1d2019;--line:#3f4538}
 :root[data-theme="dark"][data-season="spring"][data-phase="late"]{--bg:#191d16;--surface:#21271d;--sunk:#1b1f18;--line:#3b4434}
 :root[data-theme="dark"][data-season="summer"][data-phase="early"]{--bg:#181c1b;--surface:#202624;--sunk:#1a1f1e;--line:#384340}
 :root[data-theme="dark"][data-season="summer"][data-phase="late"]{--bg:#161c1a;--surface:#1e2623;--sunk:#181f1d;--line:#34423d}
 :root[data-theme="dark"][data-season="autumn"][data-phase="early"]{--bg:#1e1a16;--surface:#29231d;--sunk:#211c18;--line:#4a4037}
 :root[data-theme="dark"][data-season="autumn"][data-phase="late"]{--bg:#1f1a14;--surface:#2a221a;--sunk:#221c16;--line:#4c4033}
-:root[data-theme="dark"][data-season="winter"][data-phase="early"]{--bg:#1f1a17;--surface:#2a221d;--sunk:#221c18;--line:#4c3e35}
-:root[data-theme="dark"][data-season="winter"][data-phase="late"]{--bg:#201915;--surface:#2b211b;--sunk:#231b17;--line:#4e3d33}
+:root[data-theme="dark"][data-season="winter"][data-phase="early"]{--bg:#1b1c1d;--surface:#25272a;--sunk:#1d1e20;--line:#3f4246;--hint:#d6a17a;--pop:#2b2622}
+:root[data-theme="dark"][data-season="winter"][data-phase="late"]{--bg:#191b1d;--surface:#22262a;--sunk:#1b1d20;--line:#3b4045;--hint:#d6a17a;--pop:#2b2622}:root[data-theme="dark"][data-season="summer"]{--hint:#d9a878;--pop:#29251f}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{--fs:var(--fsu,1);accent-color:var(--focus);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:calc(14px * var(--fs,1));line-height:1.55}
@@ -288,11 +289,11 @@ body.sleepmode::after{content:'';position:fixed;inset:0;background:rgba(12,9,6,.
 .slptags{margin-top:10px}.slptags .opt{font-size:calc(12px * var(--fs,1))}
 .slpwind .opts{margin-top:8px}.slpexp{margin:8px 0 0}.slpexp b{margin-right:6px}
 .slpx .opts{margin-top:8px;display:grid;gap:8px}.slpx .opt{border-radius:12px;text-align:left;width:100%}.slpx .opt small{display:block;color:var(--muted);font-weight:400}
-.todaynotes{margin:-4px 0 14px;padding:4px 16px;border-radius:var(--r);background:color-mix(in srgb,var(--focus) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--focus) 20%,var(--line))}
-.tn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:9px 0;border-top:1px dashed color-mix(in srgb,var(--focus) 18%,var(--line));font-size:calc(13.5px * var(--fs,1));line-height:1.7}
+.todaynotes{margin:-4px 0 14px;padding:4px 16px;border-radius:var(--r);background:color-mix(in srgb,var(--hint,var(--focus)) 6%,var(--pop,var(--surface)));border:1px solid color-mix(in srgb,var(--hint,var(--focus)) 20%,var(--line))}
+.tn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:9px 0;border-top:1px dashed color-mix(in srgb,var(--hint,var(--focus)) 18%,var(--line));font-size:calc(13.5px * var(--fs,1));line-height:1.7}
 .todaynotes>.tn:first-child{border-top:0}
-.tnmore>.tn:first-child{border-top:1px dashed color-mix(in srgb,var(--focus) 18%,var(--line))}
-.tnk{flex:none;min-width:4.5em;font-size:calc(11.5px * var(--fs,1));color:var(--focus);font-weight:700;letter-spacing:.06em}
+.tnmore>.tn:first-child{border-top:1px dashed color-mix(in srgb,var(--hint,var(--focus)) 18%,var(--line))}
+.tnk{flex:none;min-width:4.5em;font-size:calc(11.5px * var(--fs,1));color:var(--hint,var(--focus));font-weight:700;letter-spacing:.06em}
 .tnk.num{font-family:var(--f-mono);letter-spacing:0}
 .tn.hot .tnk{color:var(--accent)}
 .tnt{flex:1 1 16em;min-width:0}
@@ -414,7 +415,7 @@ td.num,th.num{text-align:right}
 .next b{display:block;font-size:calc(12px * var(--fs,1));color:var(--muted);font-weight:500;margin-bottom:4px}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(36,28,20,.36);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;animation:mFade .2s ease both}
-.modal .box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(50,32,15,.20);animation:mUp .28s cubic-bezier(.2,.7,.2,1) both}
+.modal .box{background:var(--pop,var(--surface));border:1px solid var(--line);border-radius:18px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(50,32,15,.20);animation:mUp .28s cubic-bezier(.2,.7,.2,1) both}
 @keyframes mFade{from{opacity:0}}@keyframes mUp{from{opacity:0;transform:translateY(12px) scale(.98)}}
 .modal a:not(.btn),main a:not(.btn):not(.xlink){color:var(--focus)}
 .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:8px;font-size:calc(13px * var(--fs,1));z-index:60;max-width:calc(100% - 32px)}
@@ -439,6 +440,8 @@ nav.rail .sharebtn{margin:12px 6px 0;background:var(--focus);border-color:var(--
 .likert::before{content:"不像我";font-size:calc(11px * var(--fs,1));color:var(--muted);margin-right:4px}
 .likert::after{content:"很像我";font-size:calc(11px * var(--fs,1));color:var(--muted);margin-left:4px}
 .callout{background:var(--sunk);padding:10px 14px;border-radius:12px}
+:root[data-season="winter"] :is(.banner,.callout,.tips),:root[data-season="summer"] :is(.banner,.callout,.tips){background:color-mix(in srgb,var(--hint) 5%,var(--pop))}
+:root[data-season="winter"] :is(.todaynotes,.coach),:root[data-season="summer"] :is(.todaynotes,.coach){background:color-mix(in srgb,var(--hint) 3.5%,var(--pop));border-color:color-mix(in srgb,var(--hint) 13%,var(--line))}
 .guide ul{margin:0;padding-left:18px}
 .likert.v6 button{width:40px}
 nav.rail .fbbtn{margin:6px 6px 0;color:var(--muted);font-size:calc(12px * var(--fs,1))}
@@ -751,7 +754,7 @@ main .grid2+.setgrp{margin-top:26px}
 .addwid{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin:6px 0 16px;padding:14px 16px;border:1px dashed var(--line);border-radius:var(--r);background:transparent;text-align:left;color:var(--ink)}
 .addwid span{color:var(--muted);font-size:calc(12.5px * var(--fs,1))}
 .addwid:hover{background:var(--sunk)}
-.tipcard{--seal:var(--focus);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 14px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--seal) 22%,var(--line));border-radius:var(--r);background:linear-gradient(120deg,var(--surface) 55%,color-mix(in srgb,var(--seal) 6%,var(--surface)));box-shadow:var(--shadow);animation:foldin .3s ease}
+.tipcard{--seal:var(--hint,var(--focus));display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 14px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--seal) 22%,var(--line));border-radius:var(--r);background:linear-gradient(120deg,var(--surface) 55%,color-mix(in srgb,var(--seal) 6%,var(--surface)));box-shadow:var(--shadow);animation:foldin .3s ease}
 .tipcard.isnew{--seal:var(--accent)}
 .tipcard.isrev{--seal:#b8924a}
 .tipcard.isbk{--seal:var(--warn)}
@@ -782,7 +785,7 @@ main .grid2+.setgrp{margin-top:26px}
 .mzmore>p{margin:0;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--focus) 30%,var(--line));line-height:1.8;font-size:calc(13.5px * var(--fs,1))}
 .lastnext{display:flex;flex-direction:column;gap:2px;margin:10px auto 0;max-width:420px;padding:10px 14px;background:var(--sunk);border-radius:12px;text-align:left;font-size:calc(13.5px * var(--fs,1))}
 .lastnext .muted{font-size:calc(11.5px * var(--fs,1))}
-.coach{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 14px;padding:10px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--focus) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--focus) 22%,var(--line));font-size:calc(13.5px * var(--fs,1));line-height:1.7}
+.coach{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 14px;padding:10px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--hint,var(--focus)) 8%,var(--pop,var(--surface)));border:1px solid color-mix(in srgb,var(--hint,var(--focus)) 22%,var(--line));font-size:calc(13.5px * var(--fs,1));line-height:1.7}
 .coach-k{flex:none;font-size:calc(11.5px * var(--fs,1));color:var(--focus);font-weight:700;letter-spacing:.06em}
 .blkcoach{margin:10px 0 0;font-size:calc(12.5px * var(--fs,1));color:var(--muted);line-height:1.6}
 .jfb{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
@@ -1470,7 +1473,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.10'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.11'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2109,8 +2112,9 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'minor',t:'冬天的 App 內改成冷中帶暖：底色是淡雅的灰白（初冬）到霜灰（冬末），今日小語、提示卡和對話框用淡淡的暖色；夏天也一樣用暖色提示配涼的底色，春秋維持同一色系'},
  {d:'2026-12-06',lv:'minor',t:'冬天的開場畫面與圖示改回冷色（淡灰白、銀灰），像窗外的雪；App 內維持暖杏，像回到屋裡。平常日子的開場留一點淡淡的暖光'},
- {d:'2026-12-06',lv:'minor',t:'語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示'},
+ {d:'2026-12-06',lv:'major',t:'語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示'},
  {d:'2026-12-06',lv:'fix',t:'英文版整理：補齊靜心回饋、功能說明、提示文字等整句翻譯，不再出現中英夾雜；雁書頁的說明改成現在的寫法'},
  {d:'2026-12-06',lv:'minor',t:'開場圖示的紙底也染上當季的顏色，和背景融在一起；節氣前後的飄落動態更慢、更輕，細雪分遠近、會隨風輕輕飄'},
  {d:'2026-12-06',lv:'fix',t:'深色模式的節氣卡：插畫縮小放在標題旁，說明文字不再被插畫擋住'},
@@ -2123,13 +2127,13 @@ const CHANGELOG=[
  {d:'2026-12-06',lv:'fix',t:'卡片和提示框不再用彩色的邊條（例如「上次給自己的提醒」、我的節奏的核心驅動卡），改成整塊淡底色；側欄目前頁面也改成淡淡的浮起'},
  {d:'2026-12-06',lv:'minor',t:'日課隨四季變換：依節氣微調底色，春淡綠、夏青、秋赭、冬灰白；開場畫面也換成當季的顏色，附上當令節氣與植物插畫。設定 → 外觀可以關掉'},
  {d:'2026-12-06',lv:'fix',t:'文字更安靜：「目標衝刺」改名「目標準備」；拿掉驚嘆號，「達標」「逾期」「未完成」改成「到目標了」「放了 3 天」「練到一半」這類不催促的說法'},
- {d:'2026-12-06',lv:'minor',t:'作息觀測第二期：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則'},
+ {d:'2026-12-06',lv:'major',t:'作息觀測：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則'},
  {d:'2026-12-06',lv:'minor',t:'目標衝刺：成績可以設目標分數，上方列出「最新／目標／還差」，折線圖畫出目標虛線；托福 1–6 的總分照四科平均、四捨五入到 0.5'},
  {d:'2026-12-06',lv:'minor',t:'練習計時跑完一組，可以順手記「錯幾題／共幾題」；計時項目可設題型目標（最多錯幾題），會顯示近 5 次平均錯幾題、離目標還差多少'},
  {d:'2026-12-06',lv:'minor',t:'目標衝刺每週的回顧（預設週日，可改）：這週練習幾組、錯題新增與複習、最常錯的地方、離目標多遠、哪些項目已連續兩週在目標內可以減量，可以複製成文字'},
  {d:'2026-12-06',lv:'minor',t:'日期可以勾「還沒報名」：日期旁標「預定」，報名截止前一週起在今日頁提醒「記得報名」'},
  {d:'2026-12-06',lv:'fix',t:'「托福 0–30」計分只在有舊成績時才出現'},
- {d:'2026-12-01',lv:'minor',t:'新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）'},
+ {d:'2026-12-01',lv:'major',t:'新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）'},
  {d:'2026-12-01',lv:'minor',t:'claude.ai 版的匯入，也可以直接貼一般文字的規劃，由 AI 整理成可以匯入的格式'},
  {d:'2026-12-01',lv:'minor',t:'月曆可以顯示匯入的行程，工作上班頁的「行程」也會一起列出'},
  {d:'2026-11-30',lv:'major',t:'作息觀測：睡前一小時的收工卡、過了睡覺時間畫面自動調暗、早上記錄昨晚的情況，還能選一個兩週的睡眠小實驗'},
@@ -2192,7 +2196,7 @@ const CHANGELOG=[
  {d:'2026-11-20',lv:'minor',t:'計畫地圖：各階段可以同時進行，最小一步會從其他階段遞補，也能「換一個」；新增「跟著一套課程」的計畫，一個單元一個單元「看 → 做 → 檢查」，順序不拘'},
  {d:'2026-11-20',lv:'minor',t:'作息觀測：我的節奏頁加上每兩週的作息變化；實際作息跟測驗差很多時，會先問你要不要更新'},
  {d:'2026-11-20',lv:'minor',t:'我的節奏：可選擇打開「驅動力對照」，比較最近日記裡常出現的價值和測驗結果'},
- {d:'2026-11-20',lv:'minor',t:'雁書開放：寫一封信，起床後收到回信；書中觀點已逐段對照原書，並標出章節或頁碼'},
+ {d:'2026-11-20',lv:'major',t:'雁書開放：寫一封信，起床後收到回信；書中觀點已逐段對照原書，並標出章節或頁碼'},
  {d:'2026-11-20',lv:'fix',t:'統計頁的專注時間標明是番茄鐘，並列出另外的練習計時與合計，和今日頁的「今天專注」對得起來'},
  {d:'2026-11-20',lv:'minor',t:'新頁面「運動」：瑜珈序列與呼吸節拍、健身組數與組間休息、跑步單車游泳配速、每日步數（在用途或設定裡打開）'},
  {d:'2026-11-20',lv:'minor',t:'作息觀測：早上記一下昨晚的睡眠，每週一收到作息報告'},

@@ -37,9 +37,13 @@ io.open(os.path.join(ROOT,'index.html'),'w',encoding='utf8').write(out)
 import re,html as H
 ver=re.search(r"const APP_VER='([^']*)'",s).group(1)
 cl=s[s.index('const CHANGELOG=['):]
-items=re.findall(r"\{d:'(\d{4}-\d\d-\d\d)',lv:'(major|minor)',t:'([^']*)'\}",cl[:cl.index('];')])[:8]
+items=re.findall(r"\{d:'(\d{4}-\d\d-\d\d)',lv:'(major)',t:'([^']*)'\}",cl[:cl.index('];')])[:4]
+def short(t):
+  x=re.split('[；。]',t)[0]
+  return x if len(x)<=70 else x[:x.rfind('、',0,70)]+'等'
+
 GP=os.path.join(ROOT,'guide.html');g=io.open(GP,encoding='utf8').read()
-li=''.join('\n    <li><span class="muted">%s</span>　%s</li>'%(d[5:].replace('-','/'),H.escape(t)) for d,lv,t in items)+'\n  '
+li=''.join('\n    <li>%s</li>'%H.escape(short(t)) for d,lv,t in items)+'\n  '
 g=re.sub(r'<!--AUTO-NEWS-->.*?<!--/AUTO-NEWS-->','<!--AUTO-NEWS-->'+li+'<!--/AUTO-NEWS-->',g,flags=re.S)
 g=re.sub(r'<!--AUTO-VER-->.*?<!--/AUTO-VER-->','<!--AUTO-VER-->版本 '+ver+'<!--/AUTO-VER-->',g,flags=re.S)
 # guide.html：功能一覽跟著 src 的 GUIDE_FEAT 與 CHANGELOG 自動更新（每項附最近 60 天新增的一則）
@@ -52,7 +56,7 @@ def recent(f):
     if d>=lim and any(k in re.split('[，：（]',t)[0] for k in f['kw']):
       i=t.find('：');body=t[i+1:] if 0<=i<=8 else t
       x=re.split('[，；：（]',body)[0];x=x.split('、')[0] if len(x)>24 else x
-      return '<small>最近：%s（%s）</small>'%(H.escape(x),d[5:].replace('-','/'))
+      return ''  # 使用說明只放使用者需要知道的：不列各功能的最近變動
   return ''
 fl='\n  <ul class="feat">'+''.join('\n    <li><b>%s</b><span>%s</span>%s</li>'%(H.escape(f['n']),H.escape(f['d']),recent(f)) for f in gf)+'\n  </ul>\n  '
 g=re.sub(r'<!--AUTO-FEAT-->.*?<!--/AUTO-FEAT-->','<!--AUTO-FEAT-->'+fl+'<!--/AUTO-FEAT-->',g,flags=re.S)

@@ -1,4 +1,4 @@
-// 功能一覽：設定的使用說明與 guide.html 共用 GUIDE_FEAT，附最近新增；卡片不再用彩色左邊條、上邊條
+// 功能一覽：設定的使用說明與 guide.html 共用 GUIDE_FEAT，guide.html 不附逐條變動；卡片不再用彩色左邊條、上邊條
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const SP=require('os').tmpdir()+'/';const SRC=path.join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tgf.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));
@@ -6,7 +6,7 @@ const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const g=fs.readFileSync(path.join(__dirname,'../../guide.html'),'utf8'),src=fs.readFileSync(SRC,'utf8');
 const names=JSON.parse(/const GUIDE_FEAT=(\[.*?\]);\n/.exec(src)[1]).map(f=>f.n);
 ok(names.every(n=>g.includes('<b>'+n.replace('&','&amp;')+'</b>')),'guide.html 的功能一覽和 App 內的清單一致（'+names.length+' 項）');
-ok(/<small>最近：/.test(g),'guide.html 每項附上最近新增的內容');
+ok(!/<small>最近：/.test(g)&&/最近新增的功能/.test(g)&&!/12\/06<\/span>/.test(g),'guide.html 只放使用者需要的：功能說明與最近新增的功能，沒有逐條更新紀錄');
 const c=await b.newContext({viewport:{width:390,height:844}});
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   const k=new Date(Date.now()-864e5+8*3600e3).toISOString().slice(0,10);if(!localStorage.getItem('studydesk-v1'))localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{}},days:{[k]:{date:k,j:{practice:[{id:'p1',min:10,method:'感受呼吸',next:'把呼吸用得更綿密'}]}}},mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))});

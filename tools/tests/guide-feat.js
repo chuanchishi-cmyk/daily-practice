@@ -1,0 +1,21 @@
+// 功能一覽：設定的使用說明與 guide.html 共用 GUIDE_FEAT，附最近新增；卡片不再用彩色左邊條、上邊條
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const SP=require('os').tmpdir()+'/';const SRC=path.join(__dirname,'../../src/studydesk.html');
+(async()=>{const b=await chromium.launch();const errs=[];let fail=0;
+fs.writeFileSync(SP+'tgf.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));
+const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
+const g=fs.readFileSync(path.join(__dirname,'../../guide.html'),'utf8'),src=fs.readFileSync(SRC,'utf8');
+const names=JSON.parse(/const GUIDE_FEAT=(\[.*?\]);\n/.exec(src)[1]).map(f=>f.n);
+ok(names.every(n=>g.includes('<b>'+n.replace('&','&amp;')+'</b>')),'guide.html 的功能一覽和 App 內的清單一致（'+names.length+' 項）');
+ok(/<small>最近：/.test(g),'guide.html 每項附上最近新增的內容');
+const c=await b.newContext({viewport:{width:390,height:844}});
+await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
+  const k=new Date(Date.now()-864e5+8*3600e3).toISOString().slice(0,10);if(!localStorage.getItem('studydesk-v1'))localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{}},days:{[k]:{date:k,j:{practice:[{id:'p1',min:10,method:'感受呼吸',next:'把呼吸用得更綿密'}]}}},mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))});
+const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
+await pg.goto('file://'+SP+'tgf.html#prefs');await pg.waitForTimeout(700);
+await pg.$eval('.featd',d=>d.open=true);const t=await pg.textContent('.featd');
+ok(/目標準備/.test(t)&&/從 Claude 匯入/.test(t)&&/最近：/.test(t),'設定 → 使用說明：功能一覽（含最近新增）');
+const stripes=await pg.evaluate(()=>{const bad=[];document.querySelectorAll('*').forEach(e=>{const s=getComputedStyle(e);for(const sd of ['Left','Top']){const w=parseFloat(s['border'+sd+'Width']);if(w>=2&&s['border'+sd+'Style']==='solid'&&e.offsetWidth>60&&parseFloat(s['border'+(sd==='Left'?'Right':'Bottom')+'Width'])<w)bad.push(e.className||e.tagName)}});return bad});
+ok(!stripes.length,'設定頁沒有單邊的彩色邊條（'+stripes.join('、')+'）');
+await pg.goto('file://'+SP+'tgf.html#mind');await pg.waitForTimeout(600);
+const ln=await pg.$('.lastnext');ok(!!ln&&await ln.evaluate(e=>parseFloat(getComputedStyle(e).borderLeftWidth))===0,'「上次給自己的提醒」不再有左邊條');
+console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

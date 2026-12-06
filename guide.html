@@ -35,6 +35,7 @@ li{margin:4px 0}
 .feat li{background:var(--sunk);border-radius:12px;padding:10px 12px;margin:0}
 .feat b{display:block}
 .feat span{color:var(--muted);font-size:14px}
+.feat small{display:block;margin-top:4px;color:var(--sage);font-size:13px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -61,24 +62,29 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 <section>
   <h2>日課是什麼？</h2>
   <p style="margin:0 0 12px">給準備考試、寫論文、想好好專注的人的每日練習空間。免下載、免註冊、免費，手機和電腦都能用。</p>
+  <!--AUTO-FEAT-->
   <ul class="feat">
-    <li><b>今日</b><span>今天和明天的三件事、隨手記，節氣與今日小卡</span></li>
-    <li><b>工作上班</b><span>休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談</span></li>
-    <li><b>番茄鐘與白噪音</b><span>專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響</span></li>
-    <li><b>計畫地圖</b><span>大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」</span></li>
-    <li><b>目標衝刺</b><span>考試、比賽、演出的倒數，分段練習計時、紀錄與複習</span></li>
-    <li><b>靜心與覺察日記</b><span>計時靜坐與禪師回饋，記錄情緒與每日回顧</span></li>
-    <li><b>我的節奏與作息觀測</b><span>找出精力高峰與動力來源，睡眠紀錄每兩週校正</span></li>
-    <li><b>隨手記</b><span>每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開，太長的會先收起</span></li>
-    <li><b>月曆與統計</b><span>看見每天、每週、每月的累積</span></li>
-    <li><b>運動</b><span>瑜珈序列、健身連續模式、跑步配速、每日步數</span></li>
-    <li><b>雁書</b><span>託雁捎書：把心事寫成信交給雁子，明天起床後收到回信</span></li>
+    <li><b>今日</b><span>今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒</span><small>最近：今日小語不再是固定公式（11/27）</small></li>
+    <li><b>工作上班</b><span>休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談</span><small>最近：新頁面「工作上班」（11/20）</small></li>
+    <li><b>番茄鐘與白噪音</b><span>專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響</span><small>最近：白噪音新增「露營烤火」（11/20）</small></li>
+    <li><b>計畫地圖</b><span>大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」</span><small>最近：各階段可以同時進行（11/20）</small></li>
+    <li><b>目標準備</b><span>考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧</span><small>最近：成績可以設目標分數（12/06）</small></li>
+    <li><b>靜心與覺察日記</b><span>計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧</span><small>最近：靜心結束前先響兩聲木魚（11/29）</small></li>
+    <li><b>我的節奏與作息觀測</b><span>找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照</span><small>最近：「我的節奏」多了「睡眠和白天」（12/06）</small></li>
+    <li><b>隨手記</b><span>每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開</span><small>最近：工作上班頁的隨手記和今日的分開（11/20）</small></li>
+    <li><b>月曆與統計</b><span>看見每天、每週、每月的累積，匯入的行程也在月曆上</span><small>最近：月曆可以顯示匯入的行程（12/01）</small></li>
+    <li><b>運動</b><span>瑜珈序列、健身連續模式、跑步配速、每日步數</span><small>最近：健身新增連續模式（11/20）</small></li>
+    <li><b>雁書</b><span>把心事寫成信交給雁子，明天起床後收到一封為你寫的長信</span><small>最近：雁書回信改成像一封真正的長信（11/28）</small></li>
+    <li><b>從 Claude 匯入</b><span>把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原</span><small>最近：新增「從 Claude 匯入規劃」（12/01）</small></li>
+    <li><b>四季與外觀</b><span>依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放</span><small>最近：依節氣微調底色（12/06）</small></li>
   </ul>
+  <!--/AUTO-FEAT-->
 </section>
 
 <section>
-  <h2>最近更新 <span class="muted" style="font-weight:400"><!--AUTO-VER-->版本 2026.12.06.3<!--/AUTO-VER--></span></h2>
+  <h2>最近更新 <span class="muted" style="font-weight:400"><!--AUTO-VER-->版本 2026.12.06.4<!--/AUTO-VER--></span></h2>
   <ul><!--AUTO-NEWS-->
+    <li><span class="muted">12/06</span>　設定 → 使用說明多了「功能一覽」，網站版的使用指南也用同一份清單，每次更新都會一起換，並附上各功能最近新增的內容</li>
     <li><span class="muted">12/06</span>　日課隨四季變換：依節氣微調底色，春淡綠、夏青、秋赭、冬灰白；開場畫面也換成當季的顏色，附上當令節氣與植物插畫。設定 → 外觀可以關掉</li>
     <li><span class="muted">12/06</span>　作息觀測第二期：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則</li>
     <li><span class="muted">12/06</span>　目標衝刺：成績可以設目標分數，上方列出「最新／目標／還差」，折線圖畫出目標虛線；托福 1–6 的總分照四科平均、四捨五入到 0.5</li>
@@ -86,7 +92,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <li><span class="muted">12/06</span>　目標衝刺每週的回顧（預設週日，可改）：這週練習幾組、錯題新增與複習、最常錯的地方、離目標多遠、哪些項目已連續兩週在目標內可以減量，可以複製成文字</li>
     <li><span class="muted">12/06</span>　日期可以勾「還沒報名」：日期旁標「預定」，報名截止前一週起在今日頁提醒「記得報名」</li>
     <li><span class="muted">12/01</span>　新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）</li>
-    <li><span class="muted">12/01</span>　claude.ai 版的匯入，也可以直接貼一般文字的規劃，由 AI 整理成可以匯入的格式</li>
   <!--/AUTO-NEWS--></ul>
   <p class="muted" style="margin:10px 0 0">完整的更新紀錄在 App 的「設定 → 更新紀錄」。</p>
 </section>

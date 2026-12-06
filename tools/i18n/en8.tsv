@@ -2326,3 +2326,14 @@
 =目標準備：考試、比賽、演出、發表都能用	Goal Prep: for exams, races, performances and talks
 =目標準備不只用在考試	Goal Prep isn't just for exams
 =目標準備的練習計時會記錄下來：目標準備頁顯示今天、本週做了幾組，也會出現在今日和統計（不算番茄）	Goal Prep practice timers are now recorded: see today's and this week's sets on the Goal Prep page, plus on Today and in Stats (not counted as pomodoros)
+=設定 → 使用說明多了「功能一覽」，網站版的使用指南也用同一份清單，每次更新都會一起換，並附上各功能最近新增的內容	Settings → Help now has a feature overview; the website's guide uses the same list, updates with every release, and notes what's new for each feature
+=提示文字安靜和溫暖的說法穿插出現（例如「番茄完成」「番茄完成！」「完成一個番茄」）	Messages now alternate between quiet and warmer phrasings
+=卡片和提示框不再用彩色的邊條（例如「上次給自己的提醒」、我的節奏的核心驅動卡），改成整塊淡底色；側欄目前頁面也改成淡淡的浮起	Cards and notes no longer use colored edge stripes (e.g. "Your last reminder to yourself", the core-driver cards); they use a soft background instead, and the current page in the sidebar is gently raised
+=功能一覽（會跟著更新）	Feature overview (kept up to date)
+=番茄完成！	Pomodoro done!
+=完成一個番茄	One pomodoro done
+=完成了！	Done!
+=這一組做完了。	This set is done.
+=收到了，謝謝你。	Got it — thank you.
+=到目標了，很好！	Target reached — nice!
+=今天走到目標了。	You reached today's target.

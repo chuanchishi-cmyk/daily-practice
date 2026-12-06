@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js、season-theme.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js、season-theme.js、guide-feat.js）
 ```
 
 ---
@@ -762,6 +762,12 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **開場畫面**：底色與圓環顏色隨季節（秋沿用原本的米色與金色）；名稱下方多一行當令節氣與植物（「大雪・松枝」）和 `art/jieqi` 的小插畫（載入失敗就只顯示文字）。開場畫面的 inline script 用近似節氣日先判斷季節，主程式再用 `jqNow` 校正。
 - **文字安靜化**（照第 37 節）：頁名「目標衝刺」→「目標準備」（使用者自訂的名稱不受影響；更新紀錄裡的舊名稱保留）；拿掉提示裡的驚嘆號（番茄完成、計時完成、考完、回饋）；「達標」→「到目標了」、「目標達成」→「目標做到了」、錯題「逾期」→「放了 N 天」、練習計時「未完成」→「練到一半」、「衝刺策略」→「準備方式」、「同步失敗」→「這次沒同步上」。書名、引文、偵測用的關鍵字不改。
 - 測試：`tools/tests/season-theme.js`。
+
+## 36x. 功能一覽連動、文字穿插、去掉邊條設計（2026-12-06）
+- **功能一覽**：`GUIDE_FEAT`（名稱、說明、關鍵字）是唯一來源。設定 → 使用說明的「功能一覽（會跟著更新）」與 guide.html 的 `<!--AUTO-FEAT-->` 區都由它產生；`tools/build.py` 每次發版重寫 guide.html。每項附「最近：…（日期）」：近 60 天 CHANGELOG（minor／major）中，第一個子句（到第一個「，：（」為止）含該項關鍵字的最新一則，摘要取冒號後（冒號前不超過 8 字時）的第一個子句。**新增頁面或大功能時，在 `GUIDE_FEAT` 加一項**；一般更新只要寫進 CHANGELOG 就會自動帶入。
+- **文字穿插**（修正 36w 的一律安靜）：同一件事準備幾種說法，安靜和溫暖的穿插（`pvR` 每次隨機、`pvD` 畫面上依日期與三小時時段輪替）：番茄完成通知與紀錄標題、練習計時完成（`DONE_V`）、考後提示（各加「辛苦了！」版本）、回饋送出、進度條完成、運動步數到目標。
+- **不用彩色邊條**：拿掉單邊的彩色 border／inset（`.lastnext`、`.callout`、`.mdue`、`.mkrule`、`.quote blockquote`、月曆 `.tag.ms`、核心驅動卡的上邊條、側欄目前頁面的左邊條），改成整塊淡底色與圓角；我的節奏的步驟列改成圓角分段進度條。`tools/tests/guide-feat.js` 會檢查單邊邊條。
+- 測試：`tools/tests/guide-feat.js`。
 
 ## 37. 設計大方向（四季主題、開場畫面、文字安靜化已於 2026-12-06 套用，見 36w）
 

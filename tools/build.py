@@ -42,5 +42,19 @@ GP=os.path.join(ROOT,'guide.html');g=io.open(GP,encoding='utf8').read()
 li=''.join('\n    <li><span class="muted">%s</span>　%s</li>'%(d[5:].replace('-','/'),H.escape(t)) for d,lv,t in items)+'\n  '
 g=re.sub(r'<!--AUTO-NEWS-->.*?<!--/AUTO-NEWS-->','<!--AUTO-NEWS-->'+li+'<!--/AUTO-NEWS-->',g,flags=re.S)
 g=re.sub(r'<!--AUTO-VER-->.*?<!--/AUTO-VER-->','<!--AUTO-VER-->版本 '+ver+'<!--/AUTO-VER-->',g,flags=re.S)
+# guide.html：功能一覽跟著 src 的 GUIDE_FEAT 與 CHANGELOG 自動更新（每項附最近 60 天新增的一則）
+import json,datetime
+gf=json.loads(re.search(r"const GUIDE_FEAT=(\[.*?\]);\n",s).group(1))
+allc=re.findall(r"\{d:'(\d{4}-\d\d-\d\d)',lv:'(major|minor)',t:'([^']*)'\}",cl[:cl.index('];')])
+lim=(datetime.date.fromisoformat(ver[:10].replace('.','-'))-datetime.timedelta(days=60)).isoformat() if re.match(r'\d{4}\.\d\d\.\d\d',ver) else ''
+def recent(f):
+  for d,lv,t in allc:
+    if d>=lim and any(k in re.split('[，：（]',t)[0] for k in f['kw']):
+      i=t.find('：');body=t[i+1:] if 0<=i<=8 else t
+      x=re.split('[，；：（]',body)[0];x=x.split('、')[0] if len(x)>24 else x
+      return '<small>最近：%s（%s）</small>'%(H.escape(x),d[5:].replace('-','/'))
+  return ''
+fl='\n  <ul class="feat">'+''.join('\n    <li><b>%s</b><span>%s</span>%s</li>'%(H.escape(f['n']),H.escape(f['d']),recent(f)) for f in gf)+'\n  </ul>\n  '
+g=re.sub(r'<!--AUTO-FEAT-->.*?<!--/AUTO-FEAT-->','<!--AUTO-FEAT-->'+fl+'<!--/AUTO-FEAT-->',g,flags=re.S)
 io.open(GP,'w',encoding='utf8').write(g)
 print('built')

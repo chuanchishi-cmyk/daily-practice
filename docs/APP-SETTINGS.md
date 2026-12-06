@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js）
 ```
 
 ---
@@ -600,7 +600,7 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **新欄位**（全選填）：`src` 出處、`rule` 規則・下次怎麼做、`edited`；`causes` 可多個；`hist[].ok` 多一個 `'fuzzy'`。舊卡不用遷移。
 - **卡片**：題目、錯因、出處、規則第一句；「看正解」收正解與完整規則；「已複習 n/5 次・下次 m/d」（n＝`stage`）。列表只留「編輯」「×」；編輯不動 `stage/due/hist`。
 - **複習模式**（`revOpen`，彈窗 `.revbox`）：一次一張，先只顯示題目、出處、錯因與「先重做一次」提示，按「翻面」（空白鍵）才出現正解與規則，再選忘了／模糊／記得（鍵盤 1／2／3）。記得：下一輪；模糊：輪次不變、明天；忘了：第一輪、明天。結束顯示三種各幾題。今日頁「待複習項目」的「開始複習」直接開這個模式。
-- 第二批（每日上限、篩選搜尋、近期錯因前三、同類錯誤附加、從計時與隨手記加錯題）、第三批（目標分數、計時記錯題數、週回顧、預定日期）尚未做。
+- 第二批（每日上限、篩選搜尋、近期錯因前三、同類錯誤附加、從計時與隨手記加錯題）、第三批（見 36u）已完成。
 - 測試：`tools/tests/mistakes-v2.js`。
 
 ## 36h. 2026-11-27：錯題本第二批、節氣五天、《牛的印跡》
@@ -611,7 +611,7 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 「最近常錯」（`mkTop`）：近 7 天／近 30 天／全部的「科目・錯因」前三名與各錯因總數；點一個就篩出那些卡（切到「全部」）。
 - 同類錯誤（`mkSimHTML`）：表單選了科目＋錯因，若已有同科目且錯因相同的卡，提示張數，可選一張「附加到這張」：該卡 `stage=0`、`due=明天`、`again+1`、`agains` 記下日期與這次的題目／出處；卡片與複習模式顯示「又錯 N 次」。
 - 從別處加：練習計時完成（`TPOST`）的列多一個「記到錯題本」，依計時名稱比對科目自動帶入；隨手記視窗每則有「轉到錯題本」，題目帶入表單，加入（或附加）後那則隨手記標成處理完。
-- 第三批（目標分數與差距、計時記錯題數與題型目標、一週回顧卡、預定日期與報名提醒、托福 0–30 只在有舊成績時顯示）尚未做。
+- 第三批已於 2026-12-06 完成，見 36u。
 
 **節氣卡五天**：`JQ_DAYS[節氣]=[前兩天, 前一天, 後一天, 後兩天]`，當天沿用 `JQ` 第四欄；`jqLine(nm,off,line)`。前一天的句子多以「明天＿＿」開頭。英文翻譯在 en8.tsv。
 
@@ -739,6 +739,16 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 只新增或更新，不刪資料。每筆匯入的項目都帶 `imp` 批次記號；`sd-imp` 保留最近 3 批（存在這台裝置）。「復原這次匯入」只拿掉這批加的項目，被取代的睡眠紀錄、目標日期、作息設定改回原值，匯入後自己記的東西不受影響。
 - 不匯入番茄、專注等「做過了」的統計。
 - 測試：`tools/tests/import-claude.js`。
+
+## 36u. 錯題本第三批：看得出距離（2026-12-06）
+規格表「目標衝刺的其他改善」第 1–5 項＋刪除第 1 項。
+- **目標分數**：`cfg.scoreTarget[計分方式][項目]`（自訂／1–6／0–30 分開存）。成績卡右上「目標分數」展開輸入；有目標時上方一張「最新／目標／還差」（還差寫「還差 0.5」、到了寫「已在目標內」）；折線圖每項畫一條同色虛線（`lineChart` 的 `series[].tgt`）。總分沿用 `scoreTotal`：1–6 為四科平均、四捨五入到 0.5（4.75→5.0、4.25→4.5）。
+- **計時記錯題數**：跑完一組後的提示列多「這組（選填）錯＿題／共＿題」，存到該筆 `day.tests[i].wrong`、`qn`（規格寫 `of`，但 `of` 已用來記段數，所以總題數改叫 `qn`）。旁邊原有「記到錯題本」。
+- **題型目標**：計時「自訂」裡可填「最多錯幾題」（`cfg.timers[i].maxWrong`）；計時器下方「今天 N 組・本週 N 組」後加「近 5 次平均錯 x 題，目標 n 題內，還差 y 題」或「在目標內」（近 60 天、有填錯題數的紀錄）。
+- **一週回顧卡**：回顧日（`cfg.exRevDow`，預設週日，卡上可改）與隔天，目標衝刺頁上方出現；按「收起」這週不再自動出現（`sd-exrev`），右上「本週回顧」隨時打開。內容：本週練習組數與分鐘、錯題新增與複習次數、近 7 天最常錯的前三、最新成績離目標多遠、題型目標連續兩週都達到的項目（「可以減量」）。「複製成文字」可貼給老師或 AI。
+- **預定與報名提醒**：日期卡「還沒報名」（`exams[i].tentative`）→ 日期旁標「預定」，可填「報名到」（`regBy`）；截止前 7 天起今日頁提醒「記得報名」，當天、過了也會提醒確認。取消勾選就清掉。
+- **托福 0–30**：只有已存 `scale:'30'` 的成績（或目前就是 0–30）才出現在計分方式切換。
+- 測試：`tools/tests/exam-targets.js`。
 
 ## 37. 設計大方向（之後的文字、主題、插畫可參照，尚未全面套用）
 

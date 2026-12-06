@@ -1,0 +1,109 @@
+=日課・使用說明	Daily Practice · Guide
+=日課 App 圖示	Daily Practice app icon
+=Daily Practice・每天一點，日積月累	Daily Practice · A little each day adds up
+=開始使用	Get started
+=日課是什麼？	What is Daily Practice?
+=給準備考試、寫論文、想好好專注的人的每日練習空間。免下載、免註冊、免費，手機和電腦都能用。	A daily practice space for people preparing for exams, writing a thesis, or wanting to focus well. No download, no sign-up, free — works on phone and computer.
+=最近新增的功能	Recently added
+=網站版可以切換中文、English、Tiếng Việt，在「設定 → 外觀與語言」選擇。	The website version switches between Chinese, English and Tiếng Việt — choose in “Settings → Appearance & language”.
+=「我的節奏」新增「睡眠和白天」：用你自己的紀錄，看睡得好的日子，白天的專注和心情有什麼不同。	“My rhythm” adds “Sleep and your day”: using your own records, see how focus and mood differ on days after good sleep.
+=在 Claude 整理好的行程、計畫和目標日，可以一次放進日課；不滿意時能整批復原。	Schedules, plans and goal dates you organized in Claude can go into Daily Practice in one step; undo the whole import if you don’t like it.
+=睡前一小時會提醒收工，過了睡覺時間畫面自動變暗；早上記下昨晚睡得如何，每週一收到作息報告。	An hour before bed you’re reminded to wind down, and after bedtime the screen dims; in the morning note how you slept, and every Monday you get a routine report.
+=每次更新的細節在 App 的「設定 → 更新紀錄」。	Details of each update are in the app under “Settings → Update log”.
+=加到手機主畫面，變成 App	Add it to your home screen as an app
+=選擇裝置	Choose your device
+=電腦	Computer
+=用	Open
+=打開	and go to
+=日課網址	the Daily Practice address
+=點下方的「分享」按鈕	Tap the “Share” button at the bottom
+=（方框加向上箭頭）。	(a square with an up arrow).
+=往下滑，選「	Scroll down and choose “
+=加入主畫面	Add to Home Screen
+=」，再按右上角「加入」。	”, then tap “Add” at the top right.
+=主畫面會出現日課圖示，之後從這裡打開，就像一般 App。	The Daily Practice icon appears on your home screen; open it from there, just like any app.
+=從 LINE 點開的話：	If you opened it from LINE:
+=先點右下角「⋯」，選「用 Safari 開啟」，再照上面步驟。在 LINE 裡面沒辦法加到主畫面。	first tap “⋯” at the bottom right, choose “Open in Safari”, then follow the steps above. You can’t add to the home screen from inside LINE.
+=點右上角「⋮」。	Tap “⋮” at the top right.
+=選「	Choose “
+=安裝應用程式	Install app
+=」或「	” or “
+=加到主畫面	Add to Home screen
+=」，再按「安裝」。	”, then tap “Install”.
+=主畫面會出現日課圖示，之後從這裡打開就好。	The Daily Practice icon appears on your home screen; just open it from there.
+=先點右上角「⋮」，選「用預設瀏覽器開啟」（Chrome），再照上面步驟。	first tap “⋮” at the top right, choose “Open in default browser” (Chrome), then follow the steps above.
+=或	or
+=網址列右側會出現「安裝」小圖示（螢幕加向下箭頭），點它再按「安裝」。	An “Install” icon (a screen with a down arrow) appears at the right of the address bar; tap it, then “Install”.
+=日課會變成獨立視窗的 App，也會出現在桌面或開始選單。	Daily Practice becomes an app in its own window, and appears on your desktop or Start menu.
+=Mac 的 Safari：上方選單「檔案」→「加入 Dock」。不想安裝的話，直接加入書籤也可以。	Safari on Mac: menu “File” → “Add to Dock”. If you’d rather not install, a bookmark works too.
+=三種用法，選一種就好	Three ways to use it — pick one
+=手機 App	Phone app
+=：加到主畫面，最推薦。隨手開番茄鐘、記下想到的事，螢幕鎖定也會響鈴。	: add it to your home screen (recommended). Start a pomodoro or jot down a thought anytime; it rings even when the screen is locked.
+=電腦 App	Computer app
+=：安裝成獨立視窗，寫論文時放在旁邊。	: install it as its own window and keep it beside your work.
+=網頁	Web page
+=：直接打開網址就能用，適合先試試看。	: just open the address — good for trying it out.
+=資料存在哪裡？	Where is my data?
+=紀錄只存在	Your records stay only on
+=你自己的裝置	your own device
+=，不會上傳，別人看不到。	— never uploaded, and no one else can see them.
+=手機和電腦的資料是分開的。想搬到新裝置，在「設定 → 資料保護」備份，再到新裝置還原。	Phone and computer data are separate. To move to a new device, back up in “Settings → Data protection”, then restore on the new device.
+=建議	We suggest
+=每週備份一次	backing up once a week
+=，可以直接存到雲端硬碟或用 LINE 傳給自己。超過 7 天會提醒你。	— save it to a cloud drive or send it to yourself. You’ll get a reminder after 7 days.
+=想讓手機和電腦自動同步：到「設定 → 資料保護與同步」用 Google 帳號登入。資料會存到	To sync phone and computer automatically, sign in with Google in “Settings → Data protection”. Your data is saved to
+=你自己的	your own
+=Google 雲端硬碟（隱藏的 App 資料夾），日課沒有伺服器，看不到你的紀錄。上方出現「⟳ 點一下續上同步」時，點一下就會接著同步，不用重新登入。	Google Drive (in a hidden app folder); Daily Practice has no server and can’t see your records. When “⟳ Tap to resume sync” appears at the top, tap it to keep syncing — no need to sign in again.
+=claude.ai 版	claude.ai version
+=日課也有放在 claude.ai 上的版本，功能相同，另外有 AI 寫雁書回信與建議、直接加入 Google 日曆。兩個版本的資料不互通，用「下載備份檔」再匯入就能搬過去。	Daily Practice also has a version on claude.ai with the same features, plus AI-written Yanshu replies and suggestions, and adding events straight to Google Calendar. The two versions don’t share data; use “Download backup” and restore to move over.
+=打開 claude.ai 版	Open the claude.ai version
+=開始使用日課	Start using Daily Practice
+=日課 Daily Practice・	Daily Practice ·
+=隱私權政策	Privacy policy
+~^版本 (\S+)$	Version $1
+=集	Episode
+=課	Lesson
+=章	Chapter
+=看 → 做 → 檢查	Watch → Do → Check
+=讀 → 練 → 複習	Read → Practice → Review
+=聽 → 跟讀 → 檢查	Listen → Shadow → Check
+~01 安裝與環境\n02 變數與型別\n03 條件判斷	01 Setup and environment\n02 Variables and types\n03 Conditionals
+=每週回顧日	Weekly review day
+=哪一晚	Which night
+=入睡	Fell asleep
+~^(\d+)：([\d.]+) 時$	$1: $2 h
+~^(\d+/\d+) 晚上$	$1 night
+~：([\d.]+) 時$	: $1 h
+=換個角度看，	Seen another way:
+=可以和這段對照著看：	Compare with this passage:
+=也有老師從另一面談到：	Another teacher comes at it from a different side:
+=也可以這樣看：	It can also be seen this way:
+=今天的練習很順。	Today’s practice went smoothly.
+=這次坐得很安定。	You sat very steadily this time.
+=你對自己的要求很高。	You ask a lot of yourself.
+=每一次坐下來，都算數。	Every time you sit down counts.
+=難過的時候還是坐下來了。	You sat down even while feeling sad.
+=感覺得到你最近有些壓力。	It sounds like you’ve been under some pressure lately.
+=帕奧禪師《如實知見》	Pa-Auk Sayadaw, Knowing and Seeing
+=焦諦卡禪師	Sayadaw U Jotika
+=特別的身心感受	Unusual body or mind sensations
+=身體不舒服	Physical discomfort
+=對自己不滿意	Unhappy with yourself
+=聲音干擾	Noise
+=有沒有用	Is it working?
+=胡思亂想	Wandering thoughts
+=心情低落	Feeling low
+=不是這塊料	Not cut out for it
+~^你想試的「(.+?)」很好，下次開始前看一眼就能用上。$	“$1” is a good thing to try — glance at it before you start next time.
+~^下次想試試「(.+?)」，很好的打算，坐下前先在心裡說一遍。$	Trying “$1” next time is a good plan — say it to yourself once before you sit.
+~^「(.+?)」這個小調整，下次用用看，再回來看看有什麼不同。$	Try the small change “$1” next time, then come back and see what’s different.
+~^又遇到「(.+?)」了，謝謝你還是誠實地記下來。最近有沒有什麼事，讓它比較容易出現？$	“$1” again — thank you for still writing it down honestly. Has anything lately made it more likely to show up?
+~^最近幾次都寫到「(.+?)」。它比較常在一天的哪個時段出現？也許換個時間坐，會不太一樣。$	You’ve written “$1” the last few times. What time of day does it tend to show up? Sitting at a different time might feel different.
+~^「(.+?)」這陣子反覆出現，可以比較看看：這次和上次，有沒有哪裡稍微不一樣？哪怕只有一點點。$	“$1” keeps coming back lately. Try comparing: is anything slightly different from last time, even a little?
+~^「(.+?)」好像是這陣子的老朋友。如果用一句話形容它今天的樣子，你會怎麼說？寫下來就好，不用改變它。$	“$1” seems like an old friend these days. If you described how it looked today in one sentence, what would you say? Just write it down — no need to change it.
+~^這三週裡，「(.+?)」出現了好幾次，很多人都會在同一個地方停一陣子。想問問你：它通常是坐下多久之後出現的？$	Over these three weeks “$1” has come up several times; many people stay at the same spot for a while. May I ask: how long after sitting down does it usually appear?
+~^「(.+?)」又來了。能再一次認出它，本身就是覺照。下次願意的話，留意一下它出現之前，你在想什麼、身體有什麼感覺。$	“$1” again. Recognizing it once more is awareness itself. Next time, if you like, notice what you were thinking and feeling in your body just before it appeared.
+~^「(.+?)」已經陪你好一段時間了。在同一個地方停很久，在修行裡並不少見，有人一停就是好幾年；能一次又一次認出它，有覺照，就很好了。$	“$1” has been with you for quite a while. Staying at the same place for a long time isn’t unusual in practice — some stay for years; recognizing it again and again, with awareness, is already good.
+~^「(.+?)」還在，你也還在坐，這兩件事都是真的。有些功課要很久，也許換個時段、把時間縮短一點，或找有經驗的老師聊聊，會有新的看見。$	“$1” is still here, and you’re still sitting — both are true. Some lessons take a long time; maybe try another time of day, sit a little shorter, or talk with an experienced teacher for a fresh view.
+~^最近常寫到「(.+?)」。不急著打破它，先照顧好睡眠、飲食和作息，底子穩了，困難常會自己鬆開一點。你最近的日子，是不是也比較忙、比較累？$	You’ve often written “$1” lately. No need to break through it; first look after sleep, meals and routine — with a steadier base, difficulties often loosen a little on their own. Have your days been busier or more tiring lately?
+=越南文：第一次進入的導覽卡片、靜心回饋（約 400 段）、使用說明頁都翻好了；英文、越南文的下拉選單、預設提示文字一併檢查補齊	Vietnamese: the first-run tour, meditation feedback (about 400 passages) and the guide page are translated; dropdowns and placeholder hints in English and Vietnamese were checked and completed

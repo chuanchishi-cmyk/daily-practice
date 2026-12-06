@@ -1,7 +1,7 @@
 <title>日課</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Noto+Serif:wght@600;700&display=swap">
 <style>
 /* Layout: quiet left rail (top strip on narrow screens), main column of soft paper-like cards; warm clay accent only for the running timer and primary actions, sage for secondary */
 :root{
@@ -187,6 +187,7 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .jqh{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .jqh b{font-family:var(--f-display);font-size:calc(17px * var(--fs,1));letter-spacing:.12em}
 .jqh span{font-size:calc(12px * var(--fs,1));color:var(--muted);letter-spacing:.06em}
+:root[lang=vi]{--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;--f-display:"Noto Serif",Georgia,"Times New Roman",serif}html[lang=vi] body,html[lang=vi] input,html[lang=vi] select,html[lang=vi] textarea,html[lang=vi] button{font-family:var(--f-body)}
 html[lang=en] .jqh b,html[lang=vi] .jqh b,html[lang=en] .welcome h2,html[lang=vi] .welcome h2{letter-spacing:.01em}html[lang=en] .jqh span,html[lang=vi] .jqh span{letter-spacing:.02em}
 .jql{margin:3px 0 0;font-family:var(--f-display);font-size:calc(13.5px * var(--fs,1));line-height:1.7;color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
 .adapt{margin:-6px 2px 14px;font-size:calc(12.5px * var(--fs,1));color:var(--muted)}
@@ -1475,7 +1476,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.14'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.15'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2114,6 +2115,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'fix',t:'越南文：補齊所有介面文字（約 3,400 條，含隱藏的窗格、提示、範例與今日小語）；越南文改用支援聲調的字型，不再出現字母與聲調分開的情形'},
  {d:'2026-12-06',lv:'fix',t:'越南文：補齊各頁按鈕、提示文字、輸入框範例、對話框與更新紀錄裡殘留的英文（約 320 條）'},
  {d:'2026-12-06',lv:'minor',t:'越南文：第一次進入的導覽卡片、靜心回饋（約 400 段）、使用說明頁都翻好了；英文、越南文的下拉選單、預設提示文字一併檢查補齊'},
  {d:'2026-12-06',lv:'fix',t:'目標準備的「回顧日」選單加大、和標題拉開距離；英文、越南文的開場封面字距與四季短句修正；越南文補齊設定說明、書籍介紹與更新紀錄'},

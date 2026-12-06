@@ -1,0 +1,9 @@
+~加入後(.+?)、(.+?)、(.+?)會保留，可以接著記下一(題|項)	After adding, $1, $2 and $3 stay filled in so you can log the next one
+~^第 (\d+) / (\d+) 天$	Day $1 / $2
+=想到什麼記下來	Write down whatever comes to mind
+=這裡無法複製，請手動選取	Can't copy here — please select the text manually
+=貼上 Claude 整理好的回覆（含 ```json 區塊）	Paste Claude's organized reply (including the ```json block)
+=先貼上內容	Paste the content first
+=小調整	Minor fixes
+=想到什麼先寫下來	Write down whatever comes to mind
+=越南文：補齊所有介面文字（約 3,400 條，含隱藏的窗格、提示、範例與今日小語）；越南文改用支援聲調的字型，不再出現字母與聲調分開的情形	Vietnamese: all interface text is now translated (about 3,400 items, including hidden panels, hints, examples and Today’s notes); Vietnamese uses fonts that support tone marks, so letters and accents no longer split apart

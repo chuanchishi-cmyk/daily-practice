@@ -1,0 +1,8 @@
+~加入後(.+?)、(.+?)、(.+?)會保留，可以接著記下一(題|項)	Thêm xong, $1, $2 và $3 vẫn giữ nguyên để ghi mục tiếp theo
+~^第 (\d+) / (\d+) 天$	Ngày $1 / $2
+=想到什麼記下來	Nghĩ gì ghi lại
+=這裡無法複製，請手動選取	Không sao chép được ở đây — vui lòng tự chọn văn bản
+=貼上 Claude 整理好的回覆（含 ```json 區塊）	Dán câu trả lời Claude đã sắp xếp (gồm cả khối ```json)
+=先貼上內容	Dán nội dung trước
+=小調整	Chỉnh sửa nhỏ
+=想到什麼先寫下來	Nghĩ gì ghi lại trước

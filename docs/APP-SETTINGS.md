@@ -53,7 +53,7 @@ daily-practice/
 | 項目 | 設定 |
 |---|---|
 | 形式 | **單一 HTML 檔**：CSS、JS、SVG 圖示全部內嵌；不用框架、不用打包工具 |
-| 外部依賴 | 只有 Google Fonts（IBM Plex Mono、Noto Sans TC、Noto Serif TC）；斷網時退回系統字體 |
+| 外部依賴 | Google Fonts（IBM Plex Mono、Noto Sans TC、Noto Serif TC），斷網時退回系統字體；網站版另載入 GoatCounter 匿名造訪統計（`gc.zgo.at/count.js`，站點 `lientien`，報表 https://lientien.goatcounter.com/ ，只在 `*.github.io` 計數、只送頁面路徑；程式在 `tools/build.py` 的 head 和 `guide.html`；隱私權政策已寫明） |
 | 兩種版本 | `const STANDALONE=false` → claude.ai Artifact 版；build 時改成 `true` → 網站 PWA 版 |
 | 路由 | `location.hash`（`#today`、`#mind`…），`render()` 整頁重繪 |
 | 事件 | 事件委派：`data-act="xxx"` → `A.xxx(el)`；`data-ch` → change 事件；`data-in` → input 事件 |

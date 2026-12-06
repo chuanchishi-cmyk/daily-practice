@@ -2337,3 +2337,8 @@
 =收到了，謝謝你。	Got it — thank you.
 =到目標了，很好！	Target reached — nice!
 =今天走到目標了。	You reached today's target.
+=更新紀錄變短了：最上面只列「你上次看過之後」的重要更新（最多 5 則），更早的收在下面，小調整預設不顯示	The update log is shorter: the top shows only important updates since you last looked (up to 5), older ones are tucked below, and small tweaks are hidden by default
+=冬天的底色改成暖杏色：夏天用涼的青、冬天用暖色，看起來更舒服；開場畫面的冬天也換成紅泥色的圓環	Winter now uses a warm apricot background — cool teal for summer, warmth for winter — and the opening screen's winter ring turns a clay red
+=你上次看過之後	Since you last looked
+=最近的重要更新	Recent important updates
+=上次看過之後，沒有新的變化。	Nothing new since you last looked.

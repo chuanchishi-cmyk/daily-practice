@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js、season-theme.js、guide-feat.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js、season-theme.js、guide-feat.js、changelog-view.js）
 ```
 
 ---
@@ -758,7 +758,7 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 測試：`tools/tests/sleep-link.js`。
 
 ## 36w. 四季主題、開場畫面、文字安靜化（2026-12-06）
-- **四季**（`seasonOf`，依 `jqNow`：立春–穀雨春、立夏–大暑夏、立秋–霜降秋、立冬–大寒冬）：`<html data-season>` 覆寫 `--bg/--surface/--sunk/--line`。淺色：春 `#f2f4ec`、夏 `#edf3f1`、秋 `#f6efe5`、冬 `#f3f3f1`；深色各帶一點同色調。`applySeason()` 每次 render 套用；設定 → 外觀「隨四季變換」可關（`sd-season`，每台裝置）。
+- **四季**（`seasonOf`，依 `jqNow`：立春–穀雨春、立夏–大暑夏、立秋–霜降秋、立冬–大寒冬）：`<html data-season>` 覆寫 `--bg/--surface/--sunk/--line`。淺色：春 `#f2f4ec`、夏 `#edf3f1`、秋 `#f6efe5`、冬 `#f8eee8`（36y 改為暖杏）；深色各帶一點同色調。`applySeason()` 每次 render 套用；設定 → 外觀「隨四季變換」可關（`sd-season`，每台裝置）。
 - **開場畫面**：底色與圓環顏色隨季節（秋沿用原本的米色與金色）；名稱下方多一行當令節氣與植物（「大雪・松枝」）和 `art/jieqi` 的小插畫（載入失敗就只顯示文字）。開場畫面的 inline script 用近似節氣日先判斷季節，主程式再用 `jqNow` 校正。
 - **文字安靜化**（照第 37 節）：頁名「目標衝刺」→「目標準備」（使用者自訂的名稱不受影響；更新紀錄裡的舊名稱保留）；拿掉提示裡的驚嘆號（番茄完成、計時完成、考完、回饋）；「達標」→「到目標了」、「目標達成」→「目標做到了」、錯題「逾期」→「放了 N 天」、練習計時「未完成」→「練到一半」、「衝刺策略」→「準備方式」、「同步失敗」→「這次沒同步上」。書名、引文、偵測用的關鍵字不改。
 - 測試：`tools/tests/season-theme.js`。
@@ -768,6 +768,11 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **文字穿插**（修正 36w 的一律安靜）：同一件事準備幾種說法，安靜和溫暖的穿插（`pvR` 每次隨機、`pvD` 畫面上依日期與三小時時段輪替）：番茄完成通知與紀錄標題、練習計時完成（`DONE_V`）、考後提示（各加「辛苦了！」版本）、回饋送出、進度條完成、運動步數到目標。
 - **不用彩色邊條**：拿掉單邊的彩色 border／inset（`.lastnext`、`.callout`、`.mdue`、`.mkrule`、`.quote blockquote`、月曆 `.tag.ms`、核心驅動卡的上邊條、側欄目前頁面的左邊條），改成整塊淡底色與圓角；我的節奏的步驟列改成圓角分段進度條。`tools/tests/guide-feat.js` 會檢查單邊邊條。
 - 測試：`tools/tests/guide-feat.js`。
+
+## 36y. 更新紀錄精簡、冬天暖杏（2026-12-06）
+- **更新紀錄**（`changelogHTML`）：最上面「你上次看過之後」只列重要的（minor／major），最多 5 則；第一次看時顯示「最近的重要更新」5 則。更早的重要更新收在「更早的更新（N）」裡，小調整（fix）再按「也看小調整（N）」才出現。打開更新紀錄時記下目前的則數（`sd-clseen`），這次閱讀期間的列表不變（`CL_SINCE`）；收合時的摘要在有新東西時寫「有 N 則新的重要更新」。
+- **冬天暖杏**：照「夏用涼、冬用暖」的補償原則，冬天淺色 `--bg:#f8eee8`（比秋天的黃褐更柔、偏粉），深色帶琥珀 `#1f1916`；開場畫面冬天底色 `#f6e8df`、紅泥色圓環 `#c98a6b`。春、夏、秋不變。
+- 測試：`tools/tests/season-theme.js`（冬天底色）、`tools/tests/changelog-view.js`。
 
 ## 37. 設計大方向（四季主題、開場畫面、文字安靜化已於 2026-12-06 套用，見 36w）
 

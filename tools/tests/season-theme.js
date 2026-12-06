@@ -10,6 +10,7 @@ const se=pg=>pg.evaluate(()=>document.documentElement.getAttribute('data-season'
 for(const [iso,want] of [['2027-02-03T10:00:00+08:00','winter'],['2027-02-05T10:00:00+08:00','spring'],['2027-05-07T10:00:00+08:00','summer'],['2026-08-10T10:00:00+08:00','autumn'],['2026-11-10T10:00:00+08:00','winter']])
   await at(iso,async pg=>ok(await se(pg)===want,`${iso.slice(0,10)}：${want}`));
 await at('2026-12-10T10:00:00+08:00',async pg=>{ok(/大雪・松枝/.test(await pg.textContent('#spJq')),'開場畫面：當令節氣與植物（大雪・松枝）')},true);
+await at('2026-12-10T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(248, 238, 232)','冬天的底色是暖杏（'+bg+'）')});
 await at('2027-05-07T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(237, 243, 241)','夏天的底色是淡青（'+bg+'）');
   await pg.goto('file://'+SP+'tseason.html#prefs');await pg.waitForTimeout(500);await pg.$eval('[data-act=seasonSet][data-v=off]',e=>e.click());await pg.waitForTimeout(300);
   ok(!(await se(pg)),'設定關掉「隨四季變換」：回到原本的底色');

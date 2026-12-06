@@ -172,13 +172,15 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .jq.p-hang .jqart{top:-10px;object-position:right top}
 .jq.p-up .jqart{bottom:-12px;object-position:right bottom}
 .jq.p-side .jqart{top:50%;transform:translateY(-50%);object-position:right center}
+@media (max-width:600px){:root[data-theme="dark"] .jq.has-art .jqh{min-height:56px}}
+@media (max-width:600px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jq.has-art .jqh{min-height:56px}}
 @media (max-width:600px){.jq.has-art{padding-right:96px}.jq.has-art .jqart{width:100px;height:100px;right:2px;top:50%;bottom:auto;transform:translateY(-50%)}}
 .jq.fest{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--bg));border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
 .jq .jqalso{display:block;margin-top:4px;font-size:calc(11.5px * var(--fs,1));color:var(--muted)}
 .jq .jqseal.fseal{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);opacity:1}
 .jqmoon{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffaf0,#f3dfae 55%,#e2c27d);box-shadow:0 0 0 6px color-mix(in srgb,#f3dfae 25%,transparent),0 0 24px 6px color-mix(in srgb,#f3dfae 45%,transparent)}
-:root[data-theme="dark"] .jq.has-art .jqart{mix-blend-mode:normal;opacity:.9;width:84px;height:84px;right:14px;top:50%;bottom:auto;transform:translateY(-50%);border-radius:10px;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jq.has-art .jqart{mix-blend-mode:normal;opacity:.9;width:84px;height:84px;right:14px;top:50%;bottom:auto;transform:translateY(-50%);border-radius:10px;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}}
+:root[data-theme="dark"] .jq.has-art{padding-right:16px;min-height:0}:root[data-theme="dark"] .jq.has-art .jqh{padding-right:72px}:root[data-theme="dark"] .jq.has-art .jqart{mix-blend-mode:normal;opacity:.92;filter:brightness(.86);width:60px;height:60px;right:16px;top:14px;bottom:auto;transform:none;border-radius:12px;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jq.has-art{padding-right:16px;min-height:0}:root:not([data-theme="light"]) .jq.has-art .jqh{padding-right:72px}:root:not([data-theme="light"]) .jq.has-art .jqart{mix-blend-mode:normal;opacity:.92;filter:brightness(.86);width:60px;height:60px;right:16px;top:14px;bottom:auto;transform:none;border-radius:12px;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}}
 .jqseal{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);border-radius:6px;color:var(--accent);font-family:var(--f-display);font-size:calc(14px * var(--fs,1));letter-spacing:.1em;writing-mode:vertical-rl;line-height:1.1;opacity:.85}
 .jqt{min-width:0}
 .jqh{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
@@ -1086,18 +1088,24 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
 :root[data-season="winter"][data-phase="early"] #splash{background:#f7ece5;--glow:rgba(248,176,128,.48)}
 :root[data-season="winter"][data-phase="late"] #splash{background:#f3e3d8;--glow:rgba(248,176,128,.56)}
 #splash .sp-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#splash .sp-fx i{position:absolute;top:-6vh;display:block;opacity:0;animation:fxFall linear forwards}
+#splash .sp-fx i{position:absolute;top:-6vh;display:block;opacity:0;animation:fxDrift linear forwards}
+#splash .sp-fx i.far{filter:blur(.7px);--op:.55}
 #splash .fx-snow i{border-radius:50%;background:#fff;box-shadow:0 0 2px 1px rgba(176,128,100,.45)}
 #splash .fx-petal i{border-radius:60% 0 60% 0;background:#f2c4cc;box-shadow:inset -1px -1px 0 rgba(200,120,140,.25)}
-#splash .fx-leaf i{border-radius:0 70% 0 70%;background:#c98a3e;animation-name:fxLeaf}
+#splash .fx-leaf i{border-radius:0 70% 0 70%;background:#c98a3e}
 #splash .fx-glint i{top:auto;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 70%);animation:fxGlint ease-in-out infinite}
 @keyframes glowIn{to{opacity:1}}
+@keyframes fxDrift{0%{opacity:0;transform:translate(0,0) rotate(0)}14%{opacity:var(--op,.92)}25%{transform:translate(var(--sw,10px),24vh) rotate(calc(var(--rot,60deg)*.25))}50%{transform:translate(calc(var(--dx,0px)*.5 - var(--sw,10px)),52vh) rotate(calc(var(--rot,60deg)*.5))}75%{transform:translate(calc(var(--dx,0px)*.8 + var(--sw,10px)),79vh) rotate(calc(var(--rot,60deg)*.75))}86%{opacity:var(--op,.92)}100%{opacity:0;transform:translate(var(--dx,0px),106vh) rotate(var(--rot,60deg))}}
 @keyframes fxFall{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.95}88%{opacity:.9}100%{opacity:0;transform:translate(var(--dx,20px),112vh) rotate(var(--rot,90deg))}}
 @keyframes fxLeaf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}30%{transform:translate(calc(var(--dx,30px)*-.6),30vh) rotate(120deg)}60%{transform:translate(var(--dx,30px),62vh) rotate(260deg)}90%{opacity:.85}100%{opacity:0;transform:translate(calc(var(--dx,30px)*.3),112vh) rotate(380deg)}}
 @keyframes fxGlint{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#splash .sp-fx{display:none}#splash .sp-glow{animation:none;opacity:1}}
 #splash .sp-art{position:relative;width:min(56vw,300px);aspect-ratio:1;border-radius:22%;overflow:hidden;box-shadow:0 18px 50px rgba(90,60,30,.18);animation:spIn 1.15s cubic-bezier(.2,.7,.2,1) both}
 #splash .sp-art img{width:100%;height:100%;display:block}
+#splash .sp-art::after{content:"";position:absolute;inset:0;background:var(--artTint,transparent);mix-blend-mode:multiply;pointer-events:none}
+:root[data-season="spring"] #splash{--artTint:rgba(222,234,200,.55)}:root[data-season="summer"] #splash{--artTint:rgba(206,230,224,.55)}:root[data-season="autumn"] #splash{--artTint:rgba(240,222,190,.5)}:root[data-season="winter"] #splash{--artTint:rgba(246,214,196,.55)}
+:root[data-season] #splash .sp-art{box-shadow:0 18px 50px rgba(150,100,70,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #splash .sp-art img{filter:brightness(.9)}}:root[data-theme="dark"] #splash .sp-art img{filter:brightness(.9)}
 #splash .sp-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #splash .sp-ring circle{fill:none;stroke:#c9a35a;stroke-width:.9;stroke-linecap:round;stroke-dasharray:196;stroke-dashoffset:196;transform:rotate(-90deg);transform-origin:50% 38%;animation:spDraw 1.9s .4s cubic-bezier(.45,.05,.3,1) forwards}
 #splash .sp-ring .dot{fill:#e8c98a;stroke:none;transform-origin:50% 38%;animation:spDot 1.9s .4s cubic-bezier(.45,.05,.3,1) forwards;opacity:0}
@@ -1133,10 +1141,12 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
   if(!so){var LS={spring:['春天，慢慢醒來','萬物生長，也包括你','新的一頁，輕輕翻開','春雨細細，慢慢累積就好','花開有時，不必著急','窗外綠了，心也鬆一點'],summer:['夏日，留一點清涼給自己','天熱，慢一點','蟬聲裡，專心一件事','喝口水，再開始','日長，事一件一件來','樹蔭下的片刻，也是好時光'],autumn:['秋天，適合收成','風涼了，心也靜了','一片葉子落下，一件事完成','把累積的，好好收起來','秋高氣爽，做一件想做的事','慢慢走，抬頭看看天'],winter:['冬日，慢一點也好','先暖暖手，再開始','天冷，記得早點睡','圍爐的心情，一件一件來','冬天藏著春天的力氣','一杯熱茶的時間，就夠了']}[se];window.__SPL=LS[Math.floor((d0-new Date(y,0,0))/864e5)%LS.length];
     var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,fx=document.getElementById('spFx'),gl=document.getElementById('spGlow');
     if(!near||rm){if(gl)gl.className='sp-glow on'}
-    else if(fx){var K={winter:['fx-snow',10],spring:['fx-petal',5],autumn:['fx-leaf',2],summer:['fx-glint',7]}[se];fx.className='sp-fx '+K[0];
-      for(var n=0;n<K[1];n++){var e=document.createElement('i'),r=Math.random,sz=se==='winter'?2+r()*3:se==='spring'?7+r()*5:se==='autumn'?11+r()*5:6+r()*8;
-        e.style.left=(6+r()*88)+'%';e.style.width=sz+'px';e.style.height=(se==='spring'?sz*.7:sz)+'px';e.style.setProperty('--dx',((r()-.4)*80)+'px');e.style.setProperty('--rot',(r()*240)+'deg');
-        if(se==='summer'){e.style.top=(10+r()*70)+'%';e.style.animationDuration=(2.2+r()*1.8)+'s';e.style.animationDelay=(r()*1.2)+'s'}else{e.style.animationDuration=(se==='winter'?5.2+r()*3.5:se==='spring'?4.6+r()*2.4:5.4+r()*1.8)+'s';e.style.animationDelay=(-r()*1.8)+'s'}fx.appendChild(e)}}}}catch(e){}})();
+    else if(fx){var K={winter:['fx-snow',11],spring:['fx-petal',5],autumn:['fx-leaf',2],summer:['fx-glint',7]}[se];fx.className='sp-fx '+K[0];
+      for(var n=0;n<K[1];n++){var e=document.createElement('i'),r=Math.random,far=se==='winter'?n<7:se==='spring'?n<2:false,sz=se==='winter'?(far?1.6+r()*1.5:3+r()*2):se==='spring'?(far?5+r()*2:7+r()*5):se==='autumn'?11+r()*5:6+r()*8;
+        if(far)e.className='far';e.style.left=(5+r()*90)+'%';e.style.width=sz+'px';e.style.height=(se==='spring'?sz*.7:sz)+'px';
+        e.style.setProperty('--dx',((r()-.5)*(se==='autumn'?90:60))+'px');e.style.setProperty('--sw',((se==='autumn'?26:se==='spring'?16:8)+r()*(se==='autumn'?24:12))+'px');e.style.setProperty('--rot',(se==='winter'?0:(r()-.3)*(se==='autumn'?420:260))+'deg');
+        if(se==='summer'){e.style.top=(10+r()*70)+'%';e.style.animationDuration=(2.8+r()*1.8)+'s';e.style.animationDelay=(r()*1.5)+'s'}
+        else{var du=se==='winter'?(far?12+r()*4:9+r()*3):se==='spring'?7+r()*3:8+r()*3;e.style.animationDuration=du+'s';e.style.animationDelay=(-r()*du*.6)+'s'}fx.appendChild(e)}}}}catch(e){}})();
 (function(){var sp=document.getElementById('splash');var off=false;try{off=localStorage.getItem('sd-splash')==='"off"'||sessionStorage.getItem('sd-splash-seen')==='1'}catch(e){}
 if(off){sp.remove();return}
 try{sessionStorage.setItem('sd-splash-seen','1')}catch(e){}
@@ -1459,7 +1469,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.7'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.8'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2098,6 +2108,8 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'minor',t:'開場圖示的紙底也染上當季的顏色，和背景融在一起；節氣前後的飄落動態更慢、更輕，細雪分遠近、會隨風輕輕飄'},
+ {d:'2026-12-06',lv:'fix',t:'深色模式的節氣卡：插畫縮小放在標題旁，說明文字不再被插畫擋住'},
  {d:'2026-12-06',lv:'minor',t:'四季的底色再分前後兩段（初春／春末、初夏／夏末、初秋／深秋、初冬／深冬），同一個顏色，季節越深顏色越濃一點；App 內和開場畫面一起換。開場動畫放慢一點，節氣前後的開場多停留半秒（輕觸任何地方都能直接進入）'},
  {d:'2026-12-06',lv:'minor',t:'開場畫面有了四季的樣子：每季有自己的一句話；平常日子是當季顏色的柔和光暈，節氣前後兩天換成春天的花瓣、夏天的光點、秋天的落葉、冬天的細雪。節氣小圖示從開場畫面拿掉（今日頁的節氣卡不變）'},
  {d:'2026-12-06',lv:'minor',t:'更新紀錄變短了：最上面只列「你上次看過之後」的重要更新（最多 5 則），更早的收在下面，小調整預設不顯示'},

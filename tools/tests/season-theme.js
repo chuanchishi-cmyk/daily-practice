@@ -9,7 +9,7 @@ const at=async(iso,fn,splash)=>{const c=await b.newContext({viewport:{width:390,
 const se=pg=>pg.evaluate(()=>document.documentElement.getAttribute('data-season'));
 for(const [iso,want] of [['2027-02-03T10:00:00+08:00','winter'],['2027-02-05T10:00:00+08:00','spring'],['2027-05-07T10:00:00+08:00','summer'],['2026-08-10T10:00:00+08:00','autumn'],['2026-11-10T10:00:00+08:00','winter']])
   await at(iso,async pg=>ok(await se(pg)===want,`${iso.slice(0,10)}：${want}`));
-await at('2026-12-14T10:00:00+08:00',async pg=>{const w=await pg.evaluate(()=>({line:document.getElementById('spLine').textContent,glow:document.getElementById('spGlow').className,fx:document.querySelectorAll('#spFx i').length,jq:!!document.getElementById('spJq')}));
+await at('2026-12-14T10:00:00+08:00',async pg=>{const w=await pg.evaluate(()=>({line:document.getElementById('spLine').textContent,glow:document.getElementById('spGlow').className,fx:document.querySelectorAll('#spFx i').length,jq:!!document.getElementById('spJq'),bg:getComputedStyle(document.getElementById('splash')).backgroundColor}));ok(w.bg==='rgb(238, 238, 235)','冬天開場畫面是冷灰白（'+w.bg+'），App 內仍是暖杏');
   ok(/冬|暖|熱茶|早點睡|圍爐|春天的力氣/.test(w.line),'開場畫面：冬天的一句話（'+w.line+'）');ok(/on/.test(w.glow)&&w.fx===0&&!w.jq,'平常日子：暖光，沒有飄落，也沒有節氣小圖示')},true);
 await at('2026-12-07T10:00:00+08:00',async pg=>{const w=await pg.evaluate(()=>({cls:document.getElementById('spFx').className,n:document.querySelectorAll('#spFx i').length,glow:document.getElementById('spGlow').className}));
   ok(/fx-snow/.test(w.cls)&&w.n>0&&!/on/.test(w.glow),'節氣前後（大雪）：細雪（'+w.n+' 片）')},true);

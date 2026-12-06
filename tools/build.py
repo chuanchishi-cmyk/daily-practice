@@ -37,13 +37,15 @@ io.open(os.path.join(ROOT,'index.html'),'w',encoding='utf8').write(out)
 import re,html as H
 ver=re.search(r"const APP_VER='([^']*)'",s).group(1)
 cl=s[s.index('const CHANGELOG=['):]
-items=re.findall(r"\{d:'(\d{4}-\d\d-\d\d)',lv:'(major)',t:'([^']*)'\}",cl[:cl.index('];')])[:4]
+items=re.findall(r"\{d:'(\d{4}-\d\d-\d\d)',lv:'(major)',t:'([^']*)'(?:,g:'([^']*)')?\}",cl[:cl.index('];')])[:4]
+for d,lv,t,gl in items:
+  if not gl: print('提醒：重要更新缺少使用說明的一句話（g:）→',t[:30])
 def short(t):
   x=re.split('[；。]',t)[0]
   return x if len(x)<=70 else x[:x.rfind('、',0,70)]+'等'
 
 GP=os.path.join(ROOT,'guide.html');g=io.open(GP,encoding='utf8').read()
-li=''.join('\n    <li>%s</li>'%H.escape(short(t)) for d,lv,t in items)+'\n  '
+li=''.join('\n    <li>%s</li>'%H.escape(gl or short(t)) for d,lv,t,gl in items)+'\n  '
 g=re.sub(r'<!--AUTO-NEWS-->.*?<!--/AUTO-NEWS-->','<!--AUTO-NEWS-->'+li+'<!--/AUTO-NEWS-->',g,flags=re.S)
 g=re.sub(r'<!--AUTO-VER-->.*?<!--/AUTO-VER-->','<!--AUTO-VER-->版本 '+ver+'<!--/AUTO-VER-->',g,flags=re.S)
 # guide.html：功能一覽跟著 src 的 GUIDE_FEAT 與 CHANGELOG 自動更新（每項附最近 60 天新增的一則）

@@ -467,6 +467,7 @@ nav.rail .sharebtn{margin:12px 6px 0;background:var(--focus);border-color:var(--
 .likert::before{content:"不像我";font-size:calc(11px * var(--fs,1));color:var(--muted);margin-right:4px}
 .likert::after{content:"很像我";font-size:calc(11px * var(--fs,1));color:var(--muted);margin-left:4px}
 .callout{background:var(--sunk);padding:10px 14px;border-radius:12px}
+.exwhead{flex-wrap:wrap;gap:10px 16px;align-items:center}.exrevday{display:inline-flex;align-items:center;gap:10px;font-size:calc(13px * var(--fs,1));white-space:nowrap;margin-left:auto}.exrevday select{width:auto;min-width:6.5em;padding:6px 30px 6px 12px;font-size:calc(14px * var(--fs,1))}
 :root[data-season="winter"] :is(.banner,.callout,.tips),:root[data-season="summer"] :is(.banner,.callout,.tips){background:color-mix(in srgb,var(--hint) 5%,var(--pop))}
 :root[data-season="winter"] :is(.todaynotes,.coach),:root[data-season="summer"] :is(.todaynotes,.coach){background:color-mix(in srgb,var(--hint) 3.5%,var(--pop));border-color:color-mix(in srgb,var(--hint) 13%,var(--line))}
 .guide ul{margin:0;padding-left:18px}
@@ -1142,6 +1143,7 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
 #splash .sp-ring .dot{fill:#e8c98a;stroke:none;transform-origin:50% 38%;animation:spDot 1.9s .4s cubic-bezier(.45,.05,.3,1) forwards;opacity:0}
 #splash .sp-name{font-family:var(--f-display);font-size:30px;letter-spacing:.35em;margin:6px 0 0 .35em;animation:spUp .9s .95s both}
 #splash .sp-line{font-size:15px;color:#7d7268;letter-spacing:.12em;margin:0;animation:spUp .9s 1.35s both}
+html[lang=en] #splash .sp-name,html[lang=vi] #splash .sp-name{font-size:28px;letter-spacing:.06em;margin:6px 0 0;white-space:nowrap}html[lang=en] #splash .sp-line,html[lang=vi] #splash .sp-line{letter-spacing:.02em;padding:0 28px;text-align:center;line-height:1.6}
 #splash .sp-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:12px;color:#a59a8f;animation:spUp .7s 1.9s both}
 @keyframes spIn{from{opacity:0;transform:scale(.92);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes spDraw{to{stroke-dashoffset:0}}
@@ -1500,7 +1502,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.11'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.12'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2139,9 +2141,10 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'fix',t:'目標準備的「回顧日」選單加大、和標題拉開距離；英文、越南文的開場封面字距與四季短句修正；越南文補齊設定說明、書籍介紹與更新紀錄'},
  {d:'2026-12-06',lv:'minor',t:'冬天的 App 內改成冷中帶暖：底色是淡雅的灰白（初冬）到霜灰（冬末），今日小語、提示卡和對話框用淡淡的暖色；夏天也一樣用暖色提示配涼的底色，春秋維持同一色系'},
  {d:'2026-12-06',lv:'minor',t:'冬天的開場畫面與圖示改回冷色（淡灰白、銀灰），像窗外的雪；App 內維持暖杏，像回到屋裡。平常日子的開場留一點淡淡的暖光'},
- {d:'2026-12-06',lv:'major',t:'語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示'},
+ {d:'2026-12-06',lv:'major',t:'語言：網站版新增越南語（Tiếng Việt），設定裡可在中文、English、Tiếng Việt 之間切換；介面已翻成越南文，靜心回饋等長篇內容暫以英文顯示',g:'網站版可以切換中文、English、Tiếng Việt，在「設定 → 外觀與語言」選擇。'},
  {d:'2026-12-06',lv:'fix',t:'英文版整理：補齊靜心回饋、功能說明、提示文字等整句翻譯，不再出現中英夾雜；雁書頁的說明改成現在的寫法'},
  {d:'2026-12-06',lv:'minor',t:'開場圖示的紙底也染上當季的顏色，和背景融在一起；節氣前後的飄落動態更慢、更輕，細雪分遠近、會隨風輕輕飄'},
  {d:'2026-12-06',lv:'fix',t:'深色模式的節氣卡：插畫縮小放在標題旁，說明文字不再被插畫擋住'},
@@ -2154,16 +2157,16 @@ const CHANGELOG=[
  {d:'2026-12-06',lv:'fix',t:'卡片和提示框不再用彩色的邊條（例如「上次給自己的提醒」、我的節奏的核心驅動卡），改成整塊淡底色；側欄目前頁面也改成淡淡的浮起'},
  {d:'2026-12-06',lv:'minor',t:'日課隨四季變換：依節氣微調底色，春淡綠、夏青、秋赭、冬灰白；開場畫面也換成當季的顏色，附上當令節氣與植物插畫。設定 → 外觀可以關掉'},
  {d:'2026-12-06',lv:'fix',t:'文字更安靜：「目標衝刺」改名「目標準備」；拿掉驚嘆號，「達標」「逾期」「未完成」改成「到目標了」「放了 3 天」「練到一半」這類不催促的說法'},
- {d:'2026-12-06',lv:'major',t:'作息觀測：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則'},
+ {d:'2026-12-06',lv:'major',t:'作息觀測：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則',g:'「我的節奏」新增「睡眠和白天」：用你自己的紀錄，看睡得好的日子，白天的專注和心情有什麼不同。'},
  {d:'2026-12-06',lv:'minor',t:'目標衝刺：成績可以設目標分數，上方列出「最新／目標／還差」，折線圖畫出目標虛線；托福 1–6 的總分照四科平均、四捨五入到 0.5'},
  {d:'2026-12-06',lv:'minor',t:'練習計時跑完一組，可以順手記「錯幾題／共幾題」；計時項目可設題型目標（最多錯幾題），會顯示近 5 次平均錯幾題、離目標還差多少'},
  {d:'2026-12-06',lv:'minor',t:'目標衝刺每週的回顧（預設週日，可改）：這週練習幾組、錯題新增與複習、最常錯的地方、離目標多遠、哪些項目已連續兩週在目標內可以減量，可以複製成文字'},
  {d:'2026-12-06',lv:'minor',t:'日期可以勾「還沒報名」：日期旁標「預定」，報名截止前一週起在今日頁提醒「記得報名」'},
  {d:'2026-12-06',lv:'fix',t:'「托福 0–30」計分只在有舊成績時才出現'},
- {d:'2026-12-01',lv:'major',t:'新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）'},
+ {d:'2026-12-01',lv:'major',t:'新增「從 Claude 匯入規劃」：在 Claude 整理好的行程、每天三件事、計畫與步驟、目標日、作息設定、睡眠紀錄和筆記，貼上就能放進日課；先預覽、可取消勾選，只新增不刪除，匯入後可以整批復原（設定、月曆都有入口）',g:'在 Claude 整理好的行程、計畫和目標日，可以一次放進日課；不滿意時能整批復原。'},
  {d:'2026-12-01',lv:'minor',t:'claude.ai 版的匯入，也可以直接貼一般文字的規劃，由 AI 整理成可以匯入的格式'},
  {d:'2026-12-01',lv:'minor',t:'月曆可以顯示匯入的行程，工作上班頁的「行程」也會一起列出'},
- {d:'2026-11-30',lv:'major',t:'作息觀測：睡前一小時的收工卡、過了睡覺時間畫面自動調暗、早上記錄昨晚的情況，還能選一個兩週的睡眠小實驗'},
+ {d:'2026-11-30',lv:'major',t:'作息觀測：睡前一小時的收工卡、過了睡覺時間畫面自動調暗、早上記錄昨晚的情況，還能選一個兩週的睡眠小實驗',g:'睡前一小時會提醒收工，過了睡覺時間畫面自動變暗；早上記下昨晚睡得如何，每週一收到作息報告。'},
  {d:'2026-11-30',lv:'minor',t:'睡前一小時，今日頁出現「收工時間」：寫下明天三件事、手機放到房間外、燈光調暗，點一下就記下；有計時器在跑時也會提醒一次'},
  {d:'2026-11-30',lv:'minor',t:'過了你預定的睡覺時間（依「我的節奏」算出來的作息），畫面會自動調暗，並提供身體放鬆掃描；半夜打開時提醒睡不著可以先起來；可以按「今晚不要調暗」'},
  {d:'2026-11-30',lv:'minor',t:'早上的睡眠卡多了「昨晚」的標籤：入睡困難、半夜醒來、太早醒、睡前滑手機、晚上喝咖啡或茶、有運動、晚餐吃得晚'},
@@ -2187,7 +2190,7 @@ const CHANGELOG=[
  {d:'2026-11-27',lv:'minor',t:'春節卡：前兩天是小年夜、前一天是除夕，春節從初一顯示到初五'},
  {d:'2026-11-27',lv:'minor',t:'我的節奏：驅動力測驗的題庫變成三倍，每個價值都測兩句，「重新測驗」會換一批題目；作息的變化下方顯示下一次兩週比對與兩個月報告的時間'},
  {d:'2026-11-27',lv:'fix',t:'今日小語最多三句'},
- {d:'2026-11-27',lv:'major',t:'每日打卡升級：寫一句「什麼時候、在哪裡做」或「接在哪件事之後」；設一個兩分鐘版本，累的時候做它也算數；休一天不算中斷，別連續錯過兩天就好；寫下想成為的人，每次打卡就是投一票。今日頁可以加「習慣打卡」小卡'},
+ {d:'2026-11-27',lv:'major',t:'每日打卡升級：寫一句「什麼時候、在哪裡做」或「接在哪件事之後」；設一個兩分鐘版本，累的時候做它也算數；休一天不算中斷，別連續錯過兩天就好；寫下想成為的人，每次打卡就是投一票。今日頁可以加「習慣打卡」小卡',g:'每日打卡可以寫下「什麼時候、在哪裡做」，也能設一個兩分鐘的小版本，累的日子也能接上。'},
  {d:'2026-11-27',lv:'minor',t:'好習慣設計用在整個 App：連續天數改成休一天不算中斷（統計、靜心、計畫）；今日頁在休息一天後提醒接回來，隔好幾天就從兩分鐘開始；三件事建議寫上什麼時候做；睡前把明天要用的東西擺好；提示卡與番茄鐘休息時加入環境安排的小提示'},
  {d:'2026-11-27',lv:'minor',t:'節日小卡：元旦、除夕、春節、元宵、兒童節、端午、教師節、中秋配上《清俗紀聞》（1799）的木刻插圖；春節卡從初一顯示到初三；光復節、行憲紀念日更新'},
  {d:'2026-11-27',lv:'minor',t:'靜心回饋與雁書的說法不再每次一樣；兩本書的觀點自然接在一起；反覆遇到同樣困難時，不會每次都追問'},
@@ -2197,7 +2200,7 @@ const CHANGELOG=[
  {d:'2026-11-27',lv:'minor',t:'錯題本：「最近常錯」列出近 7 天／30 天／全部的前三名「科目・錯因」，點一下就篩出那些卡；同類錯誤已經有卡時，可以附加到舊卡（回到第一輪、記一次「又錯」）；練習計時完成、隨手記都能直接轉到錯題本'},
  {d:'2026-11-27',lv:'minor',t:'節氣卡：前兩天到後兩天，每天的話都不一樣'},
  {d:'2026-11-27',lv:'minor',t:'靜心回饋與雁書加入聖嚴法師《牛的印跡》（Hoofprint of the Ox）：昏沉時的跪姿、念頭像牧牛、練習像調琴弦、十牛圖等'},
- {d:'2026-11-23',lv:'major',t:'錯題本改版：複習模式一次一張卡，先重做一次再翻面，選「忘了／模糊／記得」；模糊會停在同一輪、明天再看'},
+ {d:'2026-11-23',lv:'major',t:'錯題本改版：複習模式一次一張卡，先重做一次再翻面，選「忘了／模糊／記得」；模糊會停在同一輪、明天再看',g:'錯題本的複習一次一張卡：先重做，再翻面看答案，依記得的程度安排下次複習。'},
  {d:'2026-11-23',lv:'minor',t:'錯題本：錯因可以自訂、可以多選，每個科目可以有自己的清單；按「＋ 記一題」才展開表單，加入後科目、錯因、出處會保留，題目欄按 Enter 就加入；新增「出處」「規則・下次怎麼做」；卡片可以編輯，不影響複習進度；顯示「已複習 n/5 次」'},
  {d:'2026-11-23',lv:'fix',t:'計畫地圖（跟課學習）：單元的步驟太多時改成可左右滑的一列，不再擠掉單元名稱；手機上單元名稱和步驟分兩行，太長的步驟名稱先省略，電腦上有 ‹ › 按鈕'},
  {d:'2026-11-23',lv:'minor',t:'claude.ai 版的設定新增「網站版・手機 App」入口：說明兩個版本的差別、怎麼用備份檔把紀錄搬過去'},
@@ -2212,18 +2215,18 @@ const CHANGELOG=[
  {d:'2026-11-20',lv:'fix',t:'鎖定畫面：按暫停會真的暫停；瑜珈序列、間歇、組間休息的提示音也預先排好，鎖定螢幕照樣響'},
  {d:'2026-11-20',lv:'fix',t:'靜心回饋：只列出能回應 6 種以上狀況的老師；新增比約恩．納提科談「期待特別體驗」的說明'},
  {d:'2026-11-20',lv:'fix',t:'上班情境的用語：用途選「工作上班」時，提示改成主管、同事、客戶、專案；會談對象、筆記、紀錄標籤也跟著換（學術計畫仍用老師的說法）'},
- {d:'2026-11-20',lv:'major',t:'新頁面「工作上班」：番茄鐘、休息時護眼 20 秒、喝水、起身走走與伸展，久坐提醒，彈性補記工作時段，今天的三件事、行程與會談（在用途或設定裡打開）'},
+ {d:'2026-11-20',lv:'major',t:'新頁面「工作上班」：番茄鐘、休息時護眼 20 秒、喝水、起身走走與伸展，久坐提醒，彈性補記工作時段，今天的三件事、行程與會談（在用途或設定裡打開）',g:'「工作上班」頁：番茄鐘、休息時護眼喝水走走、久坐提醒，以及今天的行程與工作筆記。'},
  {d:'2026-11-20',lv:'minor',t:'運動：健身新增連續模式（計時型全程自動、次數型做完按一下就休息），鎖定螢幕也照節奏響；最近紀錄可以一列補記'},
  {d:'2026-11-20',lv:'minor',t:'雁書：「寫一封信」改名「託雁捎書」，按鈕改成「交給雁子」'},
  {d:'2026-11-20',lv:'fix',t:'深色模式：選取中的選項更清楚，框線加深；跟課學習的單元列表更精簡'},
  {d:'2026-11-20',lv:'minor',t:'雁書：寄出後換成「信已啟程」的等待畫面；回信送達前可以修改或撤回（會先陪你停一下，想想要不要讓它照原樣飛）'},
  {d:'2026-11-20',lv:'minor',t:'靜心回饋：可以指定回應的老師（在「看更多說明」裡，設定一次就會套用，隨時可改回輪流）'},
  {d:'2026-11-20',lv:'fix',t:'安裝說明頁的功能介紹與最近更新，跟著版本自動更新'},
- {d:'2026-11-20',lv:'major',t:'隨手記：每一頁右下角都能隨手記下想到的事；今日的隨手記、計畫筆記和覺察片段集中在一起，可以放進三件事或轉成計畫步驟'},
+ {d:'2026-11-20',lv:'major',t:'隨手記：每一頁右下角都能隨手記下想到的事；今日的隨手記、計畫筆記和覺察片段集中在一起，可以放進三件事或轉成計畫步驟',g:'每一頁右下角都能隨手記下想到的事，可以設提醒，生活和工作分開放。'},
  {d:'2026-11-20',lv:'minor',t:'計畫地圖：各階段可以同時進行，最小一步會從其他階段遞補，也能「換一個」；新增「跟著一套課程」的計畫，一個單元一個單元「看 → 做 → 檢查」，順序不拘'},
  {d:'2026-11-20',lv:'minor',t:'作息觀測：我的節奏頁加上每兩週的作息變化；實際作息跟測驗差很多時，會先問你要不要更新'},
  {d:'2026-11-20',lv:'minor',t:'我的節奏：可選擇打開「驅動力對照」，比較最近日記裡常出現的價值和測驗結果'},
- {d:'2026-11-20',lv:'major',t:'雁書開放：寫一封信，起床後收到回信；書中觀點已逐段對照原書，並標出章節或頁碼'},
+ {d:'2026-11-20',lv:'major',t:'雁書開放：寫一封信，起床後收到回信；書中觀點已逐段對照原書，並標出章節或頁碼',g:'「雁書」：把心事寫成信交給雁子，明天起床後會收到一封回信。'},
  {d:'2026-11-20',lv:'fix',t:'統計頁的專注時間標明是番茄鐘，並列出另外的練習計時與合計，和今日頁的「今天專注」對得起來'},
  {d:'2026-11-20',lv:'minor',t:'新頁面「運動」：瑜珈序列與呼吸節拍、健身組數與組間休息、跑步單車游泳配速、每日步數（在用途或設定裡打開）'},
  {d:'2026-11-20',lv:'minor',t:'作息觀測：早上記一下昨晚的睡眠，每週一收到作息報告'},
@@ -2757,7 +2760,7 @@ function exWeekData(){const t=today(),ws=weekStart(t),ks=Array.from({length:7},(
   return {ws,ts,nw,rv,top,mock,ok2}}
 function exWeekText(d){const sub=id=>(mkSubs().find(x=>x.id===id)||{}).n||'';return [`${fmtMD(d.ws)} 這一週`,`・練習 ${d.ts.sets} 組，共 ${fmtMin(d.ts.min)}`,`・${exL('book')}：新增 ${d.nw} 題，複習 ${d.rv} 次`,d.top.length?`・最常錯：${d.top.map(x=>`${sub(x.sub)?sub(x.sub)+'・':''}${x.cause} ${x.n} 題`).join('、')}`:'',d.mock?`・${d.mock}`:'',d.ok2.length?`・已連續兩週在目標內，可以減量：${d.ok2.join('、')}`:''].filter(Boolean).join('\n')}
 function exWeekHTML(){const t=today(),dow=parseD(t).getDay(),rd=exRevDow(),show=exRevOpen||(dow===rd||dow===(rd+1)%7)&&lsGet('sd-exrev','')!==weekStart(t);if(!show)return '';const d=exWeekData();
-  return `<section class="card exweek" style="margin-bottom:16px"><div class="row sb"><h2 style="margin:0">這一週的回顧</h2><label class="muted" style="font-size:calc(12px * var(--fs,1))">回顧日<select data-ch="exRevDow" aria-label="每週回顧日">${['日','一','二','三','四','五','六'].map((w,i)=>`<option value="${i}"${i===rd?' selected':''}>週${w}</option>`).join('')}</select></label></div>
+  return `<section class="card exweek" style="margin-bottom:16px"><div class="row sb exwhead"><h2 style="margin:0">這一週的回顧</h2><label class="muted exrevday"><span>回顧日</span><select data-ch="exRevDow" aria-label="每週回顧日">${['日','一','二','三','四','五','六'].map((w,i)=>`<option value="${i}"${i===rd?' selected':''}>週${w}</option>`).join('')}</select></label></div>
     <pre class="exwtxt">${esc(exWeekText(d))}</pre><div class="row" style="justify-content:flex-end;gap:8px"><button class="sm sec" data-act="exWeekCopy">複製成文字</button><button class="ghost sm" data-act="exWeekNo">收起</button></div></section>`}
 let exRevOpen=false;
 // 日期「預定」：還沒報名，提醒報名

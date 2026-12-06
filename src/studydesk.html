@@ -243,6 +243,7 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .ltsrc{margin:10px 0 0;font-size:calc(12px * var(--fs,1))}
 .ltrow{width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 2px}
 .slpcard{margin-bottom:14px}
+.slpins{margin:0;padding-left:20px;line-height:1.8}.slpins li{margin-bottom:4px}
 .exreg{gap:10px;margin-top:6px;font-size:calc(12px * var(--fs,1))}.exreg input[type=date]{margin-left:6px}
 .twrong{gap:10px;margin-top:8px;align-items:center}.twrong input{margin:0 4px}
 .exwtxt{white-space:pre-wrap;font-family:inherit;margin:10px 0;line-height:1.8}
@@ -1389,7 +1390,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.06.2'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2015,6 +2016,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-06',lv:'minor',t:'作息觀測第二期：「我的節奏」多了「睡眠和白天」，用你近 60 天的紀錄看睡滿 7 小時、晚睡、運動、睡前收工、晚上喝咖啡或滑手機，和隔天的專注、心境、精力、安住程度，或當晚睡得如何有沒有關係；每週的作息報告也會附上最明顯的一則'},
  {d:'2026-12-06',lv:'minor',t:'目標衝刺：成績可以設目標分數，上方列出「最新／目標／還差」，折線圖畫出目標虛線；托福 1–6 的總分照四科平均、四捨五入到 0.5'},
  {d:'2026-12-06',lv:'minor',t:'練習計時跑完一組，可以順手記「錯幾題／共幾題」；計時項目可設題型目標（最多錯幾題），會顯示近 5 次平均錯幾題、離目標還差多少'},
  {d:'2026-12-06',lv:'minor',t:'目標衝刺每週的回顧（預設週日，可改）：這週練習幾組、錯題新增與複習、最常錯的地方、離目標多遠、哪些項目已連續兩週在目標內可以減量，可以複製成文字'},
@@ -3881,9 +3883,9 @@ function vQuiz(){
   const lab=r=>r.v===3?`${r.date}・${DRV[r.top[0]].n} × ${DRV[r.top[1]].n}`:`${r.date}・舊版`;
   const head=`<header class="ph"><div><p class="eyebrow">我的節奏</p><h1>我的最佳狀態</h1></div>${res.length?`<div class="row">${res.length>1?`<select id="qzPick" data-ch="qzPick" aria-label="選擇報告">${res.map(([id,r])=>`<option value="${id}"${id===qzView?' selected':''}>${esc(lab(r))}</option>`).join('')}</select>`:''}<button data-act="qzRestart">重新測驗</button></div>`:''}</header>`;
   if(QZ.step>0)return head+quizScreen();
-  if(!res.length)return head+'<div class="qzpage">'+slpListHTML()+slpExpHTML()+rhTrendHTML()+quizScreen()+'</div>';
+  if(!res.length)return head+'<div class="qzpage">'+slpListHTML()+slpLinkHTML()+slpExpHTML()+rhTrendHTML()+quizScreen()+'</div>';
   const id=qzView&&S.quiz[qzView]?qzView:res[0][0];
-  return head+'<div class="qzpage">'+slpListHTML()+slpExpHTML()+rhTrendHTML()+drvScanHTML()+reportHTML(id,S.quiz[id])+'</div>';
+  return head+'<div class="qzpage">'+slpListHTML()+slpLinkHTML()+slpExpHTML()+rhTrendHTML()+drvScanHTML()+reportHTML(id,S.quiz[id])+'</div>';
 }
 Object.assign(A,{
   share:openShare,
@@ -5507,7 +5509,7 @@ function slpWeekReport(st,t){const ws=weekStart(t),id='slp-'+ws;if(st.done[id])r
   const wd=L.filter(x=>{const d=parseD(x.k).getDay();return d>=1&&d<=4}),we=L.filter(x=>{const d=parseD(x.k).getDay();return d===5||d===6}); // 週五、六晚上
   const mid=a=>a.length?a.map(slpMid).reduce((p,q)=>p+q,0)/a.length:null,sj=wd.length&&we.length?Math.abs(mid(we)-mid(wd))/60:0,q=L.filter(x=>x.q).map(x=>x.q),qa=q.length?q.reduce((a,b)=>a+b,0)/q.length:null;
   const tip=avg<6.5*60?'睡眠偏少，這週試著提早 20 分鐘上床。':sd>60?'每天睡覺的時間差距比較大，固定起床時間，是讓作息穩下來最簡單的方法。':sj>=1?`假日和平日的作息差了約 ${fmtN(sj)} 小時，像是每週都在跨時區，週末試著別睡太晚。`:'作息很穩定，繼續保持。';
-  return {id,kind:'review',t:'上週的作息報告',b:`記了 ${L.length} 晚，平均睡 ${fmtN(avg/60)} 小時${qa?`，睡眠品質 ${fmtN(qa)} 分`:''}；入睡時間的變動約 ${Math.round(sd)} 分鐘。${tip}${slpExp()?'':'想改善的話，可以在「我的節奏」選一個兩週的小實驗。'}`,btn:'看我的節奏',page:'quiz'}}
+  return {id,kind:'review',t:'上週的作息報告',b:`記了 ${L.length} 晚，平均睡 ${fmtN(avg/60)} 小時${qa?`，睡眠品質 ${fmtN(qa)} 分`:''}；入睡時間的變動約 ${Math.round(sd)} 分鐘。${tip}${(()=>{try{const I=slpInsights();return I.L.length?'另外，'+I.L[0].t:''}catch{return ''}})()}${slpExp()?'':'想改善的話，可以在「我的節奏」選一個兩週的小實驗。'}`,btn:'看我的節奏',page:'quiz'}}
 Object.assign(A,{
   slpQ:el=>{const b=$('#slpB').value,w=$('#slpW').value;if(!b||!w)return toast('填一下時間');const x={bed:b,wake:w,q:+el.dataset.n},d=slpDur(x);
     editDay(today(),dd=>{const auto=dd.slp&&dd.j.sleep===Math.round((slpDur(dd.slp)||0)/30)/2;dd.slp=x;if((dd.j.sleep==null||auto)&&d)dd.j.sleep=Math.round(d/30)/2});slpEdit=false;toast(`記下了：睡了約 ${fmtN(d/60)} 小時`);render()},
@@ -5668,6 +5670,38 @@ Object.assign(A,{
   impUndo:el=>impUndo(el.dataset.id),
 });
 Object.assign(C,{impTog:el=>{const x=(IMPV||[]).find(z=>z.id===+el.dataset.i);if(x)x.on=el.checked;const b=document.querySelector('[data-act=impApply]');if(b)b.textContent=`匯入 ${(IMPV||[]).filter(z=>z.on).length} 項`}});
+
+/* ---------- 作息觀測・第二期：睡眠和白天的對照（近 60 天，只看自己的紀錄） ---------- */
+function slpDayRows(){const t=today(),R=[];for(let i=0;i<60;i++){const k=addDays(t,-i),d=day(k),x=d.slp;if(!x||slpDur(x)==null)continue;const pv=day(addDays(k,-1)),j=d.j||{};
+  const foc=(d.sessions||[]).reduce((a,s)=>a+(+s.min||0),0)+testSum([k]).min,pq=(j.practice||[]).filter(p=>p.q).map(p=>p.q),en=(d.en||[]).map(e=>+e.e).filter(Boolean);
+  const bm=hm2m(x.bed),late=bm!=null&&((bm-slpBed()+1440+720)%1440-720)>=30,w=pv.wind||{};
+  R.push({k,dur:slpDur(x),q:x.q||null,late,tags:d.slpT||[],past:k<t,foc:k<t?foc:null,anzhu:pq.length?pq.reduce((a,b)=>a+b,0)/pq.length:null,mood:j.mood||null,energy:en.length?en.reduce((a,b)=>a+b,0)/en.length:null,
+    sport:(pv.sport||[]).length>0,wind:!!(w.ph||w.lt||w.t3)})}return R}
+function slpInsights(){const R=slpDayRows(),out=[];if(R.length<8)return {n:R.length,L:out};
+  const av=(a,f)=>{const v=a.map(f).filter(x=>x!=null);return v.length?{m:v.reduce((p,q)=>p+q,0)/v.length,n:v.length}:null};
+  const cmp=(A,B,f,kind,labA,labB,what)=>{const a=av(A,f),b=av(B,f);if(!a||!b||a.n<4||b.n<4)return;const d=a.m-b.m;
+    if(kind==='min'){if(Math.abs(d)<15||Math.abs(d)<.15*Math.max(a.m,b.m))return;out.push({w:Math.abs(d)/60,t:`${labA}，${what}平均 ${fmtMin(Math.round(a.m))}，比${labB}${d>0?'多':'少'} ${fmtMin(Math.round(Math.abs(d)))}（各 ${a.n}、${b.n} 天）。`})}
+    else if(kind==='dur'){if(Math.abs(d)<20)return;out.push({w:Math.abs(d)/60,t:`${labA}，${what}平均 ${fmtN(Math.round(a.m/6)/10)} 小時，比${labB}${d>0?'多':'少'} ${Math.round(Math.abs(d))} 分鐘（各 ${a.n}、${b.n} 晚）。`})}
+    else{if(Math.abs(d)<.4)return;out.push({w:Math.abs(d),t:`${labA}，${what}平均 ${fmtN(Math.round(a.m*10)/10)} 分，比${labB}${d>0?'高':'低'} ${fmtN(Math.round(Math.abs(d)*10)/10)} 分（各 ${a.n}、${b.n} 天）。`})}};
+  const full=R.filter(x=>x.dur>=420),short=R.filter(x=>x.dur<420);
+  cmp(full,short,x=>x.foc,'min','睡滿 7 小時的隔天','沒睡滿的日子','專注');
+  cmp(full,short,x=>x.mood,'pt','睡滿 7 小時的隔天','沒睡滿的日子','心境');
+  cmp(full,short,x=>x.energy,'pt','睡滿 7 小時的隔天','沒睡滿的日子','精力打卡');
+  cmp(full,short,x=>x.anzhu,'pt','睡滿 7 小時的隔天','沒睡滿的日子','靜心的安住程度');
+  const late=R.filter(x=>x.late),ontime=R.filter(x=>!x.late);
+  cmp(late,ontime,x=>x.foc,'min','比預定晚睡半小時以上的隔天','準時睡的日子','專注');
+  cmp(late,ontime,x=>x.q,'pt','比預定晚睡半小時以上的晚上','準時睡的晚上','睡得如何');
+  const sp=R.filter(x=>x.sport),ns=R.filter(x=>!x.sport);
+  cmp(sp,ns,x=>x.q,'pt','白天有運動的晚上','沒運動的晚上','睡得如何');
+  cmp(sp,ns,x=>x.dur,'dur','白天有運動的晚上','沒運動的晚上','睡眠');
+  const wd=R.filter(x=>x.wind),nw=R.filter(x=>!x.wind);
+  cmp(wd,nw,x=>x.dur,'dur','有做睡前收工的晚上','沒做的晚上','睡眠');
+  cmp(wd,nw,x=>x.q,'pt','有做睡前收工的晚上','沒做的晚上','睡得如何');
+  [['晚上喝咖啡或茶','喝了咖啡或茶的晚上','沒喝的晚上'],['睡前滑手機','睡前滑手機的晚上','沒滑的晚上']].forEach(([tg,a,b])=>{const A=R.filter(x=>x.tags.includes(tg)),B=R.filter(x=>!x.tags.includes(tg));cmp(A,B,x=>x.q,'pt',a,b,'睡得如何');cmp(A,B,x=>x.dur,'dur',a,b,'睡眠')});
+  out.sort((a,b)=>b.w-a.w);return {n:R.length,L:out.slice(0,5)}}
+function slpLinkHTML(){const I=slpInsights();if(!I.n)return '';
+  return `<section class="card slplink" style="margin-bottom:16px"><h2>睡眠和白天 <span class="muted">近 60 天・${I.n} 晚</span></h2>${I.L.length?`<ul class="slpins">${I.L.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul><p class="muted" style="margin:8px 0 0;font-size:calc(12px * var(--fs,1))">這些是你自己的紀錄裡看到的傾向，不一定是因果，可以當作參考。</p>`
+    :`<p class="muted" style="margin:0">${I.n<8?`再記 ${8-I.n} 晚的睡眠，就能開始看看睡眠和白天的專注、心境、精力有沒有關係。`:'目前的紀錄裡，還看不出明顯的差別。兩種情況各有 4 天以上、差距夠明顯時，才會列出來。'}</p>`}</section>`}
 let slpPickK=null;
 Object.assign(A,{slpSave:()=>{const k=$('#slpK').value,b=$('#slpEB').value,w=$('#slpEW').value,q=+$('#slpEQ').value||null;if(!b||!w)return toast('填一下時間');editDay(k,d=>{const auto=d.slp&&d.j.sleep===Math.round((slpDur(d.slp)||0)/30)/2;d.slp={bed:b,wake:w,q};const du=slpDur(d.slp);if(du&&(d.j.sleep==null||auto))d.j.sleep=Math.round(du/30)/2});slpPickK=k;toast('已更新');render()}});
 Object.assign(C,{slpPick:el=>{slpPickK=el.value;render();setTimeout(()=>{const d=document.querySelector('details.slpedit');if(d)d.open=true},0)},slpF:el=>{const {k,f}=el.dataset;editDay(k,d=>{const x=Object.assign({},d.slp||{});if(f==='q')x.q=+el.value||null;else x[f]=el.value;d.slp=x;const du=slpDur(x);if(du&&(d.j.sleep==null))d.j.sleep=Math.round(du/30)/2});render()}});

@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js）
 ```
 
 ---
@@ -721,7 +721,7 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **早上標籤**：睡眠卡（記錄前、記錄後都可以點）多一排可複選的「昨晚」：入睡困難、半夜醒來、太早醒、睡前滑手機、晚上喝咖啡或茶、有運動、晚餐吃得晚，存在 `day(今天).slpT`。
 - **兩週小實驗**（我的節奏，睡眠圖下方，`cfg().slpExp={k,start}`）：固定起床時間、早 15 分鐘上床、睡前一小時收工、睡前一小時不滑手機、下午兩點後不喝咖啡、起床後曬太陽。依近 14 晚的紀錄推薦一個（起床變動 > 45 分 → 固定起床；平均 < 6.5 小時 → 早上床；常滑手機、喝咖啡、入睡困難 → 對應的實驗）。提醒時間：早上型（起床後到中午，記完睡眠後）、午後型（13:00–14:30）、晚上型（收工卡裡）。滿 14 天顯示結果：和前兩週比平均睡眠、起床時間變動、睡得如何、相關標籤的比例（各至少 4 晚才比較），可以「再試兩週」或「換一個」。週報在沒有實驗時會提一句可以選。
 - 測試：`tools/tests/sleep-mode.js`。
-- 第二期（之後）：睡眠和白天狀態（專注、安住、心情、運動）的對照。
+- 第二期已於 2026-12-06 完成，見 36v。
 
 ## 36t. 從 Claude 匯入規劃（2026-12-01）
 - 入口：設定 → 資料「從 Claude 匯入規劃」、月曆右上「從 Claude 匯入」。
@@ -749,6 +749,13 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **預定與報名提醒**：日期卡「還沒報名」（`exams[i].tentative`）→ 日期旁標「預定」，可填「報名到」（`regBy`）；截止前 7 天起今日頁提醒「記得報名」，當天、過了也會提醒確認。取消勾選就清掉。
 - **托福 0–30**：只有已存 `scale:'30'` 的成績（或目前就是 0–30）才出現在計分方式切換。
 - 測試：`tools/tests/exam-targets.js`。
+
+## 36v. 作息觀測・第二期：睡眠和白天的對照（2026-12-06）
+- 「我的節奏」睡眠圖下方「睡眠和白天」（`slpLinkHTML`），用近 60 天、有睡眠紀錄的晚上（`slpDayRows`）。每晚配對：當天（起床那天）的專注分鐘（番茄＋練習計時，今天不算）、靜心安住平均、心境 `j.mood`、精力打卡平均 `d.en`；前一天的運動 `sport`、收工 `wind`；早上標籤 `slpT`；是否比預定睡覺時間晚 30 分以上。
+- 對照（`slpInsights`）：睡滿 7 小時 vs 沒睡滿 → 隔天專注、心境、精力、安住；晚睡 vs 準時 → 隔天專注、當晚睡得如何；有運動、有收工、喝咖啡或茶、睡前滑手機 → 當晚睡得如何、睡多久。
+- 只有兩組各至少 4 天、差距夠明顯（專注差 ≥ 15 分且 ≥ 15%、分數差 ≥ 0.4、睡眠差 ≥ 20 分）才列，依差距大小排序，最多 5 則；附註「這些是你自己的紀錄裡看到的傾向，不一定是因果」。不到 8 晚時說明還要記幾晚。
+- 每週一的作息報告附上最明顯的一則。
+- 測試：`tools/tests/sleep-link.js`。
 
 ## 37. 設計大方向（之後的文字、主題、插畫可參照，尚未全面套用）
 

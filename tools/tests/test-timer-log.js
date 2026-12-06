@@ -24,7 +24,7 @@ d=await day();ok((d.tests||[]).length===2&&!d.tests[1].full&&d.tests[1].min===6,
 // short partial (2 min) is not recorded
 await pg.click('[data-act=tToggle]');await pg.waitForTimeout(300);await pg.evaluate(()=>window.__off+=2*60000);await pg.waitForTimeout(400);await pg.click('[data-act=tReset]');await pg.waitForTimeout(400);
 d=await day();ok((d.tests||[]).length===2,'只練 2 分鐘就重設：不記錄');
-x=await pg.textContent('.xcount');ok(/1 次未完成/.test(x),'目標衝刺頁顯示未完成次數');
+x=await pg.textContent('.xcount');ok(/1 次練到一半/.test(x),'目標衝刺頁顯示未完成次數');
 await pg.evaluate(()=>{location.hash='today'});await pg.waitForTimeout(500);
 const chip=await pg.evaluate(()=>[...document.querySelectorAll('.ph .chip')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).join(' | '));ok(/計時 1 組/.test(chip),'今日頁：'+chip);
 ok(/今天專注 56 分/.test(chip),'今天專注含練習計時 56 分');

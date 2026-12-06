@@ -1,0 +1,17 @@
+// 四季：依節氣切換底色（立春、立夏、立秋、立冬為界），開場畫面附當令節氣插畫；設定可關
+const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
+(async()=>{const b=await chromium.launch();const errs=[];let fail=0;
+fs.writeFileSync(SP+'tseason.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));
+const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
+const at=async(iso,fn,splash)=>{const c=await b.newContext({viewport:{width:390,height:800},timezoneId:'Asia/Taipei'});
+  await c.addInitScript(([iso,splash])=>{if(!splash)sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');const D=Date;window.__off=new D(iso)-D.now();class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD},[iso,splash]);
+  const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+SP+'tseason.html#today');await pg.waitForTimeout(700);await fn(pg);await c.close()};
+const se=pg=>pg.evaluate(()=>document.documentElement.getAttribute('data-season'));
+for(const [iso,want] of [['2027-02-03T10:00:00+08:00','winter'],['2027-02-05T10:00:00+08:00','spring'],['2027-05-07T10:00:00+08:00','summer'],['2026-08-10T10:00:00+08:00','autumn'],['2026-11-10T10:00:00+08:00','winter']])
+  await at(iso,async pg=>ok(await se(pg)===want,`${iso.slice(0,10)}：${want}`));
+await at('2026-12-10T10:00:00+08:00',async pg=>{ok(/大雪・松枝/.test(await pg.textContent('#spJq')),'開場畫面：當令節氣與植物（大雪・松枝）')},true);
+await at('2027-05-07T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(237, 243, 241)','夏天的底色是淡青（'+bg+'）');
+  await pg.goto('file://'+SP+'tseason.html#prefs');await pg.waitForTimeout(500);await pg.$eval('[data-act=seasonSet][data-v=off]',e=>e.click());await pg.waitForTimeout(300);
+  ok(!(await se(pg)),'設定關掉「隨四季變換」：回到原本的底色');
+  await pg.reload();await pg.waitForTimeout(600);ok(!(await se(pg)),'重新打開也維持關閉')});
+console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

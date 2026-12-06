@@ -43,7 +43,7 @@ daily-practice/
 └─ tools/
    ├─ build.py               ← src → index.html
    ├─ i18n/                  ← 翻譯工具：en1–en8.tsv（對照表）、build-i18n.py、missing.py、engine.js、pieces.json
-   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js）
+   └─ tests/                 ← Playwright 冒煙測試（pomodoro-cycle.js、meditation-sounds.js、top3-tomorrow.js、lockscreen-noise.js、jieqi-intro.js、test-timer-log.js、sport.js、letter-sleep.js、today-notes.js、practice-rhythm.js、woodfish-pause.js、plan-units.js、notes-rhythm.js、mz-teacher.js、sport-flow.js、work-page.js、work-words.js、notes-remind.js、rhythm-report.js、work-notes.js、sync-renew.js、mistakes-v2.js、mz-adaptive.js、habit-card.js、fest-drive.js、quiz-scenario.js、med-end.js、sleep-mode.js、import-claude.js、exam-targets.js、sleep-link.js、season-theme.js）
 ```
 
 ---
@@ -757,7 +757,13 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 每週一的作息報告附上最明顯的一則。
 - 測試：`tools/tests/sleep-link.js`。
 
-## 37. 設計大方向（之後的文字、主題、插畫可參照，尚未全面套用）
+## 36w. 四季主題、開場畫面、文字安靜化（2026-12-06）
+- **四季**（`seasonOf`，依 `jqNow`：立春–穀雨春、立夏–大暑夏、立秋–霜降秋、立冬–大寒冬）：`<html data-season>` 覆寫 `--bg/--surface/--sunk/--line`。淺色：春 `#f2f4ec`、夏 `#edf3f1`、秋 `#f6efe5`、冬 `#f3f3f1`；深色各帶一點同色調。`applySeason()` 每次 render 套用；設定 → 外觀「隨四季變換」可關（`sd-season`，每台裝置）。
+- **開場畫面**：底色與圓環顏色隨季節（秋沿用原本的米色與金色）；名稱下方多一行當令節氣與植物（「大雪・松枝」）和 `art/jieqi` 的小插畫（載入失敗就只顯示文字）。開場畫面的 inline script 用近似節氣日先判斷季節，主程式再用 `jqNow` 校正。
+- **文字安靜化**（照第 37 節）：頁名「目標衝刺」→「目標準備」（使用者自訂的名稱不受影響；更新紀錄裡的舊名稱保留）；拿掉提示裡的驚嘆號（番茄完成、計時完成、考完、回饋）；「達標」→「到目標了」、「目標達成」→「目標做到了」、錯題「逾期」→「放了 N 天」、練習計時「未完成」→「練到一半」、「衝刺策略」→「準備方式」、「同步失敗」→「這次沒同步上」。書名、引文、偵測用的關鍵字不改。
+- 測試：`tools/tests/season-theme.js`。
+
+## 37. 設計大方向（四季主題、開場畫面、文字安靜化已於 2026-12-06 套用，見 36w）
 
 日課的氣質：**感受生活、感受四季更迭嬗替、小日子、寂靜、片刻的享受、與自己在一起**。
 - 文字：短、安靜、像一張手寫小卡；多描述當下的感受與季節，少用「效率、達成、衝刺」這類催促的字。提醒用邀請語氣（「起來走走吧」「把心事交給雁子」）。

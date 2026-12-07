@@ -4,6 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const SP=require('
 const src=fs.readFileSync(SRC,'utf8');fs.writeFileSync(SP+'tclv.html','<!doctype html><meta charset=utf-8><body>'+src);
 const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const N=(src.slice(src.indexOf('const CHANGELOG=[')).match(/\n \{d:'/g)||[]).length;
+const LV=(src.slice(src.indexOf('const CHANGELOG=['),src.indexOf('];',src.indexOf('const CHANGELOG=['))).match(/\n \{d:'[^']*',lv:'(\w+)'/g)||[]).map(x=>x.match(/lv:'(\w+)'/)[1]);const K=Math.max(3,LV.findIndex(l=>l!=='fix')+1);
 const run=async(seen,fn)=>{const c=await b.newContext({viewport:{width:390,height:844}});
   await c.addInitScript(seen=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');if(seen!=null&&!sessionStorage.getItem('x')){sessionStorage.setItem('x','1');localStorage.setItem('sd-clseen',String(seen))}},seen);
   const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+SP+'tclv.html#prefs');await pg.waitForTimeout(700);await fn(pg);await c.close()};
@@ -13,9 +14,9 @@ await run(null,async pg=>{await open(pg);const t=await pg.textContent('details[d
   ok(!(await pg.isVisible('details.clmore .list')),'更早的更新收起來');
   ok(/也看小調整/.test(t),'小調整預設不顯示，有按鈕可以看');
   ok(await pg.evaluate(()=>localStorage.getItem('sd-clseen'))===String(N),'打開後記下看過的則數');});
-await run(N-3,async pg=>{const sum=await pg.textContent('details[data-fold="changelog"] summary');
+await run(N-K,async pg=>{const sum=await pg.textContent('details[data-fold="changelog"] summary');
   await open(pg);const rows=await pg.$$eval('details[data-fold="changelog"] .foldbody > .list .li',x=>x.length);
-  ok(/你上次看過之後/.test(await pg.textContent('details[data-fold="changelog"]'))&&rows>=1&&rows<=3,'上次之後新增 3 則：只列其中重要的（'+rows+' 則）');
+  ok(/你上次看過之後/.test(await pg.textContent('details[data-fold="changelog"]'))&&rows>=1&&rows<=K,'上次之後新增 '+K+' 則：只列其中重要的（'+rows+' 則）');
   ok(/新的重要更新/.test(sum),'收合時摘要寫「有 N 則新的重要更新」');});
 await run(N,async pg=>{await open(pg);ok(/沒有新的變化/.test(await pg.textContent('details[data-fold="changelog"]')),'都看過了：寫「沒有新的變化」');
   await pg.$eval('details.clmore',d=>d.open=true);await pg.click('[data-act=clFixT]');await pg.waitForTimeout(300);await pg.$eval('details[data-fold="changelog"]',d=>d.open=true);await pg.$eval('details.clmore',d=>d.open=true);

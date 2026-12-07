@@ -22,7 +22,7 @@ for fn in files:
         k, v = line.split('\t', 1)
         if k.startswith('~'):
             src = k[1:]
-            PAT[:] = [x for x in PAT if x[0] != src] + [[src, v.strip()]]
+            PAT[:] = [x for x in PAT if x[0] != src] + [[src, v.strip('\r\n')]]
             continue
         if k.startswith('='):
             zh = k[1:].strip()

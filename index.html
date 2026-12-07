@@ -1504,7 +1504,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.06.15'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.07.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2143,6 +2143,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-07',lv:'fix',t:'越南文：雁書回信也翻成越南文了（含開頭、轉折與結尾的句子）；回信裡引用你自己寫的句子會保持原文，不會被翻得半中半外。英文版回信也一併補齊'},
  {d:'2026-12-06',lv:'fix',t:'越南文：補齊所有介面文字（約 3,400 條，含隱藏的窗格、提示、範例與今日小語）；越南文改用支援聲調的字型，不再出現字母與聲調分開的情形'},
  {d:'2026-12-06',lv:'fix',t:'越南文：補齊各頁按鈕、提示文字、輸入框範例、對話框與更新紀錄裡殘留的英文（約 320 條）'},
  {d:'2026-12-06',lv:'minor',t:'越南文：第一次進入的導覽卡片、靜心回饋（約 400 段）、使用說明頁都翻好了；英文、越南文的下拉選單、預設提示文字一併檢查補齊'},
@@ -5578,8 +5579,8 @@ function ltTemplate(text,seed){const th=ltThemes(text),t0=th[0]||LT_GEN,k0=th[0]
   if(!th[1]){const p3=pool.slice(1).find(x=>!ps.includes(x)&&!ps.some(y=>near(x,y)));if(p3)ps.push(p3)}
   if(th[1]){const o=th[1].p.filter(x=>!ps.some(y=>near(x,y)||(x[0]&&x[0]===y[0])));const o2=o.filter(x=>!used.includes(hp(x)));if(o.length)ps.push(ltPick(o2.length?o2:o,seed+1))}
   V.pu=used.filter(x=>!ps.some(p=>hp(p)===x)).concat(ps.map(hp)).slice(-8);
-  const OPEN=[q=>`你在信裡說：「${q}」。`,q=>`讀到你寫「${q}」，我停下來想了一會兒。`,q=>`「${q}」，這句話我讀了兩遍。`,q=>`你提到「${q}」。`];
-  const Q2=[q=>`你也寫到「${q}」，這些放在一起，難怪會覺得重。`,q=>`還有「${q}」這一句，我也記下了。`,q=>`另外，你說「${q}」，我想這也是讓你累的原因之一。`];
+  const OPEN=[q=>`你在信裡說：「\u2063${q}\u2063」。`,q=>`讀到你寫「\u2063${q}\u2063」，我停下來想了一會兒。`,q=>`「\u2063${q}\u2063」，這句話我讀了兩遍。`,q=>`你提到「\u2063${q}\u2063」。`];
+  const Q2=[q=>`你也寫到「\u2063${q}\u2063」，這些放在一起，難怪會覺得重。`,q=>`還有「\u2063${q}\u2063」這一句，我也記下了。`,q=>`另外，你說「\u2063${q}\u2063」，我想這也是讓你累的原因之一。`];
   const BRG=['也想和你分享另一個角度：','換個方向想，','另外，','還有一個說法，也許對你有用：'];
   const AIN=['如果願意，可以試試這個小練習：','給你一個很小的提議：','不用多，只要一件事：','如果今天還有一點力氣，'];
   const AIN2=['如果這個太難，也可以只做這一步：','做完之後，也可以試試：','另一個選擇是：'];
@@ -5626,7 +5627,7 @@ function vLetter(){if(lettersAll().some(x=>!x.reply&&ltArrived(x)))setTimeout(lt
   if(view){if(view.reply&&!view.read)setTimeout(()=>editDay(view.k,d=>{const y=(d.letters||[]).find(z=>z.id===view.id);if(y)y.read=true}),400);
     return `<header class="ph"><div><p class="eyebrow">雁書</p><h1>${fmtMD(view.k)} 的信</h1></div><button class="ghost" data-act="ltBack">← 信匣</button></header>
     <section class="card letter mine"><p class="muted">你寫的</p>${ltEdit&&!view.reply&&!ltArrived(view)?`<textarea id="ltEditT" rows="8">${esc(view.text)}</textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="ghost sm" data-act="ltEditX">不改了</button><button class="pri sm" data-act="ltEditSave">改好了，請雁子帶走</button></div>`:`<div class="ltbody">${esc(view.text)}</div>`}</section>
-    ${view.reply?`<section class="card letter reply"><p class="muted">雁書的回信</p><div class="ltbody">${esc(view.reply)}</div>${view.src==='ai'?'<p class="muted ltsrc">這封回信由 AI 書寫。</p>':''}</section>`
+    ${view.reply?`<section class="card letter reply"><p class="muted">雁書的回信</p><div class="ltbody">${esc(view.reply).replace(/\u2063([^\u2063]*)\u2063/g,'<span data-nt>$1</span>')}</div>${view.src==='ai'?'<p class="muted ltsrc">這封回信由 AI 書寫。</p>':''}</section>`
       :`<section class="card letter"><p class="empty">信還在路上，${ltArrived(view)?'馬上就到':'明天起床後會收到回信'}。</p>${ltArrived(view)?'':'<div class="row" style="justify-content:flex-end;gap:6px"><button class="ghost sm" data-act="ltAsk" data-v="edit">修改</button><button class="ghost sm" data-act="ltAsk" data-v="back">撤回</button></div>'}</section>`}`}
   const onway=wait[0],showCompose=!onway||ltCompose;
   return `<header class="ph"><div><p class="eyebrow">雁書</p><h1>${onway&&!ltCompose?'信已啟程':'託雁捎書'}</h1></div></header>

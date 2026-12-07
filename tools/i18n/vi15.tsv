@@ -1,0 +1,148 @@
+~另外還有 (\d+) 則，在下面。	Còn $1 mục nữa ở bên dưới.
+~^還有 (\d+) 則$	Còn $1 mục
+~停了 (\d+) 天，重新開始本身就是一種能力。先挑三件事裡最小的那件，做兩分鐘。	Đã dừng $1 ngày — bắt đầu lại tự nó đã là một năng lực. Chọn việc nhỏ nhất trong ba việc và làm hai phút.
+~隔了 (\d+) 天，不用一次補回來。先答應自己專注兩分鐘：打開書、寫下第一行，時間到想停就停。	Đã $1 ngày rồi, không cần bù lại một lần. Hãy hứa với mình tập trung hai phút: mở sách, viết dòng đầu tiên, hết giờ muốn dừng thì dừng.
+~隔了 (\d+) 天，重新開始也是一種能力。先做最小的一步(?:：(.+?))?。	Đã $1 ngày — bắt đầu lại cũng là một năng lực. Làm bước nhỏ nhất trước: $2.
+~已經 (\d+) 天沒做了，沒關係，今天做最小版就好(?:：(.+?))?。	Đã $1 ngày chưa làm, không sao, hôm nay làm bản nhỏ nhất thôi: $2.
+~(Take the smallest step first|Just the smallest version today): \.	$1.
+~(Làm bước nhỏ nhất trước|hôm nay làm bản nhỏ nhất thôi): \.	$1.
+~已經 (\d+) 天了，這慢慢成了你的一部分。	Đã $1 ngày rồi, điều này dần trở thành một phần của bạn.
+~^(\d+) 天，不知不覺走了好遠。	$1 ngày, bất giác đã đi xa lắm rồi.
+~連續 (\d+) 天，習慣正在成形。	$1 ngày liên tiếp, thói quen đang hình thành.
+~^(\d+) 天了，節奏穩下來了。	$1 ngày rồi, nhịp đã ổn định.
+~連續 (\d+) 天，好的開始。	$1 ngày liên tiếp, khởi đầu tốt.
+~第 (\d+) 天，繼續保持這個步調。	Ngày thứ $1, hãy giữ nhịp này.
+~連續 (\d+) 天，今天也接上吧。	$1 ngày liên tiếp, hôm nay nối tiếp nhé.
+~已經 (\d+) 天，今天的這一票還沒投。	Đã $1 ngày, lá phiếu hôm nay chưa bỏ.
+~又為「(.+?)」投了一票（本月第 (\d+) 次）	Thêm một phiếu cho “$1” (lần thứ $2 trong tháng)
+~最小版也算一票：又為「(.+?)」投了一票	Bản nhỏ nhất cũng tính một phiếu: thêm một phiếu cho “$1”
+~再 (.+?) 就到目標了。	Thêm $1 nữa là đạt mục tiêu.
+~近五週 (\d+) 天・休一天不算中斷	$1 ngày trong năm tuần gần đây · nghỉ một ngày không tính là gián đoạn
+~現在是你的高峰時段（(.+?)），適合做最需要專注的事。	Bây giờ là khung giờ cao điểm của bạn ($1), hợp để làm việc cần tập trung nhất.
+~你的高峰在(.+?)，把最重要的事留給那段時間。	Cao điểm của bạn là $1, hãy để việc quan trọng nhất cho lúc đó.
+~今天已經專注 (.+?)，三件事也都完成了，節奏很好。	Hôm nay đã tập trung $1 và xong cả ba việc — nhịp rất tốt.
+~今天已經專注 (.+?)，節奏很好。	Hôm nay đã tập trung $1 — nhịp rất tốt.
+~今天累積了 (.+?)，再一顆番茄可以，停在這裡也很好。	Hôm nay đã tích lũy $1 — thêm một Pomodoro cũng được, dừng ở đây cũng tốt.
+~三件事完成了 (\d+) 件。沒完成的，可以想想是時間不夠，還是它其實沒那麼急。	Đã xong $1 trong ba việc. Việc chưa xong, thử nghĩ xem là do thiếu thời gian, hay thật ra nó không gấp đến thế.
+~三件事完成了 (\d+) 件，下一件先挑最小的那一步。	Đã xong $1 trong ba việc — việc tiếp theo, hãy bắt đầu từ bước nhỏ nhất.
+~有空檔時，可以推進「(.+?)」的一小步：(.+?)。	Khi rảnh, có thể đẩy “$1” thêm một bước nhỏ: $2.
+~「(.+?)」的下一步：(.+?)。	Bước tiếp theo của “$1”: $2.
+~離「(.+?)」還有 (\d+) 天，今天做一點，就近一點。	Còn $2 ngày đến “$1” — hôm nay làm một chút là gần thêm một chút.
+~「(.+?)」倒數 (\d+) 天，把最重要的一件排進精神最好的時段。	“$1” còn $2 ngày — xếp việc quan trọng nhất vào lúc bạn tỉnh táo nhất.
+~「(.+?)」已經延了 (\d+) 天，要不要拆成更小的一步，或換個時間做？	“$1” đã bị dời $2 ngày. Chia thành bước nhỏ hơn, hay đổi sang lúc khác?
+~今天心裡有些(.+?)，謝謝你願意看見它。	Hôm nay lòng có chút $1, cảm ơn bạn đã chịu nhìn thấy nó.
+~留意一下，是什麼讓你感到(.+?)，之後可以再創造。	Hãy để ý điều gì khiến bạn thấy $1, sau này có thể tạo lại.
+~今天做到了 (\d+) 件事，每一件都算數。	Hôm nay bạn đã làm được $1 việc, việc nào cũng đáng kể.
+~昨晚只睡了 (.+?) 小時，精力偏低很自然，今晚試著早點休息。	Đêm qua chỉ ngủ $1 giờ, năng lượng thấp là tự nhiên, tối nay thử nghỉ sớm hơn.
+~番茄鐘換成 (\d+) 分鐘了，比較接近你一次能專注的長度。	Pomodoro đã đổi thành $1 phút, gần hơn với khoảng thời gian bạn tập trung được mỗi lần.
+~最近的專案還有 (\d+) 天到期	Dự án gần nhất còn $1 ngày đến hạn
+~今天 (\d+) 次・	Hôm nay $1 lần · 
+~^(\d+) 次・(.+?) 分鐘・平均安住 	$1 lần · $2 phút · độ an trú TB 
+~精力 4–5 分的日子平均專注 (.+?) 分，1–2 分的日子 (.+?) 分。	Những ngày năng lượng 4–5, tập trung trung bình $1 phút; những ngày 1–2, $2 phút.
+~心境 4–5 分的日子平均 (.+?) 分，1–2 分的日子 (.+?) 分。	Những ngày tâm trạng 4–5, trung bình $1 phút; những ngày 1–2, $2 phút.
+~更早的更新（(\d+)）	Cập nhật trước đó ($1)
+~再過 (\d+) 天是	Còn $1 ngày nữa là 
+~今天進入一九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 1. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入二九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 2. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入三九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 3. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入四九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 4. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入五九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 5. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入六九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 6. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入七九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 7. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入八九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 8. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入九九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 9. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。	Buổi gặp với $1 đã kết thúc ($2). Khi còn nhớ rõ, dành năm phút ghi lại điểm chính và bước tiếp theo.
+~和(.+?)的會談（(.+?)）結束了	Buổi gặp với $1 ($2) đã kết thúc
+~「(.+?)」報名到 (.+?)，還有 (\d+) 天。報名後，到(.+?)取消「還沒報名」。	“$1”: hạn đăng ký $2, còn $3 ngày. Sau khi đăng ký, vào $4 bỏ chọn “Chưa đăng ký”.
+~「(.+?)」今天是報名的最後一天。	“$1”: hôm nay là ngày cuối cùng để đăng ký.
+~「(.+?)」的報名日（(.+?)）已過，確認一下有沒有報到名。	Hạn đăng ký “$1” ($2) đã qua — kiểm tra xem bạn đã đăng ký chưa.
+~通話 (\d+) 分鐘，記下來電內容時會一起存	Cuộc gọi $1 phút — sẽ được lưu cùng khi ghi nội dung cuộc gọi
+~休息 (\d+) 分鐘，番茄鐘開始倒數	Nghỉ $1 phút, Pomodoro bắt đầu đếm ngược
+~^休息 (\d+) 分鐘$	Nghỉ $1 phút
+~訂正 (.+?) 分鐘，已記錄	Đã sửa thành $1 phút, đã ghi lại
+~完成 (\d+) / (\d+) (.+?)・每格一(.+?)，點一下打開	Xong $1 / $2 · mỗi ô là một $4, chạm để mở
+~每個(.+?)：(.+?)・順序不拘，做到哪勾到哪	Mỗi $1: $2 · không cần theo thứ tự — làm đến đâu đánh dấu đến đó
+~每個(.+?)的循環	Các bước cho mỗi $1
+~個單元	đơn vị
+~計畫「(.+?)」(.*?)・(\d+) 個階段、(\d+) 個步驟	Kế hoạch “$1”$2 · $3 giai đoạn, $4 bước
+~原本是 (.+?)，會改成新的日期	Hiện là $1, sẽ đổi sang ngày mới
+~這天已經寫了 (\d+) 件，只會補上 (\d+) 件	Ngày này đã có $1 mục, chỉ thêm $2 mục
+~已匯入 (\d+) 項	Đã nhập $1 mục
+~匯入 (\d+) 項	Nhập $1 mục
+~第 (\d+) / (\d+) 頁	Trang $1 / $2
+~・近 (\d+) 次平均錯 ?	· $1 lần gần nhất: sai TB 
+~^(\s*)題，目標 (.+?) 題內，還差 (.+?) 題$	$1 câu, mục tiêu ≤ $2 — còn $3
+~^(\s*)題，在目標（(.+?) 題）內$	$1 câu — trong mục tiêu ($2)
+~最新一次（(.+?)）	Lần gần nhất ($1) 
+~，離目標 (.+?) 還差 (.+)	, còn thiếu $2 so với mục tiêu $1
+~，已在目標（(.+?)）內	, đã đạt mục tiêu ($1)
+~・練習 (\d+) 組，共 	· $1 hiệp, tổng 
+~・約 (\d+) 分鐘・(\d+) 組	 · khoảng $1 phút · $2 hiệp
+~第 (\d+) ?/ ?(\d+) 組	Hiệp $1/$2
+~剩 (\d+) 秒・	Còn $1 giây · 
+~^(\d+) 步$	$1 bước
+~完成「(.+?)」・(.+?) 分鐘	Đã xong “$1” · $2 phút
+~^分・(\d+) 天$	phút · $1 ngày
+~^(\s*)起・睡得 (\d) 分$	$1dậy · ngủ $2/5
+~^(\s*)起$	$1dậy
+~^(\s*)睡、(\s*)$	$1ngủ,$2
+~小實驗・第 (\d+) 天	Thử nghiệm nhỏ · Ngày $1
+~今天也在 (.+?) 左右起床了嗎？起床時間是整個節奏的錨。	Hôm nay bạn cũng dậy khoảng $1 chứ? Giờ thức dậy là mỏ neo của cả nhịp sinh hoạt.
+~今晚的目標：(.+?) 前上床。	Mục tiêu tối nay: lên giường trước $1.
+~最近起床時間的變動約 (\d+) 分鐘，先把起床時間固定下來。	Gần đây giờ dậy dao động khoảng $1 phút, trước hết hãy cố định giờ dậy.
+~最近平均睡 (.+?) 小時，先試著早一點上床。	Gần đây ngủ trung bình $1 giờ, trước hết thử lên giường sớm hơn một chút.
+~已經過了你預定的睡覺時間（(.+?)），畫面先調暗了。	Đã qua giờ ngủ dự định của bạn ($1), màn hình đã được làm tối.
+~再 (\d+) 分鐘就是你預定的睡覺時間（(.+?)）	Còn $1 phút nữa là đến giờ ngủ dự định ($2)
+~再一小時就是你預定的睡覺時間（(.+?)），可以開始收工了。	Còn một giờ nữa là đến giờ ngủ dự định ($1), có thể bắt đầu thu xếp rồi.
+~記了 (\d+) 晚，平均睡 (.+?) 小時(?:，睡眠品質 (.+?) 分)?；入睡時間的變動約 (\d+) 分鐘。	Đã ghi $1 đêm: ngủ trung bình $2 giờ (chất lượng $3); giờ ngủ dao động khoảng $4 phút. 
+~ \(quality \)	
+~ \(chất lượng \)	
+~這兩週記了 (\d+) 晚，平均睡 (.+?) 小時，起床時間的變動約 (\d+) 分鐘(?:，睡得 (.+?) 分)?。實驗前的紀錄不多，下次就能比較了。	Hai tuần này đã ghi $1 đêm: ngủ trung bình $2 giờ, giờ dậy dao động khoảng $3 phút (ngủ $4/5). Dữ liệu trước thử nghiệm còn ít, lần sau sẽ so sánh được.
+~ \(sleep /5\)	
+~ \(ngủ /5\)	
+~起床時間的變動 (.+?) → (.+?) 分鐘	độ dao động giờ dậy $1 → $2 phút
+~睡得如何 (.+?) → (.+?) 分	chất lượng giấc ngủ $1 → $2
+~「(.+?)」的晚上 (.+?)% → (.+?)%	số đêm có “$1” $2% → $3%
+~和實驗前兩週相比：(.+?)。這只是兩週的觀察，不一定都是實驗帶來的，但可以當作參考。	So với hai tuần trước thử nghiệm: $1. Đây chỉ là quan sát hai tuần, không hẳn đều do thử nghiệm, nhưng có thể dùng để tham khảo.
+~理想狀態下約 (\S+) 睡著、(\S+) 起床，睡 (.+?) 小時，睡眠中點是	Ở trạng thái lý tưởng bạn ngủ khoảng $1, dậy khoảng $2, ngủ $3 giờ; điểm giữa giấc ngủ là 
+~理想狀態下你大約 (\S+) 睡著、(\S+) 起床，睡眠中點在	Ở trạng thái lý tưởng bạn ngủ khoảng $1, dậy khoảng $2; điểm giữa giấc ngủ là 
+~休假日約 (\S+) 睡著、(\S+) 起床，睡 (.+?) 小時，睡眠中點是	Vào ngày nghỉ bạn ngủ khoảng $1, dậy khoảng $2, ngủ $3 giờ; điểm giữa giấc ngủ là 
+~休假日你大約 (\S+) 睡著、(\S+) 起床，睡眠中點在	Vào ngày nghỉ bạn ngủ khoảng $1, dậy khoảng $2; điểm giữa giấc ngủ là 
+~(.+?) 早上：(\S+) 睡、(\S+) 起	Sáng $1: ngủ $2, dậy $3
+~近 60 天・(\d+) 晚	60 ngày gần đây · $1 đêm
+~兩週比對：(.+?)，近 14 天已記 (\d+)／8 晚	Đối chiếu hai tuần: $1 · đã ghi $2/8 đêm trong 14 ngày qua
+~兩個月報告：(.+?)，近 60 天已記 (\d+)／30 晚	Báo cáo hai tháng: $1 · đã ghi $2/30 đêm trong 60 ngày qua
+~依最近兩週記錄的 (\d+) 晚(和專注紀錄)?：(.+?)。要照實際的作息更新嗎？更新後，提醒時間、今日小語和建議的時段都會跟著調整。	Dựa trên $1 đêm ghi lại trong hai tuần qua: $3. Cập nhật theo nếp sinh hoạt thực tế? Giờ nhắc, lời nhắn hôm nay và khung giờ gợi ý cũng sẽ điều chỉnh theo.
+~依最近兩個月記錄的 (\d+) 晚睡眠(和專注紀錄)?：(.+?)。要更新「我的節奏」報告上的數字嗎？	Dựa trên $1 đêm ngủ ghi lại trong hai tháng qua: $3. Cập nhật số liệu trong báo cáo “Nhịp của tôi”?
+~入睡 (\S+) → (\S+)	giờ ngủ $1 → $2
+~起床 (\S+) → (\S+)	giờ dậy $1 → $2
+~最專注的時段 (.+?) → ([^、]+)	khung giờ tập trung nhất $1 → $2
+~作息類型 (.+?) → ([^、]+)	kiểu nhịp sinh học $1 → $2
+~高峰時段 (.+?) → ([^、]+)	khung giờ cao điểm $1 → $2
+~有做睡前收工的晚上，睡眠平均 (.+?) 小時，比沒做的晚上多 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	Những đêm có thu xếp trước khi ngủ, giấc ngủ trung bình $1 giờ — nhiều hơn $2 phút so với những đêm không làm ($3 và $4 đêm).
+~有做睡前收工的晚上，睡眠平均 (.+?) 小時，比沒做的晚上少 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	Những đêm có thu xếp trước khi ngủ, giấc ngủ trung bình $1 giờ — ít hơn $2 phút so với những đêm không làm ($3 và $4 đêm).
+~白天有運動的晚上，睡眠平均 (.+?) 小時，比沒運動的晚上多 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	Những đêm ban ngày có vận động, giấc ngủ trung bình $1 giờ — nhiều hơn $2 phút so với những đêm không vận động ($3 và $4 đêm).
+~白天有運動的晚上，睡眠平均 (.+?) 小時，比沒運動的晚上少 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	Những đêm ban ngày có vận động, giấc ngủ trung bình $1 giờ — ít hơn $2 phút so với những đêm không vận động ($3 và $4 đêm).
+~比預定晚睡半小時以上的隔天，專注平均 (.+?)，比準時睡的日子多 (.+?)（各 (\d+)、(\d+) 天）。	Ngày sau đêm ngủ muộn hơn dự định từ nửa giờ, sự tập trung trung bình $1 — nhiều hơn $2 so với những ngày ngủ đúng giờ ($3 và $4 ngày).
+~比預定晚睡半小時以上的隔天，專注平均 (.+?)，比準時睡的日子少 (.+?)（各 (\d+)、(\d+) 天）。	Ngày sau đêm ngủ muộn hơn dự định từ nửa giờ, sự tập trung trung bình $1 — ít hơn $2 so với những ngày ngủ đúng giờ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，專注平均 (.+?)，比沒睡滿的日子多 (.+?)（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, sự tập trung trung bình $1 — nhiều hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，專注平均 (.+?)，比沒睡滿的日子少 (.+?)（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, sự tập trung trung bình $1 — ít hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~有做睡前收工的晚上，睡得如何平均 (.+?) 分，比沒做的晚上高 (.+?) 分（各 (\d+)、(\d+) 天）。	Những đêm có thu xếp trước khi ngủ, chất lượng giấc ngủ trung bình $1 — cao hơn $2 so với những đêm không làm ($3 và $4 ngày).
+~有做睡前收工的晚上，睡得如何平均 (.+?) 分，比沒做的晚上低 (.+?) 分（各 (\d+)、(\d+) 天）。	Những đêm có thu xếp trước khi ngủ, chất lượng giấc ngủ trung bình $1 — thấp hơn $2 so với những đêm không làm ($3 và $4 ngày).
+~比預定晚睡半小時以上的晚上，睡得如何平均 (.+?) 分，比準時睡的晚上高 (.+?) 分（各 (\d+)、(\d+) 天）。	Những đêm ngủ muộn hơn dự định từ nửa giờ, chất lượng giấc ngủ trung bình $1 — cao hơn $2 so với những đêm ngủ đúng giờ ($3 và $4 ngày).
+~比預定晚睡半小時以上的晚上，睡得如何平均 (.+?) 分，比準時睡的晚上低 (.+?) 分（各 (\d+)、(\d+) 天）。	Những đêm ngủ muộn hơn dự định từ nửa giờ, chất lượng giấc ngủ trung bình $1 — thấp hơn $2 so với những đêm ngủ đúng giờ ($3 và $4 ngày).
+~白天有運動的晚上，睡得如何平均 (.+?) 分，比沒運動的晚上高 (.+?) 分（各 (\d+)、(\d+) 天）。	Những đêm ban ngày có vận động, chất lượng giấc ngủ trung bình $1 — cao hơn $2 so với những đêm không vận động ($3 và $4 ngày).
+~白天有運動的晚上，睡得如何平均 (.+?) 分，比沒運動的晚上低 (.+?) 分（各 (\d+)、(\d+) 天）。	Những đêm ban ngày có vận động, chất lượng giấc ngủ trung bình $1 — thấp hơn $2 so với những đêm không vận động ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，心境平均 (.+?) 分，比沒睡滿的日子高 (.+?) 分（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, tâm trạng trung bình $1 — cao hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，心境平均 (.+?) 分，比沒睡滿的日子低 (.+?) 分（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, tâm trạng trung bình $1 — thấp hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，精力打卡平均 (.+?) 分，比沒睡滿的日子高 (.+?) 分（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, năng lượng trung bình $1 — cao hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，精力打卡平均 (.+?) 分，比沒睡滿的日子低 (.+?) 分（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, năng lượng trung bình $1 — thấp hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，靜心的安住程度平均 (.+?) 分，比沒睡滿的日子高 (.+?) 分（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, độ an trú khi thiền trung bình $1 — cao hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~睡滿\ 7\ 小時的隔天，靜心的安住程度平均 (.+?) 分，比沒睡滿的日子低 (.+?) 分（各 (\d+)、(\d+) 天）。	Ngày sau khi ngủ đủ 7 giờ, độ an trú khi thiền trung bình $1 — thấp hơn $2 so với những ngày ngủ không đủ ($3 và $4 ngày).
+~上班上課日和休假日的睡眠中點差了約 (.+?) 小時。這叫「社會時差」，身體像是每週都在跨時區飛行。試著把差距縮小到一小時內，例如休假日不要比平日晚起太多。	Điểm giữa giấc ngủ ngày làm việc và ngày nghỉ chênh khoảng $1 giờ. Đây gọi là “lệch múi giờ xã hội” — mỗi tuần cơ thể như bay qua các múi giờ. Thử giữ chênh lệch trong vòng một giờ, chẳng hạn ngày nghỉ đừng dậy muộn hơn ngày thường quá nhiều.
+~休假日比平日多睡約 (.+?) 小時，平日可能睡眠不足。	Ngày nghỉ bạn ngủ nhiều hơn ngày thường khoảng $1 giờ, ngày thường có thể đang thiếu ngủ.
+~假日和平日的作息差了約 (.+?) 小時，像是每週都在跨時區，週末試著別睡太晚。	Lịch sinh hoạt cuối tuần và ngày thường chênh khoảng $1 giờ, như mỗi tuần đều bay qua múi giờ; cuối tuần thử đừng ngủ quá muộn.
+~^收工時間$	Giờ nghỉ tay
+~^今天(小寒|大寒|立春|雨水|驚蟄|春分|清明|穀雨|立夏|小滿|芒種|夏至|小暑|大暑|立秋|處暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至)$	Hôm nay: $1
+~([A-Za-z0-9%)”À-ỹ])、	$1, 
+=分鐘	phút

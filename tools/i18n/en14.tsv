@@ -1,0 +1,148 @@
+~另外還有 (\d+) 則，在下面。	$1 more below.
+~^還有 (\d+) 則$	$1 more
+~停了 (\d+) 天，重新開始本身就是一種能力。先挑三件事裡最小的那件，做兩分鐘。	It’s been $1 days — starting again is a skill in itself. Pick the smallest of your three things and give it two minutes.
+~隔了 (\d+) 天，不用一次補回來。先答應自己專注兩分鐘：打開書、寫下第一行，時間到想停就停。	It’s been $1 days — no need to make it all up at once. Promise yourself two minutes of focus: open the book, write the first line, and stop when time’s up if you like.
+~隔了 (\d+) 天，重新開始也是一種能力。先做最小的一步(?:：(.+?))?。	It’s been $1 days — starting again is a skill too. Take the smallest step first: $2.
+~已經 (\d+) 天沒做了，沒關係，今天做最小版就好(?:：(.+?))?。	It’s been $1 days — that’s okay. Just the smallest version today: $2.
+~(Take the smallest step first|Just the smallest version today): \.	$1.
+~(Làm bước nhỏ nhất trước|hôm nay làm bản nhỏ nhất thôi): \.	$1.
+~已經 (\d+) 天了，這慢慢成了你的一部分。	$1 days now — it’s slowly becoming part of you.
+~^(\d+) 天，不知不覺走了好遠。	$1 days — you’ve come a long way without noticing.
+~連續 (\d+) 天，習慣正在成形。	$1 days in a row — the habit is taking shape.
+~^(\d+) 天了，節奏穩下來了。	$1 days — your rhythm has settled.
+~連續 (\d+) 天，好的開始。	$1 days in a row — a good start.
+~第 (\d+) 天，繼續保持這個步調。	Day $1 — keep this pace.
+~連續 (\d+) 天，今天也接上吧。	$1 days in a row — keep it going today.
+~已經 (\d+) 天，今天的這一票還沒投。	$1 days so far — today’s vote isn’t cast yet.
+~又為「(.+?)」投了一票（本月第 (\d+) 次）	Another vote for “$1” ($2 this month)
+~最小版也算一票：又為「(.+?)」投了一票	The smallest version counts too: another vote for “$1”
+~再 (.+?) 就到目標了。	$1 more to reach your goal.
+~近五週 (\d+) 天・休一天不算中斷	$1 days in the last five weeks · a one-day rest doesn’t break it
+~現在是你的高峰時段（(.+?)），適合做最需要專注的事。	You’re in your peak hours now ($1) — a good time for your most focused work.
+~你的高峰在(.+?)，把最重要的事留給那段時間。	Your peak is $1 — save the most important thing for then.
+~今天已經專注 (.+?)，三件事也都完成了，節奏很好。	You’ve focused $1 today and finished all three things — a good rhythm.
+~今天已經專注 (.+?)，節奏很好。	You’ve focused $1 today — a good rhythm.
+~今天累積了 (.+?)，再一顆番茄可以，停在這裡也很好。	$1 so far today — one more pomodoro is fine, and stopping here is fine too.
+~三件事完成了 (\d+) 件。沒完成的，可以想想是時間不夠，還是它其實沒那麼急。	$1 of your three things done. For the rest, ask yourself: was it time, or was it not that urgent after all?
+~三件事完成了 (\d+) 件，下一件先挑最小的那一步。	$1 of your three things done — for the next, start with the smallest step.
+~有空檔時，可以推進「(.+?)」的一小步：(.+?)。	When you have a gap, you could move “$1” forward a little: $2.
+~「(.+?)」的下一步：(.+?)。	Next step for “$1”: $2.
+~離「(.+?)」還有 (\d+) 天，今天做一點，就近一點。	$2 days until “$1” — a little today brings it a little closer.
+~「(.+?)」倒數 (\d+) 天，把最重要的一件排進精神最好的時段。	“$1” in $2 days — put the most important task in your best-energy hours.
+~「(.+?)」已經延了 (\d+) 天，要不要拆成更小的一步，或換個時間做？	“$1” has been carried over for $2 days. Break it into a smaller step, or try another time?
+~今天心裡有些(.+?)，謝謝你願意看見它。	A little $1 today — thank you for being willing to notice it.
+~留意一下，是什麼讓你感到(.+?)，之後可以再創造。	Notice what made you feel $1 — you can create it again.
+~今天做到了 (\d+) 件事，每一件都算數。	You did $1 things today — every one counts.
+~昨晚只睡了 (.+?) 小時，精力偏低很自然，今晚試著早點休息。	Only $1 h of sleep last night — low energy is natural. Try to rest earlier tonight.
+~番茄鐘換成 (\d+) 分鐘了，比較接近你一次能專注的長度。	Your pomodoro is now $1 min — closer to how long you can focus in one go.
+~最近的專案還有 (\d+) 天到期	Nearest project due in $1 days
+~今天 (\d+) 次・	Today: $1 sessions · 
+~^(\d+) 次・(.+?) 分鐘・平均安住 	$1 sessions · $2 min · avg settledness 
+~精力 4–5 分的日子平均專注 (.+?) 分，1–2 分的日子 (.+?) 分。	On days with energy 4–5, average focus was $1 min; on days with 1–2, $2 min.
+~心境 4–5 分的日子平均 (.+?) 分，1–2 分的日子 (.+?) 分。	On days with mood 4–5, the average was $1 min; on days with 1–2, $2 min.
+~更早的更新（(\d+)）	Earlier updates ($1)
+~再過 (\d+) 天是	In $1 days: 
+~今天進入一九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the first nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入二九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the second nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入三九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the third nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入四九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the fourth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入五九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the fifth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入六九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the sixth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入七九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the seventh nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入八九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the eighth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入九九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the ninth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。	Your meeting with $1 has ended ($2). While it’s fresh, take five minutes to note the key points and next steps.
+~和(.+?)的會談（(.+?)）結束了	Meeting with $1 ($2) has ended
+~「(.+?)」報名到 (.+?)，還有 (\d+) 天。報名後，到(.+?)取消「還沒報名」。	“$1”: registration closes $2, $3 days left. Once registered, untick “Not registered yet” in $4.
+~「(.+?)」今天是報名的最後一天。	“$1”: today is the last day to register.
+~「(.+?)」的報名日（(.+?)）已過，確認一下有沒有報到名。	Registration for “$1” closed ($2) — check that you registered.
+~通話 (\d+) 分鐘，記下來電內容時會一起存	Call: $1 min — saved together when you note the call
+~休息 (\d+) 分鐘，番茄鐘開始倒數	Rest $1 min — the pomodoro countdown has started
+~^休息 (\d+) 分鐘$	Rest $1 min
+~訂正 (.+?) 分鐘，已記錄	Corrected to $1 min — logged
+~完成 (\d+) / (\d+) (.+?)・每格一(.+?)，點一下打開	$1 / $2 done · one cell per $4 — tap to open
+~每個(.+?)：(.+?)・順序不拘，做到哪勾到哪	Each $1: $2 · any order — tick as you go
+~每個(.+?)的循環	Steps for each $1
+~個單元	unit
+~計畫「(.+?)」(.*?)・(\d+) 個階段、(\d+) 個步驟	Plan “$1”$2 · $3 phases, $4 steps
+~原本是 (.+?)，會改成新的日期	Currently $1 — will change to the new date
+~這天已經寫了 (\d+) 件，只會補上 (\d+) 件	This day already has $1 — only $2 will be added
+~已匯入 (\d+) 項	Imported $1 items
+~匯入 (\d+) 項	Import $1 items
+~第 (\d+) / (\d+) 頁	Page $1 / $2
+~・近 (\d+) 次平均錯 ?	· last $1: avg. wrong 
+~^(\s*)題，目標 (.+?) 題內，還差 (.+?) 題$	$1, goal ≤ $2 — $3 to go
+~^(\s*)題，在目標（(.+?) 題）內$	$1 — within goal ($2)
+~最新一次（(.+?)）	Latest ($1) 
+~，離目標 (.+?) 還差 (.+)	, $2 short of target $1
+~，已在目標（(.+?)）內	, at target ($1)
+~・練習 (\d+) 組，共 	· $1 sets, total 
+~・約 (\d+) 分鐘・(\d+) 組	 · about $1 min · $2 sets
+~第 (\d+) ?/ ?(\d+) 組	Set $1/$2
+~剩 (\d+) 秒・	$1 s left · 
+~^(\d+) 步$	$1 steps
+~完成「(.+?)」・(.+?) 分鐘	Completed “$1” · $2 min
+~^分・(\d+) 天$	min · $1 days
+~^(\s*)起・睡得 (\d) 分$	$1up · sleep $2/5
+~^(\s*)起$	$1up
+~^(\s*)睡、(\s*)$	$1asleep,$2
+~小實驗・第 (\d+) 天	Mini experiment · Day $1
+~今天也在 (.+?) 左右起床了嗎？起床時間是整個節奏的錨。	Did you get up around $1 today too? Your wake time anchors the whole rhythm.
+~今晚的目標：(.+?) 前上床。	Tonight’s goal: in bed by $1.
+~最近起床時間的變動約 (\d+) 分鐘，先把起床時間固定下來。	Your wake time has varied by about $1 min lately — settle your wake time first.
+~最近平均睡 (.+?) 小時，先試著早一點上床。	You’ve averaged $1 h of sleep lately — try going to bed a little earlier first.
+~已經過了你預定的睡覺時間（(.+?)），畫面先調暗了。	It’s past your planned bedtime ($1), so the screen has been dimmed.
+~再 (\d+) 分鐘就是你預定的睡覺時間（(.+?)）	$1 min until your planned bedtime ($2)
+~再一小時就是你預定的睡覺時間（(.+?)），可以開始收工了。	An hour until your planned bedtime ($1) — time to start winding down.
+~記了 (\d+) 晚，平均睡 (.+?) 小時(?:，睡眠品質 (.+?) 分)?；入睡時間的變動約 (\d+) 分鐘。	$1 nights logged: average $2 h of sleep (quality $3); bedtime varied by about $4 min. 
+~ \(quality \)	
+~ \(chất lượng \)	
+~這兩週記了 (\d+) 晚，平均睡 (.+?) 小時，起床時間的變動約 (\d+) 分鐘(?:，睡得 (.+?) 分)?。實驗前的紀錄不多，下次就能比較了。	$1 nights logged these two weeks: average $2 h of sleep, wake time varying by about $3 min (sleep $4/5). There’s little data from before the experiment, so you can compare next time.
+~ \(sleep /5\)	
+~ \(ngủ /5\)	
+~起床時間的變動 (.+?) → (.+?) 分鐘	wake-time variation $1 → $2 min
+~睡得如何 (.+?) → (.+?) 分	sleep quality $1 → $2
+~「(.+?)」的晚上 (.+?)% → (.+?)%	nights with “$1” $2% → $3%
+~和實驗前兩週相比：(.+?)。這只是兩週的觀察，不一定都是實驗帶來的，但可以當作參考。	Compared with the two weeks before: $1. This is only two weeks of observation and not all of it is down to the experiment, but it’s a useful reference.
+~理想狀態下約 (\S+) 睡著、(\S+) 起床，睡 (.+?) 小時，睡眠中點是	Ideally you fall asleep around $1 and wake around $2, sleeping $3 h; your sleep midpoint is 
+~理想狀態下你大約 (\S+) 睡著、(\S+) 起床，睡眠中點在	Ideally you fall asleep around $1 and wake around $2; your sleep midpoint is 
+~休假日約 (\S+) 睡著、(\S+) 起床，睡 (.+?) 小時，睡眠中點是	On days off you fall asleep around $1 and wake around $2, sleeping $3 h; your sleep midpoint is 
+~休假日你大約 (\S+) 睡著、(\S+) 起床，睡眠中點在	On days off you fall asleep around $1 and wake around $2; your sleep midpoint is 
+~(.+?) 早上：(\S+) 睡、(\S+) 起	$1 morning: asleep $2, up $3
+~近 60 天・(\d+) 晚	Last 60 days · $1 nights
+~兩週比對：(.+?)，近 14 天已記 (\d+)／8 晚	Two-week check: $1 · $2/8 nights logged in the last 14 days
+~兩個月報告：(.+?)，近 60 天已記 (\d+)／30 晚	Two-month report: $1 · $2/30 nights logged in the last 60 days
+~依最近兩週記錄的 (\d+) 晚(和專注紀錄)?：(.+?)。要照實際的作息更新嗎？更新後，提醒時間、今日小語和建議的時段都會跟著調整。	Based on the $1 nights logged in the last two weeks: $3. Update to match your actual routine? Reminders, today’s note and suggested times will adjust too.
+~依最近兩個月記錄的 (\d+) 晚睡眠(和專注紀錄)?：(.+?)。要更新「我的節奏」報告上的數字嗎？	Based on the $1 nights of sleep logged in the last two months: $3. Update the numbers in your “My rhythm” report?
+~入睡 (\S+) → (\S+)	bedtime $1 → $2
+~起床 (\S+) → (\S+)	wake $1 → $2
+~最專注的時段 (.+?) → ([^、]+)	most focused time $1 → $2
+~作息類型 (.+?) → ([^、]+)	chronotype $1 → $2
+~高峰時段 (.+?) → ([^、]+)	peak hours $1 → $2
+~有做睡前收工的晚上，睡眠平均 (.+?) 小時，比沒做的晚上多 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	On nights you wound down before bed, sleep averaged $1 h — $2 min more than on nights you didn’t ($3 vs $4 nights).
+~有做睡前收工的晚上，睡眠平均 (.+?) 小時，比沒做的晚上少 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	On nights you wound down before bed, sleep averaged $1 h — $2 min less than on nights you didn’t ($3 vs $4 nights).
+~白天有運動的晚上，睡眠平均 (.+?) 小時，比沒運動的晚上多 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	On nights after exercising during the day, sleep averaged $1 h — $2 min more than on nights without exercise ($3 vs $4 nights).
+~白天有運動的晚上，睡眠平均 (.+?) 小時，比沒運動的晚上少 (\d+) 分鐘（各 (\d+)、(\d+) 晚）。	On nights after exercising during the day, sleep averaged $1 h — $2 min less than on nights without exercise ($3 vs $4 nights).
+~比預定晚睡半小時以上的隔天，專注平均 (.+?)，比準時睡的日子多 (.+?)（各 (\d+)、(\d+) 天）。	The day after going to bed 30+ min late, focus averaged $1 — $2 more than on days after an on-time night ($3 vs $4 days).
+~比預定晚睡半小時以上的隔天，專注平均 (.+?)，比準時睡的日子少 (.+?)（各 (\d+)、(\d+) 天）。	The day after going to bed 30+ min late, focus averaged $1 — $2 less than on days after an on-time night ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，專注平均 (.+?)，比沒睡滿的日子多 (.+?)（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, focus averaged $1 — $2 more than on days without ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，專注平均 (.+?)，比沒睡滿的日子少 (.+?)（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, focus averaged $1 — $2 less than on days without ($3 vs $4 days).
+~有做睡前收工的晚上，睡得如何平均 (.+?) 分，比沒做的晚上高 (.+?) 分（各 (\d+)、(\d+) 天）。	On nights you wound down before bed, sleep quality averaged $1 — $2 higher than on nights you didn’t ($3 vs $4 days).
+~有做睡前收工的晚上，睡得如何平均 (.+?) 分，比沒做的晚上低 (.+?) 分（各 (\d+)、(\d+) 天）。	On nights you wound down before bed, sleep quality averaged $1 — $2 lower than on nights you didn’t ($3 vs $4 days).
+~比預定晚睡半小時以上的晚上，睡得如何平均 (.+?) 分，比準時睡的晚上高 (.+?) 分（各 (\d+)、(\d+) 天）。	On nights you went to bed 30+ min late, sleep quality averaged $1 — $2 higher than on nights you were on time ($3 vs $4 days).
+~比預定晚睡半小時以上的晚上，睡得如何平均 (.+?) 分，比準時睡的晚上低 (.+?) 分（各 (\d+)、(\d+) 天）。	On nights you went to bed 30+ min late, sleep quality averaged $1 — $2 lower than on nights you were on time ($3 vs $4 days).
+~白天有運動的晚上，睡得如何平均 (.+?) 分，比沒運動的晚上高 (.+?) 分（各 (\d+)、(\d+) 天）。	On nights after exercising during the day, sleep quality averaged $1 — $2 higher than on nights without exercise ($3 vs $4 days).
+~白天有運動的晚上，睡得如何平均 (.+?) 分，比沒運動的晚上低 (.+?) 分（各 (\d+)、(\d+) 天）。	On nights after exercising during the day, sleep quality averaged $1 — $2 lower than on nights without exercise ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，心境平均 (.+?) 分，比沒睡滿的日子高 (.+?) 分（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, mood averaged $1 — $2 higher than on days without ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，心境平均 (.+?) 分，比沒睡滿的日子低 (.+?) 分（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, mood averaged $1 — $2 lower than on days without ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，精力打卡平均 (.+?) 分，比沒睡滿的日子高 (.+?) 分（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, energy check-ins averaged $1 — $2 higher than on days without ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，精力打卡平均 (.+?) 分，比沒睡滿的日子低 (.+?) 分（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, energy check-ins averaged $1 — $2 lower than on days without ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，靜心的安住程度平均 (.+?) 分，比沒睡滿的日子高 (.+?) 分（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, meditation settledness averaged $1 — $2 higher than on days without ($3 vs $4 days).
+~睡滿\ 7\ 小時的隔天，靜心的安住程度平均 (.+?) 分，比沒睡滿的日子低 (.+?) 分（各 (\d+)、(\d+) 天）。	The day after 7+ hours of sleep, meditation settledness averaged $1 — $2 lower than on days without ($3 vs $4 days).
+~上班上課日和休假日的睡眠中點差了約 (.+?) 小時。這叫「社會時差」，身體像是每週都在跨時區飛行。試著把差距縮小到一小時內，例如休假日不要比平日晚起太多。	Your sleep midpoint on workdays and days off differs by about $1 h. This is called “social jet lag” — your body flies across time zones every week. Try to keep the gap within an hour, for example by not getting up much later on days off.
+~休假日比平日多睡約 (.+?) 小時，平日可能睡眠不足。	You sleep about $1 h more on days off — you may be short on sleep during the week.
+~假日和平日的作息差了約 (.+?) 小時，像是每週都在跨時區，週末試著別睡太晚。	Your weekend and weekday schedules differ by about $1 h — like crossing time zones every week. Try not to sleep in too late at weekends.
+~^收工時間$	Wind-down time
+~^今天(小寒|大寒|立春|雨水|驚蟄|春分|清明|穀雨|立夏|小滿|芒種|夏至|小暑|大暑|立秋|處暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至)$	Today: $1
+~([A-Za-z0-9%)”À-ỹ])、	$1, 
+=分鐘	min

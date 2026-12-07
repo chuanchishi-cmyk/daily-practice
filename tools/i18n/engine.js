@@ -31,7 +31,7 @@ function tr(s){
   if(D.hasOwnProperty(t)){if(U)U[t]=1;return s.replace(t,function(){return D[t]})}
   var o=s;
   for(var p=0;p<PAT.length;p++)o=o.replace(PAT[p][0],PAT[p][1]);
-  if(o!==s&&!CJK.test(o))return o;
+  if(o!==s&&!CJK.test(o))return o.replace(/([a-z][.!?;])([A-Z])/g,'$1 $2');
   for(var i=0;i<RULES.length;i++)o=o.replace(RULES[i][0],RULES[i][1]);
   if(RE)o=o.replace(RE,function(m,off,str){var e=D[m];if(U)U[m]=1;
     var b=str.charAt(off-1),a=str.charAt(off+m.length);
@@ -41,7 +41,7 @@ function tr(s){
   o=o.replace(/(\d)\s*([個分天次題件則項筆頁秒點組])(?![\u4e00-\u9fff])/g,function(m,d,u){var v=UNIT[u];return d+(v?' '+v:'')});
   o=o.replace(/每\s*(\d)/g,(LOC.every||'Every')+' $1');
   if(!CJK.test(o)){for(var j=0;j<PUNCT.length;j++)o=o.replace(PUNCT[j][0],PUNCT[j][1]);
-    o=o.replace(/ {2,}/g,' ').replace(/ ([,.!?:;)])/g,'$1').replace(/\( /g,'(');
+    o=o.replace(/([a-z][.!?;])([A-Z])/g,'$1 $2').replace(/ {2,}/g,' ').replace(/ ([,.!?:;)])/g,'$1').replace(/\( /g,'(');
     if(/^\s/.test(s)===false)o=o.replace(/^ +/,'');if(/\s$/.test(s)===false)o=o.replace(/ +$/,'')}
   return o;
 }

@@ -13,13 +13,16 @@ def load(n):
 mods=[load(os.path.basename(f)[:-3]) for f in sorted(glob.glob(R+'tools/content/batch*.py'))]
 W={};ADD={};NEW=[];SOOTHE=[];GENTLE=[];STEP_IN=[];WHY_IN=[];ASK_IN=[];ASK={};STEPS={};WIS=[];UI={};AI_MODE={};TCX={}
 for m in mods:
-    for k,(loc,zh,en,vi) in getattr(m,'W',{}).items(): W[k]=[getattr(m,'SRC',''),tr((zh,en,vi)),loc]
+    for k,v in getattr(m,'W',{}).items():
+        src,loc,zh,en,vi=(v if len(v)==5 else (getattr(m,'SRC',''),)+tuple(v))
+        W[k]=[src,tr((zh,en,vi)),loc]
     for k,ids in getattr(m,'ADD',{}).items(): ADD.setdefault(k,[]).extend(i for i in ids if i not in ADD.get(k,[]))
     for t in getattr(m,'NEW',[]): NEW.append(t)
     SOOTHE+= [tr(x) for x in getattr(m,'SOOTHE',[])]; GENTLE+=[tr(x) for x in getattr(m,'GENTLE',[])]
     STEP_IN+=[tr(x) for x in getattr(m,'STEP_IN',[])]; WHY_IN+=[tr(x) for x in getattr(m,'WHY_IN',[])]; ASK_IN+=[tr(x) for x in getattr(m,'ASK_IN',[])]
     for k,v in getattr(m,'ASK',{}).items(): ASK.setdefault(k,[]).append(tr(v))
     for k,v in getattr(m,'STEPS',{}).items(): STEPS.setdefault(k,[]).append([tr(x) for x in v])
+    for k,v in getattr(m,'TC_ADD',{}).items(): TCX.setdefault(k,[]).extend(tr(x) for x in v)
     WIS+=[tr(x) for x in getattr(m,'WIS',[])]
     for x in getattr(m,'UI',[]): UI[x[0]]=tr(x)
     AI_MODE.update(getattr(m,'AI_MODE',{}))

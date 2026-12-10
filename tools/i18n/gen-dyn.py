@@ -154,7 +154,7 @@ p(r'^收工時間$','Wind-down time','Giờ nghỉ tay')
 JQ='小寒 大寒 立春 雨水 驚蟄 春分 清明 穀雨 立夏 小滿 芒種 夏至 小暑 大暑 立秋 處暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至'.replace(' ','|')
 p(r'^今天('+JQ+')$','Today: $1','Hôm nay: $1')
 # generic tail (keep last); plain units like 分鐘 live in the dictionary so longer keys win
-p(r'([A-Za-z0-9%)”À-ỹ])、','$1, ','$1, ')
+p(r'([A-Za-z%)”À-ỹ])、','$1, ','$1, ')
 for lang,fn,i in [('en','en14.tsv',1),('vi','vi15.tsv',2)]:
     open(W+fn,'w',encoding='utf-8').write(''.join('~'+x[0]+'\t'+x[i]+'\n' for x in P)+('=分鐘\tmin\n' if lang=='en' else '=分鐘\tphút\n'))
 print(len(P),'patterns')

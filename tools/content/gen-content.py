@@ -11,7 +11,7 @@ def tr(t):
 def load(n):
     sp=importlib.util.spec_from_file_location(n, R+'tools/content/'+n+'.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 mods=[load(os.path.basename(f)[:-3]) for f in sorted(glob.glob(R+'tools/content/batch*.py'))]
-W={};ADD={};NEW=[];SOOTHE=[];GENTLE=[];STEP_IN=[];WHY_IN=[];ASK_IN=[];ASK={};STEPS={};WIS=[];UI={};AI_MODE={};TCX={}
+MZX=[];TCH=[];W={};ADD={};NEW=[];SOOTHE=[];GENTLE=[];STEP_IN=[];WHY_IN=[];ASK_IN=[];ASK={};STEPS={};WIS=[];UI={};AI_MODE={};TCX={}
 for m in mods:
     for k,v in getattr(m,'W',{}).items():
         src,loc,zh,en,vi=(v if len(v)==5 else (getattr(m,'SRC',''),)+tuple(v))
@@ -26,6 +26,11 @@ for m in mods:
     WIS+=[tr(x) for x in getattr(m,'WIS',[])]
     for x in getattr(m,'UI',[]): UI[x[0]]=tr(x)
     AI_MODE.update(getattr(m,'AI_MODE',{}))
+    if getattr(m,'MZ',None):
+        SR=m.SRCS
+        for key,sk,mt in m.MZ: MZX.append((key,tr(mt),tr(SR[sk])))
+    if getattr(m,'TEACHER',None):
+        nm,(ne,nv),hint=m.TEACHER; TCH.append((nm,tr(hint))); TR.append((nm,ne,nv))
     for k,v in getattr(m,'TC',{}).items(): TCX.setdefault(k,[]).extend(tr(x) for x in v)
 themes=[]; er={}; tc={}
 for t in NEW:
@@ -54,6 +59,10 @@ def put(name,code,anchor):
 put('lt-a',blockA,'const LT_ER={')
 put('lt-b',blockB+blockU,'const LT_COMP=')
 put('tc',blockC,'function todayCoach(')
+if MZX or TCH:
+    mz=''.join('MZ_M[%s].push({m:%s,s:%s});\n'%(J(k),J(mt),J(sr)) for k,mt,sr in MZX)
+    mz+=''.join('if(!MZ_TEACHERS.includes(%s))MZ_TEACHERS.push(%s);MZ_T_HINT[%s]=%s;\n'%(J(n),J(n),J(n),J(h)) for n,h in TCH)
+    put('mz',mz,'function mzTeacherPick(')
 open(R+'src/studydesk.html','w',encoding='utf-8').write(src)
 # 禁用詞檢查（只檢查會顯示給使用者的內容）
 bad=[z for z,e,v in TR if BAN.search(z)]

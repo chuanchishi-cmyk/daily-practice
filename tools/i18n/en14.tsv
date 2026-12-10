@@ -144,5 +144,5 @@
 ~假日和平日的作息差了約 (.+?) 小時，像是每週都在跨時區，週末試著別睡太晚。	Your weekend and weekday schedules differ by about $1 h — like crossing time zones every week. Try not to sleep in too late at weekends.
 ~^收工時間$	Wind-down time
 ~^今天(小寒|大寒|立春|雨水|驚蟄|春分|清明|穀雨|立夏|小滿|芒種|夏至|小暑|大暑|立秋|處暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至)$	Today: $1
-~([A-Za-z0-9%)”À-ỹ])、	$1, 
+~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	min

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const SP=require('
 fs.writeFileSync(SP+'tmza.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));
 const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const k=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),ago=n=>new Date(Date.now()+8*3600e3-n*864e5).toISOString().slice(0,10);
-const run=async(seed,fn)=>{const c=await b.newContext({viewport:{width:390,height:844}});
+const run=async(seed,fn)=>{const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Taipei'});
   await c.addInitScript(([seed])=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');if(localStorage.getItem('studydesk-v1'))return;
     localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{}},days:seed,mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))},[seed]);
   const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+SP+'tmza.html#mind');await pg.waitForTimeout(700);await fn(pg);await c.close()};

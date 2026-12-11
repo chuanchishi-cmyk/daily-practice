@@ -11,7 +11,7 @@ def tr(t):
 def load(n):
     sp=importlib.util.spec_from_file_location(n, R+'tools/content/'+n+'.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 mods=[load(os.path.basename(f)[:-3]) for f in sorted(glob.glob(R+'tools/content/batch*.py'))]
-MZX=[];TCH=[];W={};ADD={};NEW=[];SOOTHE=[];GENTLE=[];STEP_IN=[];WHY_IN=[];ASK_IN=[];ASK={};STEPS={};WIS=[];UI={};AI_MODE={};TCX={}
+MZX=[];TCH=[];CALM=[];W={};ADD={};NEW=[];SOOTHE=[];GENTLE=[];STEP_IN=[];WHY_IN=[];ASK_IN=[];ASK={};STEPS={};WIS=[];UI={};AI_MODE={};TCX={}
 for m in mods:
     for k,v in getattr(m,'W',{}).items():
         src,loc,zh,en,vi=(v if len(v)==5 else (getattr(m,'SRC',''),)+tuple(v))
@@ -29,6 +29,7 @@ for m in mods:
     if getattr(m,'MZ',None):
         SR=m.SRCS
         for key,sk,mt in m.MZ: MZX.append((key,tr(mt),tr(SR[sk])))
+    CALM+=[tr(x) for x in getattr(m,'CALM',[])]
     if getattr(m,'TEACHER',None):
         nm,(ne,nv),hint=m.TEACHER; TCH.append((nm,tr(hint))); TR.append((nm,ne,nv))
     for k,v in getattr(m,'TC',{}).items(): TCX.setdefault(k,[]).extend(tr(x) for x in v)
@@ -47,7 +48,7 @@ blockB=('Object.assign(LT_ER,'+J(er)+');\n'
  'const LT_AI_MODE='+J(AI_MODE)+';\n'
  "// 回信方向：comfort 先陪伴、act 具體做法、view 換個角度；都可以時依信的語氣判斷，判斷不出就三者兼具\n"
  "function ltMode(text){const sc=re=>(text.match(re)||[]).length,c=sc(/好累|難過|想哭|哭了|撐不下去|崩潰|受不了|委屈|心好痛|好痛苦|難受|心累|好孤單/g),a=sc(/怎麼辦|該怎麼|怎麼做|如何|有什麼方法|有沒有辦法|建議|怎樣才|求救/g),v=sc(/是不是我|為什麼我|為什麼總是|總是|永遠|都是我的錯|一定是|應該要|不得不|一直都/g);const m=Math.max(c,a,v);if(!m)return 'mix';return m===c?'comfort':m===a?'act':'view'}\n")
-blockC=('Object.assign(TC_LT,'+J(tc)+');\nconst TC_WIS='+J(WIS)+';\n')
+blockC=('Object.assign(TC_LT,'+J(tc)+');\nconst TC_WIS='+J(WIS)+';\n'+('TC_CALM.push(...'+J(CALM)+');\n' if CALM else ''))
 blockU=('const LT_WANT='+J([['auto',UI['都可以'],UI['雁子會讀你的信，自己判斷最需要哪一種。']],['comfort',UI['先陪陪我'],UI['回信會多陪你一些，先接住心情。']],['act',UI['具體做法'],UI['回信會給你三個清楚的步驟。']],['view',UI['換個角度'],UI['回信會多談轉念，留一個問題給你想想。']]])+',LT_WANT_L='+J(UI['想收到什麼樣的回信'])+';\n')
 src=open(R+'src/studydesk.html',encoding='utf-8').read()
 def put(name,code,anchor):

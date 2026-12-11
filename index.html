@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=7"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=8"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -1505,7 +1505,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.10.3'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.11.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2144,6 +2144,8 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-11',lv:'major',t:'靜心回饋加入妙境長老《六妙門講記》的禪修方法（憶念所緣境、只數吐氣、改看腹部起落、昏沉時注意頭頂、經行的起進落、止觀交替），也可以指定由妙境長老回應；智者大師再補飲食、呼吸四相、精進、行住坐臥都能練習',g:'靜心回饋可以指定妙境長老回應，他教六妙門的數息、隨息與止，步驟清楚。'},
+ {d:'2026-12-11',lv:'minor',t:'靜心過的日子，今日小語多了幾句禪修提醒，例如「心跑掉了，再憶念一次正在看的對象，回來就好」'},
  {d:'2026-12-10',lv:'major',t:'靜心回饋加入心理治療師歐文．奧侃《10 分鐘入禪休息法》的說明（擔心、緊繃、心浮動、念頭多、心情低落、對自己不滿意），也可以指定由他回應；雁書的回信與「先陪陪我」也加入他的觀點，例如「那不是你的錯」、接納・悲憫・真實的心理披風',g:'靜心回饋可以指定心理治療師歐文．奧侃回應，他的方法是每天十分鐘、放慢心智。'},
  {d:'2026-12-10',lv:'fix',t:'英文、越南文：靜心回饋的出處（聖嚴法師、虛雲老和尚的書名）恢復完整翻譯'},
  {d:'2026-12-10',lv:'major',t:'雁書加入《原子習慣》英文版、《超速學習》、《逆向工程》的觀點（共約 25 則），新增「瓶頸停滯」這類煩惱；選「具體做法」時，讀書、習慣、迷惘等類型有更多組步驟可輪替',g:'雁書回信會引用《原子習慣》《超速學習》《逆向工程》的做法，也懂得回應「努力了卻卡在瓶頸」。'},
@@ -4631,7 +4633,21 @@ MZ_M["restless"].push({m:"心很亂時，先做三件事：停下來，察看自
 MZ_M["thoughts"].push({m:"念頭像腦中的小劇場，一直上演。不用跟它吵，也不用把它關掉，只要退後一步，認出「這是一個念頭」，再回到呼吸。用十分鐘拉開你和小劇場的距離，就是在練習放慢心。",s:"歐文．奧侃《10 分鐘入禪休息法》步驟五〈管理你的思緒〉"});
 MZ_M["sad"].push({m:"心情低落時，可以想像自己穿上一件溫暖、厚實的披風，上面織著三個原則：接納、悲憫、真實。接納今天的自己，像對朋友一樣對待自己，不必假裝很好。這件披風會陪你走進接下來的一天。",s:"歐文．奧侃《10 分鐘入禪休息法》第十分鐘〈接納、悲憫與真實〉"});
 MZ_M["doubt"].push({m:"如果今天擠不出十分鐘，兩分鐘也好：停下來、吐幾口長氣、感覺腳踩著地面，再回到手上的事。重要的不是長短，而是每天都把照顧心放在前面。",s:"歐文．奧侃《10 分鐘入禪休息法》第 10 章〈兩分鐘入禪休息法〉"});
+MZ_M["thoughts"].push({m:"心老是跑，多半是因為忘了「憶念」正在看的對象。妙境長老說，要訣有兩個：先讓所緣境（例如呼吸）清清楚楚地出現在心裡，一點也不含糊；再一次又一次地重新憶念它。就像想念母親時，她的面容會一直浮現；一直憶念，心就一直住在那裡。",s:"妙境長老《六妙門講記》〈靜坐前開示〉"});
+MZ_M["restless"].push({m:"數息數得很忙、很累時，可以只數吐氣，吸氣不數，兩個數字之間就有一段空閒。熟練以後，也可以數「一、二、三」，然後停下來靜靜看著接下來三次呼吸，再數「四、五、六」。不數的那段時間，心正好安靜地住著。",s:"妙境長老《六妙門講記》〈數〉"});
+MZ_M["restless"].push({m:"剛講完電話就坐下，心常常還在講那通電話；心的活動有慣性，會延續一陣子。所以剛休息過、精神好的時候坐，比較容易安定。如果剛忙完，先走一走或慢慢呼吸幾次，讓剛才的餘波平下來。",s:"妙境長老《六妙門講記》〈數〉"});
+MZ_M["restless"].push({m:"坐不住的時候，可以改成經行：不東張西望，只注意腳的「起、進、落」——抬起、往前、放下。心跟著腳步，就不容易亂；想走多久都可以。",s:"妙境長老《六妙門講記》〈靜坐前開示〉"});
+MZ_M["tense"].push({m:"一數呼吸就緊張、氣喘不過來，就先不要數，把注意力放到腹部：吸氣肚子鼓起，吐氣肚子落下，只看著一起一落。長時間盯著鼻端，頭容易脹痛；看著腹部，頭會比較輕鬆、清涼。",s:"妙境長老《六妙門講記》〈隨〉"});
+MZ_M["dull"].push({m:"有點昏沉時，可以把注意力放在頭頂：先用手輕輕按一下頭頂，心跟著停在那裡，再把手放下；也可以注意髮際或後腦。不昏沉的時候，就讓注意力往下，停在肚臍一帶，不要一直放在身體上方。",s:"妙境長老《六妙門講記》〈止〉"});
+MZ_M["strange"].push({m:"坐久了，可能覺得呼吸好像遍及全身，甚至一陣涼、一陣暖：吸氣時涼，吐氣時暖。妙境長老說，這是心比較安定時常見的感覺，不是生病，知道它就好，不必擔心，也不用追求。如果身體真的不舒服，就先休息。",s:"妙境長老《六妙門講記》〈隨〉"});
+MZ_M["judge"].push({m:"妙境長老說，煩惱是很久很久熏習出來的，不可能一下子就斷，就像學醫要經過多年學習和實習。今天又分心、又生氣，不代表你不適合練習；每一次回來，都是在栽培善根。對自己，也對別人，多一點耐心。",s:"妙境長老《六妙門講記》〈觀〉〈還〉"});
+MZ_M["good"].push({m:"心安定下來之後，可以在安靜中看一看：念頭和感受來了又去，沒有一個是固定不變的。看一會兒，再回到呼吸安住；止了再觀，觀了再止，來回練習，安定和清楚會一起長大。",s:"妙境長老《六妙門講記》〈觀〉〈還〉"});
+MZ_M["dull"].push({m:"吃得太飽，氣會急、身體脹，心也容易閉塞昏沉；吃得太少，身體虛、心又懸著不定。坐之前吃到七八分剛好；剛吃完很想睡的話，隔一段時間再坐。",s:"智者大師《修習止觀坐禪法要》〈調和第四〉"});
+MZ_M["tense"].push({m:"呼吸有四種樣子：有聲音的叫「風」，卡卡不順的叫「喘」，不卡但不夠細的叫「氣」，綿綿細細、若有若無的才是「息」。智者大師說，守風則散，守喘則結，守氣則勞，守息即定。呼吸不順時，可以把心往下安放、放鬆身體，想像氣從全身毛孔自在出入。",s:"智者大師《修習止觀坐禪法要》〈調和第四〉"});
+MZ_M["doubt"].push({m:"智者大師用鑽木取火比喻精進：還沒熱，就不停下來。練習也是這樣，在看到變化之前就停手，前面的功夫就冷掉了；不必用力，但要持續。",s:"智者大師《修習止觀坐禪法要》〈方便行第五〉"});
+MZ_M["good"].push({m:"練習不只在坐墊上。智者大師說，走、站、坐、臥、做事、說話，都可以練：做之前先問自己「為什麼要做」，做的時候知道自己在做。行住坐臥都在覺察裡，練習就不會只停在那幾分鐘。",s:"智者大師《修習止觀坐禪法要》〈正修行第六〉"});
 if(!MZ_TEACHERS.includes("歐文．奧侃"))MZ_TEACHERS.push("歐文．奧侃");MZ_T_HINT["歐文．奧侃"]="心理治療師，十分鐘放慢心智";
+if(!MZ_TEACHERS.includes("妙境長老"))MZ_TEACHERS.push("妙境長老");MZ_T_HINT["妙境長老"]="六妙門：數、隨、止，次第分明";
 /* @end:mz */
 function mzTeacherPick(f){const pref=mzPickable().includes(cfg().mzTeacher)?cfg().mzTeacher:'',miss=pref&&f.s&&mzTeacher({s:f.s})!==pref;
   return `<details class="mzt"><summary>${pref?`回應的老師：${esc(pref)}`:'想指定回應的老師？'}</summary>
@@ -5127,6 +5143,7 @@ function tcRand(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.i
 /* @content:tc */
 Object.assign(TC_LT,{"setback": ["不順的日子，先照顧好自己，力氣會慢慢回來。", "今天只要比昨天穩一點，就夠了。"], "change": ["新的環境，給自己多一點時間適應。", "在變動的日子裡，守住一個小習慣，心就有地方停靠。"], "rest": ["累了，就允許自己早點休息。", "今天少做一件事，也沒關係。"], "plateau": ["看不到成果的時候，可能只是還在高原期。", "今天只練最弱的那一塊就好。"]});
 const TC_WIS=["萬事起頭難，撐過開頭那一段，事情會慢慢站穩。", "把一件難事拆成十件小事，今天先做第一件。", "先承擔，再找改變的方法；只要求別人改，力氣會漏掉。", "跌一跤也有好處：哪裡要調整，看得清清楚楚。", "一次沒做成，退回來重新準備，換個方式再試。", "不順的時候，先照顧好自己，耐心等力量長出來。", "不怕犯小錯，怕的是一直不敢開始。", "很多時候不是做不好，而是想太多。", "節制不是少了什麼，而是讓心有地方安定。", "學東西像染布，要反覆浸過，顏色才會留下來。", "心裡有真實在乎的事，日子就有方向。", "退一步，從旁人的角度看，事情常常沒那麼糾結。", "不必每件事都圓滿，留一點未完成，明天才有想做的事。", "走得再遠，也記得回家的路。", "每個行動，都是在為想成為的自己投一票。", "錯過一次沒關係，別連續錯過兩次。", "把好習慣的提示放在看得見的地方。", "看不到成果的時候，可能只是還在高原期。", "與其重讀，不如闔上書考考自己。", "用講給外行人聽的方式說一遍，就知道哪裡還不懂。", "直擊最弱的那一環，進步最快。", "看得出差距，就是潛力的開始。", "把失敗的代價變小，嘗試就容易了。", "輕鬆自在，有時是停滯的訊號。", "照顧心，也值得每天十分鐘。", "擠不出十分鐘的日子，兩分鐘也好。", "能啟動的焦慮，也能慢慢關掉。", "接納、悲憫、真實，像一件披風陪你出門。"];
+TC_CALM.push(...["心跑掉了，再憶念一次正在看的對象，回來就好。", "吃七八分飽再坐，心比較清明。", "走路、做事、說話時，知道自己在做什麼，也是練習。", "鑽木取火，還沒熱就不停手；練習也是。"]);
 /* @end:tc */
 function todayCoach(){const R=myRhythm(),k=today(),now=new Date(),h=now.getHours(),slot=k+'-'+Math.floor(h/3),rnd=tcRand([...slot].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),2654435761)>>>0,2166136261)),pick=a=>a[Math.floor(rnd()*a.length)];
   const ss=day(k).sessions||[],mins=ss.reduce((a,s)=>a+(+s.min||0),0)+testSum([k]).min,tp=((day(k).j||{}).top3||[]).filter(x=>x&&x.t),done=tp.filter(x=>x.done).length;

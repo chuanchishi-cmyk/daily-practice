@@ -1,4 +1,4 @@
-// 靜心結束：鈴聲前兩聲木魚（間隔和開始一樣 6 秒）；鈴聲後一分鐘內不出現任何填寫提示，一分鐘後才出現
+// 靜心結束：鈴聲前兩聲拍板（間隔 1.4 秒），第二聲後 6 秒響引磬；鈴聲後一分鐘內不出現任何填寫提示，一分鐘後才出現
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[];let fail=0;
 fs.writeFileSync(SP+'tmend.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));
@@ -13,9 +13,9 @@ await pg.goto('file://'+SP+'tmend.html#mind');await pg.waitForTimeout(700);
 await pg.click('main [data-act=mToggle]');await pg.waitForTimeout(400);
 const st=await pg.evaluate(()=>window.__st);
 const at=lo=>[...new Set(st.filter(x=>x.d>lo&&x.d<70).map(x=>Math.round(x.d)))].sort((a,b)=>a-b);
-const wood=[...new Set(st.filter(x=>x.d>30&&x.d<58).map(x=>Math.round(x.d)))],bell=[...new Set(st.filter(x=>x.d>30&&x.d<70&&Math.abs(x.f-1180)<2).map(x=>Math.round(x.d)))];
-ok(wood.length===2&&wood[1]-wood[0]===6,'結束前兩聲木魚，間隔 6 秒（第 '+wood.join('、')+' 秒）');
-ok(bell.length===1&&bell[0]-wood[1]===6,'第二聲木魚後 6 秒響鈴（第 '+bell.join('、')+' 秒）');
+const r1=v=>Math.round(v*10)/10,wood=[...new Set(st.filter(x=>x.d>30&&x.d<59&&Math.abs(x.f-1180)>=2).map(x=>r1(x.d)))].sort((a,b)=>a-b),bell=[...new Set(st.filter(x=>x.d>30&&x.d<70&&Math.abs(x.f-1180)<2).map(x=>r1(x.d)))];
+ok(wood.length===2&&Math.abs(wood[1]-wood[0]-1.4)<.15,'結束前兩聲拍板，間隔 1.4 秒（第 '+wood.join('、')+' 秒）');
+ok(bell.length===1&&Math.abs(bell[0]-wood[1]-6)<.15&&Math.abs(bell[0]-60.1)<.3,'第二聲拍板後 6 秒、時間到時響引磬（第 '+bell.join('、')+' 秒）');
 // 跳到結束
 const jump=async s=>{await pg.evaluate(s=>{window.__off+=s*1000;sessionStorage.setItem('__off',String(window.__off))},s);await pg.waitForTimeout(1500)};
 await jump(61);

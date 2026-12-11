@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=11"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=12"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -1505,7 +1505,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.11.4'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.11.5'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1815,7 +1815,7 @@ setInterval(()=>tick(false),250);
 
 /* ---------- audio ---------- */
 let AC=null,MASTER=null,CUR_BUS=null,SOFF=0;const SCH={};
-const MZ_END_GAP=1.4,MZ_END_WF=7.4,MZ_HOLD=60000; // 靜心結束：鈴聲前 7.4 秒起兩聲拍板（間隔 1.4 秒），第二聲後 6 秒響引磬；鈴聲後一分鐘內不出現任何填寫提示
+const MZ_END_GAP=1.7,MZ_END_WF=3.4,MZ_HOLD=60000; // 靜心結束：鈴聲前 3.4 秒起兩聲拍板（間隔 1.7 秒），第二聲後 1.7 秒響引磬；鈴聲後一分鐘內不出現任何填寫提示
 function volPref(){const v=+lsGet('sd-vol',80);return v>=0&&v<=100?v:80}
 if(lsGet('sd-bg-v2',false)!==true){lsSet('sd-bg',true);lsSet('sd-bg-v2',true)}
 function bgPref(){return lsGet('sd-bg',true)!==false}
@@ -2144,6 +2144,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-11',lv:'fix',t:'靜心結束的兩聲拍板改成同樣的音高，像有人輕敲兩下提醒下坐：音域居中、敲擊較圓潤，第二聲力道稍輕；兩聲拍板、拍板到引磬都相隔約 1.7 秒'},
  {d:'2026-12-11',lv:'minor',t:'靜心結束的提示音改成兩聲清脆的拍板（間隔 1.4 秒，第二聲稍低），6 秒後響引磬；開始時的木魚不變'},
  {d:'2026-12-11',lv:'fix',t:'雁書英文、越南文回信：「具體做法」有一步因日期規則被誤翻而留下中文，已修正；句與句之間補上空格；以引號開頭的回信，開頭引號也換成英越文引號；結尾不再連續兩句「慢慢來」'},
  {d:'2026-12-11',lv:'major',t:'雁書：白天寫的信，當晚收工時間就收到回信；晚上寫的，照舊明天起床後收到。回信方式收進「想指定回信方式？」，平常交給雁子判斷；讀完回信後，可以點「陪伴／做法／角度」換一種方式再讀一次',g:'雁書白天寫的信當晚就收到回信；讀完回信，還可以換一種方式（陪伴、做法、角度）再讀一次。'},
@@ -4263,14 +4264,15 @@ async function syncNoise(){
   catch{}finally{NZBUSY=false}}
 function bell(n){if(!AC)return;try{const out=outNode();for(let i=0;i<n;i++){const t=T0()+.05+i*1.0,f0=i%2===0?784:659;
   [[f0,.34,2.8],[f0*2,.12,1.8],[f0*3,.05,1.0]].forEach(([f,a,dur])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(out);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.01);g.gain.exponentialRampToValueAtTime(a*.4,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.05)})}}catch{}}
-// 結束提示：兩聲清脆的拍板（像拍子木「ㄎㄧㄚ」），第二聲稍低；每一聲各有輸出，暫停時可以取消
-function endClapper(n,gap){if(!AC)return;WF={list:[],gap};try{for(let i=0;i<n;i++){const t=T0()+.08+i*gap,out=outNode(),k=i?.94:1;WF.list.push({t,out});
-  // hardwood sticks: bright, slightly inharmonic modes with short rings
-  [[1480,.36,.28],[2710,.18,.16],[4150,.07,.08],[960,.12,.14]].forEach(([f,a,dur])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*k*1.015,t);o.frequency.exponentialRampToValueAtTime(f*k,t+.02);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.0015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02)});
-  // the crisp contact: a very short bright noise burst
-  const len=Math.floor(AC.sampleRate*.012),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,3);
-  const ns=AC.createBufferSource(),hp=AC.createBiquadFilter(),gn=AC.createGain();ns.buffer=buf;hp.type='highpass';hp.frequency.value=1800;gn.gain.value=.4;ns.connect(hp);hp.connect(gn);gn.connect(out);ns.start(t)}}catch{}}
-// 結束：鈴聲前兩聲拍板（間隔 MZ_END_GAP 秒），第二聲後 6 秒響引磬
+// 結束提示：兩聲同音高的拍板，像有人輕輕敲兩下提醒下坐；音域居中，不低沉也不刺耳。
+// 像真人敲：兩聲音高一致，第二聲力道稍輕，每聲有極細微的音高與力道差異；每一聲各有輸出，暫停時可以取消
+function endClapper(n,gap){if(!AC)return;WF={list:[],gap};try{for(let i=0;i<n;i++){const t=T0()+.08+i*gap,out=outNode(),k=1+(Math.random()-.5)*.008,v=(i?.86:1)*(.96+Math.random()*.08);WF.list.push({t,out});
+  // hardwood body: mid-register main tone with softer, slightly inharmonic partials
+  [[1040,.34,.3],[1930,.13,.17],[2980,.045,.09],[660,.09,.16]].forEach(([f,a,dur])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*k*1.01,t);o.frequency.exponentialRampToValueAtTime(f*k,t+.025);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a*v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02)});
+  // the contact: a short, rounded click centred on the body tone (not a bright hiss)
+  const len=Math.floor(AC.sampleRate*.014),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,4);
+  const ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),gn=AC.createGain();ns.buffer=buf;bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=1.4;gn.gain.value=.28*v;ns.connect(bp);bp.connect(gn);gn.connect(out);ns.start(t)}}catch{}}
+// 結束：兩聲拍板間隔 MZ_END_GAP 秒，第二聲後同樣間隔響引磬（引磬在時間到時響）
 function mEndSeq(){const wf=WF;endClapper(2,MZ_END_GAP);WF=wf;SOFF+=MZ_END_WF;try{yinqing(1,0)}finally{SOFF-=MZ_END_WF}}
 function mHold(){return ((day(today()).j||{}).practice||[]).some(x=>x.hold&&x.hold>Date.now())}
 function mComplete(){

@@ -21,7 +21,7 @@ W['inner']=('第 47 講',
 W['well']=('第 48 講',
 '王思迅用挖井比喻走出谷底：不靠別人，從自己腳下一點一點往下挖，調整心態、改掉舊習、確立自己在乎的價值。挖久了，會碰到心裡那口清泉；即使處境還沒完全好轉，面對苦的時候，心已經安定多了。',
 "Wang Sixun compares climbing out of a low point to digging a well: without relying on others, you dig down bit by bit right where you stand — adjusting your outlook, dropping old habits, settling on the values you care about. Dig long enough and you reach the clear spring inside you; even before things fully improve, your heart is far steadier in the face of hardship.",
-'Vương Tư Tấn ví việc đi lên từ đáy như đào một cái giếng: không dựa vào ai, từng chút đào xuống ngay dưới chân mình — điều chỉnh tâm thế, bỏ thói quen cũ, xác lập giá trị mình trân trọng. Đào đủ lâu sẽ chạm đến dòng suối trong trong lòng; dù hoàn cảnh chưa hẳn tốt lên, lòng đã vững hơn nhiều trước khó khăn.')
+'Vương Tư Tấn ví việc đi lên từ đáy như đào một cái giếng: không dựa vào ai, từng chút đào xuống ngay dưới chân mình — điều chỉnh tâm thế, bỏ thói quen cũ, xác lập giá trị mình trân trọng. Đào đủ lâu sẽ chạm đến dòng suối trong vắt trong lòng; dù hoàn cảnh chưa hẳn tốt lên, lòng đã vững hơn nhiều trước khó khăn.')
 W['ten']=('第 53 講',
 '王思迅說，遇到翻不過去的難事，可以理性地把它分段：由低而高、由簡而難，一步一步走過去。一件困難的事，常常可以拆成十件簡單的事。',
 "Wang Sixun says that when something feels impossible to get over, you can calmly break it into stages — low to high, simple to hard — and walk through it step by step. One hard thing can often be split into ten easy ones.",
@@ -159,7 +159,7 @@ ASK={'calm':('你擔心的事情裡，哪一部分是現在就能做點什麼的
  'habit':('如果把這件事縮到兩分鐘，它會長什麼樣子？',"If you shrank this to two minutes, what would it look like?",'Nếu thu việc này lại còn hai phút, nó sẽ trông như thế nào?'),
  'study':('如果你要把這段內容教給別人，你會從哪裡開始講？',"If you had to teach this to someone, where would you start?",'Nếu phải dạy nội dung này cho người khác, bạn sẽ bắt đầu từ đâu?'),
  'work':('如果今天只能完成一件事，哪一件做完會讓你最安心？',"If you could finish only one thing today, which would give you the most peace of mind?",'Nếu hôm nay chỉ hoàn thành được một việc, việc nào xong sẽ khiến bạn yên lòng nhất?'),
- 'voice':('如果對方是你很信任的朋友，你會怎麼開口？',"If the other person were a friend you trust, how would you start?",'Nếu người kia là một người bạn bạn rất tin, bạn sẽ mở lời thế nào?'),
+ 'voice':('如果對方是你很信任的朋友，你會怎麼開口？',"If the other person were a friend you trust, how would you start?",'Nếu người kia là một người bạn mà bạn rất tin, bạn sẽ mở lời thế nào?'),
  'meaning':('最近哪一個時刻，你曾經忘了時間？那裡面藏著什麼你喜歡的東西？',"When did you last lose track of time? What did you love about that moment?",'Gần đây có lúc nào bạn quên cả thời gian không? Trong đó có điều gì bạn yêu thích?'),
  'loss':('如果那段時光能對現在的你說一句話，你覺得會是什麼？',"If that time in your life could say one thing to you now, what do you think it would be?",'Nếu khoảng thời gian ấy có thể nói với bạn bây giờ một câu, bạn nghĩ đó sẽ là gì?'),
  'love':('在這段關係裡，你最希望對方理解你的，是哪一件事？',"In this relationship, what's the one thing you most want the other person to understand about you?",'Trong mối quan hệ này, điều bạn mong người kia hiểu mình nhất là gì?'),

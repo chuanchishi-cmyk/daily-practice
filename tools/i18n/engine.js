@@ -16,7 +16,7 @@ var RULES=[
   [/(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,function(m,mo,d){return LOC.md?LOC.md(mo,d):MON[mo-1]+' '+d}],
   [/(\d{4})\s*年/g,'$1'],
   [/（週([日一二三四五六])）/g,function(m,w){return ' ('+WD[w]+')'}],
-  [/週([日一二三四五六])/g,function(m,w){return WD[w]}],
+  [/週([日一二三四五六])(?![個次天])/g,function(m,w){return WD[w]}],
   [/（週(Sun|Mon|Tue|Wed|Thu|Fri|Sat)）/g,' ($1)'],
   [/週(Sun|Mon|Tue|Wed|Thu|Fri|Sat)/g,'$1']
 ];
@@ -25,7 +25,7 @@ var PUNCT=[[/，\s*/g,', '],[/。\s*/g,'. '],[/、\s*/g,', '],[/：\s*/g,': '],[
 var AN=/[A-Za-z0-9%)]/;
 var UNIT=LOC.unit||{'個':'','分':'min','天':'days','次':'times','題':'questions','件':'','則':'entries','項':'items','筆':'entries','頁':'pages','秒':'sec','點':':00','組':'sets'};
 function tr(s){
-  if(!s||!CJK.test(s))return s;
+  if(!s)return s;if(!CJK.test(s))return /[「」]/.test(s)?s.replace(/「/g,'“').replace(/」/g,'”'):s;
   var t=s.trim();
   var U=window.__I18N_USED;
   if(D.hasOwnProperty(t)){if(U)U[t]=1;return s.replace(t,function(){return D[t]})}
@@ -38,6 +38,7 @@ function tr(s){
     if(b&&AN.test(b)&&/^[A-Za-z0-9]/.test(e))e=' '+e;
     if(a&&/[A-Za-z0-9(]/.test(a)&&/[A-Za-z0-9.,!?:)]$/.test(e))e=e+' ';
     return e});
+  o=o.replace(/([a-z\u00e0-\u1ef9][.!?;:])([A-Z\u00c0-\u1ef8\u201c])/g,'$1 $2');
   o=o.replace(/(\d)\s*([個分天次題件則項筆頁秒點組])(?![\u4e00-\u9fff])/g,function(m,d,u){var v=UNIT[u];return d+(v?' '+v:'')});
   o=o.replace(/每\s*(\d)/g,(LOC.every||'Every')+' $1');
   if(!CJK.test(o)){for(var j=0;j<PUNCT.length;j++)o=o.replace(PUNCT[j][0],PUNCT[j][1]);
@@ -47,7 +48,7 @@ function tr(s){
 }
 var ATTRS=['placeholder','title','aria-label','alt','data-tip'];
 function skip(el){return el&&el.closest&&el.closest('[data-nt],script,style,textarea,[contenteditable="true"]')}
-function doText(n){var v=n.nodeValue;if(!v||!CJK.test(v))return;if(skip(n.parentNode))return;var r=tr(v);if(r!==v)n.nodeValue=r}
+function doText(n){var v=n.nodeValue;if(!v||!(CJK.test(v)||/[「」]/.test(v)))return;if(skip(n.parentNode))return;var r=tr(v);if(r!==v)n.nodeValue=r}
 function doEl(el){if(el.tagName==='TEXTAREA'?(el.closest&&el.closest('[data-nt],[contenteditable="true"]')):skip(el))return;for(var i=0;i<ATTRS.length;i++){var v=el.getAttribute(ATTRS[i]);if(v&&CJK.test(v)){var r=tr(v);if(r!==v)el.setAttribute(ATTRS[i],r)}}
   if(el.tagName==='INPUT'&&(el.type==='button'||el.type==='submit')&&CJK.test(el.value))el.value=tr(el.value)}
 function walk(root){

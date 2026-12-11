@@ -144,5 +144,10 @@
 ~假日和平日的作息差了約 (.+?) 小時，像是每週都在跨時區，週末試著別睡太晚。	Your weekend and weekday schedules differ by about $1 h — like crossing time zones every week. Try not to sleep in too late at weekends.
 ~^收工時間$	Wind-down time
 ~^今天(小寒|大寒|立春|雨水|驚蟄|春分|清明|穀雨|立夏|小滿|芒種|夏至|小暑|大暑|立秋|處暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至)$	Today: $1
+~今晚收工時間（(\S+)），回信會送到這裡，今日頁也會提醒你。先去忙吧，雁子會準時回來。	Your reply will arrive here at wind-down time tonight ($1), and the Today page will remind you. Go about your day — the geese will be back on time.
+~今晚收工時間（(\S+)），回信會送到這裡。先去忙吧，雁子會準時回來。	Your reply will arrive here at wind-down time tonight ($1). Go about your day — the geese will be back on time.
+~明天 (\S+) 起床後，回信會送到這裡，今日頁也會提醒你。今晚就把心事交給雁子，安心休息吧。	Your reply will arrive here after you wake at $1 tomorrow, and the Today page will remind you. Hand your worries to the geese tonight and rest easy.
+~明天 (\S+) 起床後，回信會送到這裡。今晚就把心事交給雁子，安心休息吧。	Your reply will arrive here after you wake at $1 tomorrow. Hand your worries to the geese tonight and rest easy.
+~^(\d+) 封信正由雁子帶往遠方$	$1 letters are being carried far away by the geese
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	min

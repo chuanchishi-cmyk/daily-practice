@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=8"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=9"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -128,7 +128,7 @@ h3{font-size:calc(13px * var(--fs,1));font-weight:700;margin:14px 0 8px}
 .row.sb{justify-content:space-between}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:baseline;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:calc(12px * var(--fs,1));color:var(--ink);text-decoration:none}
-.ltwant{margin-top:10px}.ltwant .row{gap:6px;flex-wrap:wrap;margin-top:6px}button.chip{cursor:pointer;min-height:32px;font-weight:400}.ltwant .chip.on{border-color:var(--focus);color:var(--focus);background:var(--pop,var(--surface))}.ltwanth{margin:6px 0 0;font-size:calc(12px * var(--fs,1))}
+.ltwant{margin-top:10px}.ltwant .row{gap:6px;flex-wrap:wrap;margin-top:6px}button.chip{cursor:pointer;min-height:32px;font-weight:400}.ltwant .chip.on{border-color:var(--focus);color:var(--focus);background:var(--pop,var(--surface))}.ltwanth{margin:6px 0 0;font-size:calc(12px * var(--fs,1))}.ltwant summary{cursor:pointer;font-size:calc(13px * var(--fs,1))}.ltremode{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ltremode .row{gap:6px;flex-wrap:wrap;margin-top:6px}
 .chip b{font-family:var(--f-mono);font-size:calc(15px * var(--fs,1))}
 .chip.hot{border-color:var(--accent);color:var(--accent)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
@@ -1505,7 +1505,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.11.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.11.2'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2138,12 +2138,14 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  fix   調整除錯 → 靜默更新，只寫進 CHANGELOG
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 // 功能一覽：設定的「使用說明」和 guide.html 共用這一份（tools/build.py 會依它和 CHANGELOG 重寫 guide.html 的功能區）
-const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，明天起床後收到一封為你寫的長信","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
+const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，睡一覺後收到一封為你寫的長信（白天寫的信當晚就到）；可以指定回信方式，讀完也能換一種方式再讀","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 function featSum(t){const i=t.indexOf('：'),body=i>=0&&i<=8?t.slice(i+1):t;const x=body.split(/[，；：（]/)[0];return x.length>24?x.split('、')[0]:x}
 function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANGELOG.filter(c=>c.lv!=='fix'&&c.d>=from&&f.kw.some(k=>c.t.split(/[，：（]/)[0].includes(k))).slice(0,2)}
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-11',lv:'major',t:'雁書：白天寫的信，當晚收工時間就收到回信；晚上寫的，照舊明天起床後收到。回信方式收進「想指定回信方式？」，平常交給雁子判斷；讀完回信後，可以點「陪伴／做法／角度」換一種方式再讀一次',g:'雁書白天寫的信當晚就收到回信；讀完回信，還可以換一種方式（陪伴、做法、角度）再讀一次。'},
+ {d:'2026-12-11',lv:'fix',t:'英文、越南文：信匣與「你寫的信」保留原文不翻譯；「信已啟程」的說明整句翻好'},
  {d:'2026-12-11',lv:'major',t:'靜心回饋加入妙境長老《六妙門講記》的禪修方法（憶念所緣境、只數吐氣、改看腹部起落、昏沉時注意頭頂、經行的起進落、止觀交替），也可以指定由妙境長老回應；智者大師再補飲食、呼吸四相、精進、行住坐臥都能練習',g:'靜心回饋可以指定妙境長老回應，他教六妙門的數息、隨息與止，步驟清楚。'},
  {d:'2026-12-11',lv:'minor',t:'靜心過的日子，今日小語多了幾句禪修提醒，例如「心跑掉了，再憶念一次正在看的對象，回來就好」'},
  {d:'2026-12-10',lv:'major',t:'靜心回饋加入心理治療師歐文．奧侃《10 分鐘入禪休息法》的說明（擔心、緊繃、心浮動、念頭多、心情低落、對自己不滿意），也可以指定由他回應；雁書的回信與「先陪陪我」也加入他的觀點，例如「那不是你的錯」、接納・悲憫・真實的心理披風',g:'靜心回饋可以指定心理治療師歐文．奧侃回應，他的方法是每天十分鐘、放慢心智。'},
@@ -2302,7 +2304,7 @@ function tipList(){const hid=cfg().hidden||[],ss7=Array.from({length:7},(_,i)=>(
    {id:'quiz',ok:allSs>=10&&Object.keys((QZ&&QZ.a)||{}).length<10,t:'找出你一天中的高效時段',b:'「我的節奏」用大約 12 分鐘的問答，找出你的精力高峰和低谷，排出建議的一天。',btn:'開始測驗',page:'quiz'},
    {id:'remind',ok:age>=4&&!lsGet('sd-rmics',false),t:'讓手機提醒你',b:'日課關掉後沒辦法通知你。把早晨意向、靜心或日記的提醒加到手機行事曆，就不會忘記。',btn:'設定提醒',go:'remind'},
    {id:'widgets',ok:age>=5&&!todayWidgets().length,t:'「今日」可以放你常用的小卡片',b:'例如今天的專注紀錄、本週專注、計數或心境，需要的再放上來。',btn:'加入小卡片',go:'widgets'},
-   {id:'letter',ok:FEATURE_LETTER&&!isOn('letter')&&age>=7&&(recentDays(7,d=>{const j=d.j||{};return !!(j.good||j.adjust||j.free||(j.moments||[]).length)})>=2||recentDays(7,d=>((d.j||{}).practice||[]).length>0)>=2),t:'想找人說說心裡話嗎？',b:'「雁書」可以寫一封信給遠方的筆友，明天起床後會收到回信，回信會從好書裡找一個角度陪你想一想。',btn:'寫第一封信',page:'letter'},
+   {id:'letter',ok:FEATURE_LETTER&&!isOn('letter')&&age>=7&&(recentDays(7,d=>{const j=d.j||{};return !!(j.good||j.adjust||j.free||(j.moments||[]).length)})>=2||recentDays(7,d=>((d.j||{}).practice||[]).length>0)>=2),t:'想找人說說心裡話嗎？',b:'「雁書」可以寫一封信給遠方的筆友，白天寫的信當晚收工時間收到回信，晚上寫的明天起床後收到，回信會從好書裡找一個角度陪你想一想。',btn:'寫第一封信',page:'letter'},
    {id:'plan',ok:!isOn('plan')&&age>=10,t:'有一個比較大的目標嗎？',b:'「計畫地圖」把論文、作品集或任何長期計畫拆成階段和小步驟，每天只要做最小的一步。',btn:'打開計畫地圖',page:'plan'},
    {id:'tomorrow',ok:dayClock().isEve&&recentDays(7,d=>(((d.j||{}).top3)||[]).some(x=>x&&x.t))>=2&&!((day(addDays(today(),1)).j||{}).top3||[]).some(x=>x&&x.t),t:'晚上可以先排好明天',b:'今日頁下方的「明天的三件事」，睡前寫好，明天一打開就能開始；今天沒做完的事，也可以在這裡決定移到明天或放下。',btn:'去看看',go:'tomorrow'},
    {id:'nzbreak',ok:firstUse()<'2026-11-19'&&allSs>=3,t:'休息時會播放潮汐聲',b:'番茄鐘休息時，預設會輕輕播放潮汐聲，幫頭腦放鬆。不需要的話，可以在設定裡關掉，也能改成專注時播放。',btn:'聲音設定',go:'sound'},
@@ -5663,7 +5665,12 @@ function ltTemplate(text,seed,want){const th=ltThemes(text),t0=th[0]||LT_GEN,k0=
   else parts=[P1].concat(mid,[A,C]);
   const body=parts.join('\n\n')+'\n\n雁書';lsSet('sd-ltv',V);
   return {reply:body,src:'tpl',books:[],mode:md}}
-function ltDue(){const R=myRhythm(),w=R&&R.wake!=null?R.wake:450,n=new Date(),m=n.getHours()*60+n.getMinutes(),d=new Date(n);if(!(m<w&&m<300))d.setDate(d.getDate()+1);d.setHours(Math.floor(w/60),w%60,0,0);return d.toISOString()}
+// 回信時間：白天寫的信（距收工時間還有三小時以上），當晚收工時間送達；晚上寫的，隔天起床後送達
+function ltWind(){const b=(slpBed()-60+1440)%1440;return b<600?b+1440:b}
+function ltDue(){const R=myRhythm(),w=R&&R.wake!=null?R.wake:450,n=new Date(),m=n.getHours()*60+n.getMinutes(),d=new Date(n),wd=ltWind();
+  if(m>=300&&m<=wd-180){d.setHours(0,0,0,0);d.setMinutes(wd);return d.toISOString()}
+  if(!(m<w&&m<300))d.setDate(d.getDate()+1);d.setHours(Math.floor(w/60),w%60,0,0);return d.toISOString()}
+const ltTonight=x=>{const d=new Date(x.due),w=(()=>{const R=myRhythm();return R&&R.wake!=null?R.wake:450})();return d.getHours()*60+d.getMinutes()!==w}
 function lettersAll(){const L=[];Object.keys(S.days).forEach(k=>(day(k).letters||[]).forEach(x=>L.push(Object.assign({k},x))));return L.sort((a,b)=>a.t<b.t?1:-1)}
 function ltArrived(x){return x.due<=new Date().toISOString()}
 let LT_BUSY=false;
@@ -5690,31 +5697,33 @@ function ltUnread(){return lettersAll().filter(x=>x.reply&&!x.read&&ltArrived(x)
 function letterLine(){if(!FEATURE_LETTER||!isOn('letter'))return null;const u=ltUnread();if(!u.length){if(lettersAll().some(x=>!x.reply&&ltArrived(x)))setTimeout(ltDeliver,50);return null}
   return {k:'雁書',t:`你有一封回信：${fmtMD(u[0].k)} 寫的信，雁書回覆了。`,href:'#letter'}}
 let ltOpen=null,ltSafety=false,ltCompose=false,ltJustSent=false,ltEdit=false;
+let ltWantOpen=false;
 let ltWant=(()=>{const v=lsGet('sd-ltwant','auto');return ['auto','comfort','act','view'].includes(v)?v:'auto'})();
 function vLetter(){if(lettersAll().some(x=>!x.reply&&ltArrived(x)))setTimeout(ltDeliver,50);
   const L=lettersAll(),wait=L.filter(x=>!ltArrived(x)),R=myRhythm(),w=R&&R.wake!=null?R.wake:450;
   const view=ltOpen&&L.find(x=>x.id===ltOpen);
   if(view){if(view.reply&&!view.read)setTimeout(()=>editDay(view.k,d=>{const y=(d.letters||[]).find(z=>z.id===view.id);if(y)y.read=true}),400);
     return `<header class="ph"><div><p class="eyebrow">雁書</p><h1>${fmtMD(view.k)} 的信</h1></div><button class="ghost" data-act="ltBack">← 信匣</button></header>
-    <section class="card letter mine"><p class="muted">你寫的</p>${ltEdit&&!view.reply&&!ltArrived(view)?`<textarea id="ltEditT" rows="8">${esc(view.text)}</textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="ghost sm" data-act="ltEditX">不改了</button><button class="pri sm" data-act="ltEditSave">改好了，請雁子帶走</button></div>`:`<div class="ltbody">${esc(view.text)}</div>`}</section>
-    ${view.reply?`<section class="card letter reply"><p class="muted">雁書的回信</p><div class="ltbody">${esc(view.reply).replace(/\u2063([^\u2063]*)\u2063/g,'<span data-nt>$1</span>')}</div>${view.src==='ai'?'<p class="muted ltsrc">這封回信由 AI 書寫。</p>':''}</section>`
-      :`<section class="card letter"><p class="empty">信還在路上，${ltArrived(view)?'馬上就到':'明天起床後會收到回信'}。</p>${ltArrived(view)?'':'<div class="row" style="justify-content:flex-end;gap:6px"><button class="ghost sm" data-act="ltAsk" data-v="edit">修改</button><button class="ghost sm" data-act="ltAsk" data-v="back">撤回</button></div>'}</section>`}`}
+    <section class="card letter mine"><p class="muted">你寫的</p>${ltEdit&&!view.reply&&!ltArrived(view)?`<textarea id="ltEditT" rows="8">${esc(view.text)}</textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="ghost sm" data-act="ltEditX">不改了</button><button class="pri sm" data-act="ltEditSave">改好了，請雁子帶走</button></div>`:`<div class="ltbody" data-nt>${esc(view.text)}</div>`}</section>
+    ${view.reply?`<section class="card letter reply"><p class="muted">雁書的回信</p><div class="ltbody">${esc(view.reply).replace(/\u2063([^\u2063]*)\u2063/g,'<span data-nt>$1</span>')}</div>${view.src==='ai'?'<p class="muted ltsrc">這封回信由 AI 書寫。</p>':''}<div class="ltremode"><span class="muted">想換個方式讀這封信：</span><div class="row">${LT_WANT.filter(([v])=>v!=='auto'&&v!==view.mode).map(([v,n])=>`<button class="chip" data-act="ltRemode" data-id="${view.id}" data-v="${v}">${n}</button>`).join('')}</div></div></section>`
+      :`<section class="card letter"><p class="empty">信還在路上，${ltArrived(view)?'馬上就到':ltTonight(view)?'今晚收工時間會收到回信':'明天起床後會收到回信'}。</p>${ltArrived(view)?'':'<div class="row" style="justify-content:flex-end;gap:6px"><button class="ghost sm" data-act="ltAsk" data-v="edit">修改</button><button class="ghost sm" data-act="ltAsk" data-v="back">撤回</button></div>'}</section>`}`}
   const onway=wait[0],showCompose=!onway||ltCompose;
   return `<header class="ph"><div><p class="eyebrow">雁書</p><h1>${onway&&!ltCompose?'信已啟程':'託雁捎書'}</h1></div></header>
   ${ltSafety?`<div class="mzfb care" style="margin-bottom:14px"><b>先照顧好自己</b><p>謝謝你願意寫下來。你現在的感受很重要，請不要一個人承受。如果有傷害自己的念頭，請馬上聯絡信任的人，或撥打安心專線 1925、生命線 1995（24 小時）。</p></div>`:''}
   ${onway&&!ltCompose?`<section class="card ltwait${ltJustSent?' sent':''}"><svg class="ltgeese" viewBox="0 0 320 120" aria-hidden="true"><path class="hill" d="M0 112 C60 92 110 96 160 104 S260 92 320 100 V120 H0Z"/><g class="flock"><path d="M196 40 q8 -7 15 0 q7 -7 15 0"/><path d="M226 56 q6 -5 11 0 q5 -5 11 0"/><path d="M174 58 q6 -5 11 0 q5 -5 11 0"/><path d="M252 72 q5 -4 9 0 q4 -4 9 0"/><path d="M152 74 q5 -4 9 0 q4 -4 9 0"/></g><g class="env"><rect x="40" y="70" width="44" height="30" rx="3"/><path d="M40 72 l22 16 l22 -16"/></g></svg>
     <p class="ltw1">${wait.length>1?`${wait.length} 封信`:'你的信'}正由雁子帶往遠方</p>
-    <p class="muted" style="margin:4px 0 0">明天 ${hm(w)} 起床後，回信會送到這裡${isOn('today')?'，今日頁也會提醒你':''}。今晚就把心事交給雁子，安心休息吧。</p>
+    <p class="muted" style="margin:4px 0 0">${ltTonight(onway)?`今晚收工時間（${hm(ltWind()%1440)}），回信會送到這裡${isOn('today')?'，今日頁也會提醒你':''}。先去忙吧，雁子會準時回來。`:`明天 ${hm(w)} 起床後，回信會送到這裡${isOn('today')?'，今日頁也會提醒你':''}。今晚就把心事交給雁子，安心休息吧。`}</p>
     <div class="row" style="justify-content:center;margin-top:12px"><button class="sm" data-act="ltOpen" data-id="${onway.id}">看看寄出的信</button><button class="ghost sm" data-act="ltComposeT">再寫一封</button></div></section>`:''}
-  ${showCompose?`  <section class="card"><p class="muted" style="margin-top:0"><span>寫下最近的心事、煩惱，或任何想說的話。交給雁子後，明天起床後會收到回信</span><span class="num">（${hm(w)}）</span></p>
+  ${showCompose?`  <section class="card"><p class="muted" style="margin-top:0">${(()=>{const dn=ltTonight({due:ltDue()});return `<span>${dn?'寫下最近的心事、煩惱，或任何想說的話。交給雁子後，今晚收工時間會收到回信':'寫下最近的心事、煩惱，或任何想說的話。交給雁子後，明天起床後會收到回信'}</span><span class="num">（${hm(dn?ltWind()%1440:w)}）</span>`})()}</p>
     <textarea id="ltText" rows="8" placeholder="例：最近工作很多，晚上總是睡不好，腦袋一直在想明天的事……"></textarea>
-    <div class="ltwant" role="radiogroup" aria-label="${LT_WANT_L}"><span class="muted">${LT_WANT_L}</span><div class="row">${LT_WANT.map(([v,n])=>`<button class="chip${ltWant===v?' on':''}" role="radio" aria-checked="${ltWant===v}" data-act="ltWant" data-v="${v}">${n}</button>`).join('')}</div><p class="muted ltwanth">${(LT_WANT.find(x=>x[0]===ltWant)||LT_WANT[0])[2]}</p></div>
+    <details class="ltwant"${ltWant!=='auto'||ltWantOpen?' open':''}><summary class="muted">${ltWant==='auto'?'想指定回信方式？':`<span>回信方式：</span>${(LT_WANT.find(x=>x[0]===ltWant)||LT_WANT[0])[1]}`}</summary><div role="radiogroup" aria-label="${LT_WANT_L}"><div class="row">${LT_WANT.map(([v,n])=>`<button class="chip${ltWant===v?' on':''}" role="radio" aria-checked="${ltWant===v}" data-act="ltWant" data-v="${v}">${n}</button>`).join('')}</div><p class="muted ltwanth">${(LT_WANT.find(x=>x[0]===ltWant)||LT_WANT[0])[2]}</p></div></details>
     <div class="row sb" style="margin-top:8px"><span class="muted">信只存在你自己的紀錄裡。</span><span class="row">${onway?'<button class="ghost sm" data-act="ltComposeT">取消</button>':''}<button class="pri" data-act="ltSend">交給雁子</button></span></div>
     ${STANDALONE?`<p class="muted" style="margin:10px 0 0;font-size:calc(12px * var(--fs,1))"><span>這個版本的回信，由日課依你信裡提到的煩惱，從事先整理好的內容組成。想要由 AI 讀完你的信、親自寫一封回信，可以使用</span> <a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">claude.ai 版的日課</a></p>`:''}</section>`:''}
-  <section class="card" style="margin-top:16px"><h2>信匣</h2>${L.length?`<div class="list">${L.map(x=>`<button class="li ltrow" data-act="ltOpen" data-id="${x.id}"><span class="num muted" style="flex:none">${fmtMD(x.k)}</span><span class="grow">${esc(x.text.slice(0,30))}${x.text.length>30?'…':''}</span>${x.reply?(x.read?'<span class="muted">已讀</span>':'<span class="pill good">新回信</span>'):'<span class="muted">在路上</span>'}</button>`).join('')}</div>`:'<p class="empty">還沒有信。</p>'}</section>`}
+  <section class="card" style="margin-top:16px"><h2>信匣</h2>${L.length?`<div class="list">${L.map(x=>`<button class="li ltrow" data-act="ltOpen" data-id="${x.id}"><span class="num muted" style="flex:none">${fmtMD(x.k)}</span><span class="grow" data-nt>${esc(x.text.slice(0,30))}${x.text.length>30?'…':''}</span>${x.reply?(x.read?'<span class="muted">已讀</span>':'<span class="pill good">新回信</span>'):'<span class="muted">在路上</span>'}</button>`).join('')}</div>`:'<p class="empty">還沒有信。</p>'}</section>`}
 Object.assign(A,{
-  ltSend:()=>{const t=$('#ltText').value.trim();if(t.length<5)return toast('多寫幾句吧');ltSafety=MZ_CRISIS.test(t)||MZ_DISTRESS.test(t);editDay(today(),d=>{d.letters=d.letters||[];d.letters.push({id:rid(),t:new Date().toISOString(),text:t,due:ltDue(),want:ltWant})});ltCompose=false;ltJustSent=true;setTimeout(()=>{ltJustSent=false},3000);render();window.scrollTo(0,0)},
-  ltWant:el=>{const t=$('#ltText'),v=t?t.value:'';ltWant=el.dataset.v;lsSet('sd-ltwant',ltWant);render();const t2=$('#ltText');if(t2&&v)t2.value=v},
+  ltSend:()=>{const t=$('#ltText').value.trim();if(t.length<5)return toast('多寫幾句吧');ltSafety=MZ_CRISIS.test(t)||MZ_DISTRESS.test(t);editDay(today(),d=>{d.letters=d.letters||[];d.letters.push({id:rid(),t:new Date().toISOString(),text:t,due:ltDue(),want:ltWant})});ltCompose=false;ltJustSent=true;{const L2=lettersAll(),lt=L2.find(x=>!x.reply&&!ltArrived(x));toast(lt&&ltTonight(lt)?'雁子出發了，今晚收工時間會帶回信來。':'雁子出發了，明天起床後會帶回信來。')}setTimeout(()=>{ltJustSent=false},3000);render();window.scrollTo(0,0)},
+  ltWant:el=>{const t=$('#ltText'),v=t?t.value:'';ltWant=el.dataset.v;ltWantOpen=true;lsSet('sd-ltwant',ltWant);render();const t2=$('#ltText');if(t2&&v)t2.value=v},
+  ltRemode:el=>{const id=el.dataset.id,v=el.dataset.v,x=lettersAll().find(z=>z.id===id);if(!x)return;const r=ltTemplate(x.text,ltSeed(x.id+v),v);editDay(x.k,d=>{const y=(d.letters||[]).find(z=>z.id===id);if(y)Object.assign(y,r,{want:v})});render();const b=document.querySelector('.letter.reply');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},
   ltComposeT:()=>{ltCompose=!ltCompose;render();if(ltCompose)setTimeout(()=>{const t=$('#ltText');t&&t.focus()},60)},
   ltOpen:el=>{ltOpen=el.dataset.id;render()},
   ltBack:()=>{ltOpen=null;ltEdit=false;render()},

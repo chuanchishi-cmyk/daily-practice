@@ -153,6 +153,11 @@ p(r'假日和平日的作息差了約 (.+?) 小時，像是每週都在跨時區
 p(r'^收工時間$','Wind-down time','Giờ nghỉ tay')
 JQ='小寒 大寒 立春 雨水 驚蟄 春分 清明 穀雨 立夏 小滿 芒種 夏至 小暑 大暑 立秋 處暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至'.replace(' ','|')
 p(r'^今天('+JQ+')$','Today: $1','Hôm nay: $1')
+p(r'今晚收工時間（(\S+)），回信會送到這裡，今日頁也會提醒你。先去忙吧，雁子會準時回來。','Your reply will arrive here at wind-down time tonight ($1), and the Today page will remind you. Go about your day — the geese will be back on time.','Tối nay đến giờ nghỉ tay ($1), thư hồi âm sẽ đến đây, trang Hôm nay cũng sẽ nhắc bạn. Cứ làm việc của mình đi, chim nhạn sẽ về đúng giờ.')
+p(r'今晚收工時間（(\S+)），回信會送到這裡。先去忙吧，雁子會準時回來。','Your reply will arrive here at wind-down time tonight ($1). Go about your day — the geese will be back on time.','Tối nay đến giờ nghỉ tay ($1), thư hồi âm sẽ đến đây. Cứ làm việc của mình đi, chim nhạn sẽ về đúng giờ.')
+p(r'明天 (\S+) 起床後，回信會送到這裡，今日頁也會提醒你。今晚就把心事交給雁子，安心休息吧。','Your reply will arrive here after you wake at $1 tomorrow, and the Today page will remind you. Hand your worries to the geese tonight and rest easy.','Sáng mai thức dậy lúc $1, thư hồi âm sẽ đến đây, trang Hôm nay cũng sẽ nhắc bạn. Tối nay hãy gửi nỗi lòng cho chim nhạn và yên tâm nghỉ ngơi.')
+p(r'明天 (\S+) 起床後，回信會送到這裡。今晚就把心事交給雁子，安心休息吧。','Your reply will arrive here after you wake at $1 tomorrow. Hand your worries to the geese tonight and rest easy.','Sáng mai thức dậy lúc $1, thư hồi âm sẽ đến đây. Tối nay hãy gửi nỗi lòng cho chim nhạn và yên tâm nghỉ ngơi.')
+p(r'^(\d+) 封信正由雁子帶往遠方$','$1 letters are being carried far away by the geese','$1 lá thư đang được chim nhạn mang đi xa')
 # generic tail (keep last); plain units like 分鐘 live in the dictionary so longer keys win
 p(r'([A-Za-z%)”À-ỹ])、','$1, ','$1, ')
 for lang,fn,i in [('en','en14.tsv',1),('vi','vi15.tsv',2)]:

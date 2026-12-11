@@ -144,5 +144,10 @@
 ~假日和平日的作息差了約 (.+?) 小時，像是每週都在跨時區，週末試著別睡太晚。	Lịch sinh hoạt cuối tuần và ngày thường chênh khoảng $1 giờ, như mỗi tuần đều bay qua múi giờ; cuối tuần thử đừng ngủ quá muộn.
 ~^收工時間$	Giờ nghỉ tay
 ~^今天(小寒|大寒|立春|雨水|驚蟄|春分|清明|穀雨|立夏|小滿|芒種|夏至|小暑|大暑|立秋|處暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至)$	Hôm nay: $1
+~今晚收工時間（(\S+)），回信會送到這裡，今日頁也會提醒你。先去忙吧，雁子會準時回來。	Tối nay đến giờ nghỉ tay ($1), thư hồi âm sẽ đến đây, trang Hôm nay cũng sẽ nhắc bạn. Cứ làm việc của mình đi, chim nhạn sẽ về đúng giờ.
+~今晚收工時間（(\S+)），回信會送到這裡。先去忙吧，雁子會準時回來。	Tối nay đến giờ nghỉ tay ($1), thư hồi âm sẽ đến đây. Cứ làm việc của mình đi, chim nhạn sẽ về đúng giờ.
+~明天 (\S+) 起床後，回信會送到這裡，今日頁也會提醒你。今晚就把心事交給雁子，安心休息吧。	Sáng mai thức dậy lúc $1, thư hồi âm sẽ đến đây, trang Hôm nay cũng sẽ nhắc bạn. Tối nay hãy gửi nỗi lòng cho chim nhạn và yên tâm nghỉ ngơi.
+~明天 (\S+) 起床後，回信會送到這裡。今晚就把心事交給雁子，安心休息吧。	Sáng mai thức dậy lúc $1, thư hồi âm sẽ đến đây. Tối nay hãy gửi nỗi lòng cho chim nhạn và yên tâm nghỉ ngơi.
+~^(\d+) 封信正由雁子帶往遠方$	$1 lá thư đang được chim nhạn mang đi xa
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	phút

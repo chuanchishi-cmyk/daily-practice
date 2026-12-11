@@ -55,3 +55,15 @@ CALM=[('心跑掉了，再憶念一次正在看的對象，回來就好。',"If 
  ('吃七八分飽再坐，心比較清明。',"Sit when you're seventy or eighty percent full; the mind is clearer.",'Ăn no bảy tám phần rồi hãy ngồi, tâm sẽ sáng rõ hơn.'),
  ('走路、做事、說話時，知道自己在做什麼，也是練習。',"Knowing what you're doing while walking, working or talking is practice too.",'Khi đi, làm việc, nói chuyện mà biết mình đang làm gì, đó cũng là tu tập.'),
  ('鑽木取火，還沒熱就不停手；練習也是。',"Drilling for fire, you don't stop before it's hot; practice is the same.",'Dùi gỗ lấy lửa, chưa nóng thì chưa dừng tay; tu tập cũng thế.')]
+UI=[('想指定回信方式？',"Choose a reply style?",'Muốn chọn kiểu thư hồi âm?'),('回信方式：',"Reply style:",'Kiểu hồi âm:'),
+ ('想換個方式讀這封信：',"Read this letter another way:",'Đọc lá thư này theo cách khác:'),
+ ('寫下最近的心事、煩惱，或任何想說的話。交給雁子後，今晚收工時間會收到回信',"Write about what's on your mind, a worry, or anything you'd like to say. Hand it to the geese, and a reply will arrive at wind-down time tonight",'Viết ra nỗi lòng, điều phiền muộn, hay bất cứ điều gì bạn muốn nói. Gửi theo cánh nhạn, tối nay đến giờ nghỉ tay sẽ có thư hồi âm'),
+ ('今晚收工時間會收到回信',"the reply will arrive at wind-down time tonight",'tối nay đến giờ nghỉ tay sẽ có hồi âm'),
+ ('雁子出發了，今晚收工時間會帶回信來。',"The geese are on their way — they'll bring a reply at wind-down time tonight.",'Chim nhạn đã lên đường, tối nay đến giờ nghỉ tay sẽ mang thư hồi âm về.'),
+ ('雁子出發了，明天起床後會帶回信來。',"The geese are on their way — they'll bring a reply after you wake tomorrow.",'Chim nhạn đã lên đường, sáng mai thức dậy sẽ mang thư hồi âm về.'),
+ ('把心事寫成信交給雁子，睡一覺後收到一封為你寫的長信（白天寫的信當晚就到）；可以指定回信方式，讀完也能換一種方式再讀',"Write your worries as a letter for the geese and, after a night's sleep, receive a long letter written for you (letters written during the day arrive that evening); you can choose a reply style, and read it another way afterwards",'Viết nỗi lòng thành thư gửi chim nhạn, ngủ một giấc sẽ nhận một lá thư dài viết cho bạn (thư viết ban ngày thì tối đó đã đến); có thể chọn kiểu hồi âm, đọc xong cũng có thể đọc lại theo cách khác'),
+ ('「雁書」可以寫一封信給遠方的筆友，白天寫的信當晚收工時間收到回信，晚上寫的明天起床後收到，回信會從好書裡找一個角度陪你想一想。',"Yanshu lets you write to a faraway pen pal. Letters written during the day get a reply at wind-down time that evening, letters written at night after you wake the next morning; the reply offers a fresh angle from a good book.",'Thư nhạn cho bạn viết thư cho một người bạn ở xa. Thư viết ban ngày sẽ có hồi âm vào giờ nghỉ tay tối đó, thư viết buổi tối thì sáng hôm sau thức dậy sẽ có; thư hồi âm mang đến góc nhìn mới từ một cuốn sách hay.')]
+UI+=[('信還在路上，今晚收工時間會收到回信。',"Your letter is still on its way; the reply will arrive at wind-down time tonight.",'Thư vẫn đang trên đường; tối nay đến giờ nghỉ tay sẽ có hồi âm.'),
+ ('信還在路上，明天起床後會收到回信。',"Your letter is still on its way; the reply will arrive after you wake tomorrow.",'Thư vẫn đang trên đường; sáng mai thức dậy sẽ có hồi âm.'),
+ ('信還在路上，馬上就到。',"Your letter is still on its way; it'll arrive any moment.",'Thư vẫn đang trên đường, sắp đến rồi.')]
+UI+=[('你的信正由雁子帶往遠方',"Your letter is being carried far away by the geese",'Lá thư của bạn đang được chim nhạn mang đi xa')]

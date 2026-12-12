@@ -6,7 +6,7 @@ const ok=(cond,msg)=>{console.log((cond?'ok   ':'FAIL ')+msg);if(!cond)fail++};
 const c=await b.newContext(devices['iPhone 13']);
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   if(!localStorage.getItem('sd-mtimer'))localStorage.setItem('sd-mtimer',JSON.stringify({min:1,method:'感受呼吸',running:false,endAt:0,left:null}));
-  window.__vib=0;try{navigator.vibrate=()=>{window.__vib++;return true}}catch{}window.__st=[];const o=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){window.__st.push({d:Math.round(((t||0)-this.context.currentTime)*10)/10,f:this.frequency.value});return o.apply(this,arguments)};
+  window.__dc=0;const dc=AudioNode.prototype.disconnect;AudioNode.prototype.disconnect=function(){window.__dc++;return dc.apply(this,arguments)};window.__vib=0;try{navigator.vibrate=()=>{window.__vib++;return true}}catch{}window.__st=[];const o=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){window.__st.push({d:Math.round(((t||0)-this.context.currentTime)*10)/10,f:this.frequency.value});return o.apply(this,arguments)};
   const D=Date;window.__off=+(sessionStorage.getItem('__off')||0);class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+SP+'tmend.html#mind');await pg.waitForTimeout(700);
@@ -16,6 +16,11 @@ const at=lo=>[...new Set(st.filter(x=>x.d>lo&&x.d<70).map(x=>Math.round(x.d)))].
 const r1=v=>Math.round(v*10)/10,wood=[...new Set(st.filter(x=>x.d>30&&x.d<59.5&&Math.abs(x.f-1180)>=2).map(x=>r1(x.d)))].sort((a,b)=>a-b),bell=[...new Set(st.filter(x=>x.d>30&&x.d<70&&Math.abs(x.f-1180)<2).map(x=>r1(x.d)))];
 ok(wood.length===2&&Math.abs(wood[1]-wood[0]-1.7)<.15,'結束前兩聲拍板，間隔 1.7 秒（第 '+wood.join('、')+' 秒）');
 ok(bell.length===1&&Math.abs(bell[0]-wood[1]-1.7)<.15&&Math.abs(bell[0]-60.1)<.3,'第二聲拍板後 1.7 秒、時間到時響引磬（第 '+bell.join('、')+' 秒）');
+// 走進最後幾秒（拍板之間）：已排好的結束序列不能被重排或取消
+const jmp=await pg.evaluate(()=>{const m=JSON.parse(localStorage.getItem('sd-mtimer'));const j=m.endAt-Date.now()-2600;window.__st.length=0;window.__dc=0;window.__off+=j;return j});await pg.waitForTimeout(1500);
+const mid=await pg.evaluate(()=>({dc:window.__dc,re:window.__st.length}));
+ok(mid.dc===0&&mid.re===0,'最後幾秒：拍板與引磬照原本的排程，不會被取消重排（取消 '+mid.dc+'、重排 '+mid.re+'）');
+await pg.evaluate(j=>{window.__off-=j},jmp);
 // 跳到結束
 const jump=async s=>{await pg.evaluate(s=>{window.__off+=s*1000;sessionStorage.setItem('__off',String(window.__off))},s);await pg.waitForTimeout(1500)};
 await jump(61);

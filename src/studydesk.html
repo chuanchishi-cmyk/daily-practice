@@ -1477,7 +1477,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.11.5'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.12.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1849,7 +1849,9 @@ function syncSched(){
   const want={};
   if(P.running)want.p={end:P.endAt,fn:ring};
   if(T.running){const last=T.seg>=tPreset().segs.length-1;want.t={end:T.endAt,fn:ring}}
-  if(MT.running){const pre=MT.min*60>MZ_END_WF+8&&MT.endAt-MZ_END_WF*1000>Date.now()+300;want.m=pre?{end:MT.endAt-MZ_END_WF*1000,fn:mEndSeq}:{end:MT.endAt,fn:()=>yinqing(1,0)}}
+  if(MT.running){const pre=MT.min*60>MZ_END_WF+8&&MT.endAt-MZ_END_WF*1000>Date.now()+300,xm=SCH.m,keep=xm&&xm.seq&&Math.abs(xm.endAt+xm.seq*1000-MT.endAt)<1500;
+    // 結束序列已排好、引磬時間仍對得上：最後幾秒不要重排（否則會把拍板取消，只剩引磬）
+    want.m=keep?{end:xm.endAt,fn:mEndSeq}:pre?{end:MT.endAt-MZ_END_WF*1000,fn:mEndSeq}:{end:MT.endAt,fn:()=>yinqing(1,0)}}
   if(T.running&&xwarnOn()){const tot=tSegSec();[300,60].forEach(th=>{if(tot>th+5&&T.endAt-th*1000>Date.now()+200)want['w'+th]={end:T.endAt-th*1000,fn:warnTone}})}
   ['p','t','m','w300','w60'].forEach(k=>{const w=want[k],x=SCH[k];if(!w){if(x&&!(AC&&AC.currentTime>=x.at+(x.seq||0)-.3))cancelSched(k);return}
     if(AC&&(!x||Math.abs(x.endAt-w.end)>1500)){schedule(k,(w.end-Date.now())/1000,w.fn);if(w.fn===mEndSeq&&SCH[k])SCH[k].seq=MZ_END_WF}});
@@ -2116,6 +2118,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-12',lv:'fix',t:'靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響'},
  {d:'2026-12-11',lv:'fix',t:'靜心結束的兩聲拍板改成同樣的音高，像有人輕敲兩下提醒下坐：音域居中、敲擊較圓潤，第二聲力道稍輕；兩聲拍板、拍板到引磬都相隔約 1.7 秒'},
  {d:'2026-12-11',lv:'minor',t:'靜心結束的提示音改成兩聲清脆的拍板（間隔 1.4 秒，第二聲稍低），6 秒後響引磬；開始時的木魚不變'},
  {d:'2026-12-11',lv:'fix',t:'雁書英文、越南文回信：「具體做法」有一步因日期規則被誤翻而留下中文，已修正；句與句之間補上空格；以引號開頭的回信，開頭引號也換成英越文引號；結尾不再連續兩句「慢慢來」'},

@@ -37,3 +37,5 @@
 =靜心結束的提示音改成兩聲清脆的拍板（間隔 1.4 秒，第二聲稍低），6 秒後響引磬；開始時的木魚不變	The meditation end cue is now two crisp clapper knocks (1.4 seconds apart, the second slightly lower), followed by the bell 6 seconds later; the woodfish at the start is unchanged
 =靜心結束的兩聲拍板改成同樣的音高，像有人輕敲兩下提醒下坐：音域居中、敲擊較圓潤，第二聲力道稍輕；兩聲拍板、拍板到引磬都相隔約 1.7 秒	The two clapper knocks at the end of meditation now share the same pitch, like someone gently knocking twice to end the sitting: mid-register, a rounder strike, the second a little softer; the two knocks and the bell are each about 1.7 seconds apart
 =靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響	Fixed hearing only one clapper knock at the end of meditation: in the last few seconds the timer's re-sync cancelled the scheduled knocks and kept only the bell; now both knocks and the bell play on time
+=昨晚的情況（可複選）	How last night went (choose any)
+=程式精簡：移除不再使用的程式與樣式（約 7 KB），功能不變；英文、越南文補上早上睡眠標籤的說明	Code cleanup: unused code and styles removed (about 7 KB) with no change in behaviour; English and Vietnamese now translate the label on the morning sleep tags

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=13"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=14"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -208,7 +208,6 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .jq.fest{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--bg));border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
 .jq .jqalso{display:block;margin-top:4px;font-size:calc(11.5px * var(--fs,1));color:var(--muted)}
 .jq .jqseal.fseal{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);opacity:1}
-.jqmoon{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffaf0,#f3dfae 55%,#e2c27d);box-shadow:0 0 0 6px color-mix(in srgb,#f3dfae 25%,transparent),0 0 24px 6px color-mix(in srgb,#f3dfae 45%,transparent)}
 :root[data-theme="dark"] .jq.has-art{padding-right:16px;min-height:0}:root[data-theme="dark"] .jq.has-art .jqh{padding-right:72px}:root[data-theme="dark"] .jq.has-art .jqart{mix-blend-mode:normal;opacity:.92;filter:brightness(.86);width:60px;height:60px;right:16px;top:14px;bottom:auto;transform:none;border-radius:12px;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jq.has-art{padding-right:16px;min-height:0}:root:not([data-theme="light"]) .jq.has-art .jqh{padding-right:72px}:root:not([data-theme="light"]) .jq.has-art .jqart{mix-blend-mode:normal;opacity:.92;filter:brightness(.86);width:60px;height:60px;right:16px;top:14px;bottom:auto;transform:none;border-radius:12px;-webkit-mask-image:none;mask-image:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}}
 .jqseal{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent);border-radius:6px;color:var(--accent);font-family:var(--f-display);font-size:calc(14px * var(--fs,1));letter-spacing:.1em;writing-mode:vertical-rl;line-height:1.1;opacity:.85}
@@ -219,8 +218,6 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 :root[lang=vi]{--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;--f-display:"Noto Serif",Georgia,"Times New Roman",serif}html[lang=vi] body,html[lang=vi] input,html[lang=vi] select,html[lang=vi] textarea,html[lang=vi] button{font-family:var(--f-body)}
 html[lang=en] .jqh b,html[lang=vi] .jqh b,html[lang=en] .welcome h2,html[lang=vi] .welcome h2{letter-spacing:.01em}html[lang=en] .jqh span,html[lang=vi] .jqh span{letter-spacing:.02em}
 .jql{margin:3px 0 0;font-family:var(--f-display);font-size:calc(13.5px * var(--fs,1));line-height:1.7;color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
-.adapt{margin:-6px 2px 14px;font-size:calc(12.5px * var(--fs,1));color:var(--muted)}
-.adapt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--focus);margin-right:8px;vertical-align:2px;opacity:.7}
 .xcount{text-align:center;margin:10px 0 0;font-size:calc(13px * var(--fs,1));color:var(--muted)}
 .xcount b{color:var(--ink);font-size:calc(15px * var(--fs,1))}
 .xcount .xlink{margin-left:6px}
@@ -277,9 +274,6 @@ html[lang=en] .jqh b,html[lang=vi] .jqh b,html[lang=en] .welcome h2,html[lang=vi
 .spquick{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.spquick input[type=text]{flex:1 1 10em;min-width:0}.spquick input[type=number]{width:62px}
 .gymex:first-of-type{border-top:0}
 .gymex .chip{margin:2px 2px 2px 0}
-.ltcard{display:flex;align-items:center;gap:12px;margin:-4px 0 14px;padding:12px 16px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--ink);text-decoration:none}
-.ltcard .grow{display:flex;flex-direction:column}
-.ltseal{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-size:calc(17px * var(--fs,1))}
 .letter{margin-bottom:14px}
 .ltwait{text-align:center;padding-top:8px}
 .ltgeese{width:min(320px,100%);height:auto;display:block;margin:0 auto}
@@ -377,25 +371,14 @@ main .todaynotes .tnt a{color:var(--ink);text-decoration:none}
 .slpdone{margin:-6px 2px 14px;font-size:calc(13px * var(--fs,1));color:var(--muted)}
 .slpdone b{color:var(--ink)}
 .slpdone .linkbtn{margin-left:10px}
-.slplist{display:flex;flex-direction:column;gap:6px}
 .slprow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .slprow>.num{min-width:7.5em;font-size:calc(12.5px * var(--fs,1))}
 .slprow input[type=time]{width:auto;min-width:0;flex:0 1 110px}
 .slprow select{flex:0 0 auto}
-.slpdur{min-width:3em;text-align:right;font-size:calc(12px * var(--fs,1))}
 .t3hint{margin:8px 0 0;font-size:calc(12.5px * var(--fs,1));color:var(--muted)}
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .hd{font-size:calc(11px * var(--fs,1));color:var(--muted);text-align:center;padding:4px 0}
-.cell{min-height:92px;border-radius:8px;border:1px solid var(--line);padding:6px 7px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--surface);font:inherit;color:inherit;min-width:0}
-.cell.out{opacity:.4}
-.cell.today{border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
-.cell.sel{outline:2px solid var(--ink);outline-offset:-1px}
-.cell .d{font-family:var(--f-mono);font-size:calc(12px * var(--fs,1));display:flex;justify-content:space-between;align-items:center}
-.cell .m{font-size:calc(11px * var(--fs,1));color:var(--muted);font-family:var(--f-mono)}
-.cell .tag{font-size:calc(10.5px * var(--fs,1));line-height:1.3;padding:1px 5px;border-radius:4px;background:var(--sunk);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cell .tag.ex{background:var(--accent);color:var(--accent-ink)}
-.cell .tag.ms{background:color-mix(in srgb,var(--c2) 14%,transparent)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:calc(12px * var(--fs,1));color:var(--muted);align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 /* charts */
@@ -430,8 +413,6 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-
 th{font-size:calc(12px * var(--fs,1));color:var(--muted);font-weight:500}
 td.num,th.num{text-align:right}
 .tablewrap{overflow-x:auto}
-/* plan */
-.projtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .phase{border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:var(--surface)}
 .phase>summary{list-style:none;cursor:pointer;padding:11px 14px;display:grid;grid-template-columns:22px minmax(0,1fr) 160px auto;gap:10px;align-items:center}
 .phase>summary::-webkit-details-marker{display:none}
@@ -517,7 +498,6 @@ label.f input[type=date],label.f input[type=time]{width:100%}
 .daterow{flex-wrap:nowrap;max-width:100%}.daterow input{min-width:0;flex:0 1 160px;width:160px}
 .mdone{padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--sunk)}
 .mdone label.f:has(.stepn){display:block}.mdone label.f:has(.stepn) textarea{display:block;width:100%;margin-top:4px}
-.mdue{margin-bottom:16px}
 .stepn{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent);color:var(--surface);font-size:calc(11px * var(--fs,1));margin-right:6px}
 .direct{margin-top:10px}.direct summary{cursor:pointer;font-size:calc(13px * var(--fs,1))}
 .visrow input[type=checkbox]{margin-top:3px;flex:none}
@@ -616,11 +596,7 @@ details.others .sumhint{font-size:calc(12px * var(--fs,1))}
 .exphase{margin:10px 0 4px}
 .extip{margin:0;font-size:calc(15px * var(--fs,1));line-height:1.75;font-family:var(--f-display);text-wrap:pretty}
 .exmore{margin-top:6px}.exmore summary{cursor:pointer;font-size:calc(12.5px * var(--fs,1))}.exmore p{margin:6px 0 0;font-size:calc(13.5px * var(--fs,1));line-height:1.8;color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
-.extoday{display:flex;gap:12px;align-items:center;margin:-4px 0 14px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:calc(13.5px * var(--fs,1))}
-.extoday .num{font-family:var(--f-mono);font-weight:600;color:var(--focus);white-space:nowrap}
-.extoday.mile{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
-.extoday.mile .num{color:var(--accent)}
-@media (max-width:520px){.excard{grid-template-columns:84px minmax(0,1fr);gap:12px}.exring-wrap,.exring{width:84px;height:84px}.exnum{padding-top:28px}.exnum b{font-size:calc(24px * var(--fs,1))}.extoday{flex-wrap:wrap}}
+@media (max-width:520px){.excard{grid-template-columns:84px minmax(0,1fr);gap:12px}.exring-wrap,.exring{width:84px;height:84px}.exnum{padding-top:28px}.exnum b{font-size:calc(24px * var(--fs,1))}}
 .jrev{padding:12px 0;border-top:1px solid var(--line)}
 .jrev:first-of-type{border-top:0}
 .jrev header{margin-bottom:6px;flex-wrap:wrap;gap:6px}
@@ -728,7 +704,6 @@ main .grid2+.setgrp{margin-top:26px}
 @media (prefers-reduced-motion:reduce){.fold .foldbody{animation:none}.fold .chev{transition:none}}
 .setblk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .nzopts{display:flex;flex-direction:column;gap:10px;margin:2px 0 12px 30px;transition:opacity .2s}
-.nzopts.dim{opacity:.5}
 .nzrow{justify-content:space-between;gap:6px 12px}
 .nzl{display:flex;flex-direction:column;min-width:7em}
 .nzseg{flex-wrap:wrap}
@@ -747,7 +722,6 @@ main .grid2+.setgrp{margin-top:26px}
 .emos.brief .emo .lv i{width:5px;height:5px;border-radius:50%}
 .emos.brief .emo .en{font-weight:500}
 .emos.brief .emo.on .en{font-weight:700}
-.seg-sm button{padding:3px 10px;font-size:calc(12px * var(--fs,1))}
 .jdonehd{margin:6px 2px -4px;font-size:calc(12px * var(--fs,1));letter-spacing:.04em}
 .jdone .jck{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--good);font-size:12px;margin-right:8px;vertical-align:2px}
 .jtick{font-size:calc(11px * var(--fs,1));vertical-align:2px;margin-left:6px}
@@ -858,8 +832,6 @@ h3 .xlink{margin-left:8px}
 .starter.editing span{font-size:calc(11.5px * var(--fs,1));color:var(--muted)}
 .stdel{position:absolute;top:2px;right:2px;padding:2px 7px}
 .emo.editing{padding-right:28px}
-.spick{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px 22px}
-.spick .opt[disabled]{opacity:.35}
 .vgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
 .vtable td{vertical-align:top}
 @media (max-width:820px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){.vgrid{grid-template-columns:1fr}}
@@ -875,10 +847,8 @@ h3 .xlink{margin-left:8px}
 .theory details:first-child{border-top:0}
 .theory summary{cursor:pointer;font-weight:700;font-size:calc(14px * var(--fs,1));display:flex;gap:8px;align-items:center}
 .theory p{margin:8px 0;max-width:72ch}
-.booklist{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .blinks{display:inline-flex;gap:10px;margin-left:8px;flex-wrap:wrap;font-size:calc(12px * var(--fs,1))}
 .blinks a{color:var(--focus)}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .book{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
 .book .bt{font-family:var(--f-display);font-weight:700;font-size:calc(15px * var(--fs,1))}
 .book .en{font-size:calc(11px * var(--fs,1));font-style:italic}
@@ -1005,7 +975,6 @@ button,.btn{border-radius:10px}
 button.pri{box-shadow:0 1px 2px rgba(120,60,30,.15)}
 .gcbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:var(--r);background:color-mix(in srgb,var(--c3) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c3) 25%,var(--line));margin-bottom:14px}
 .gcbar.on{background:var(--surface)}
-.cell .tag.gc{background:color-mix(in srgb,var(--c3) 16%,var(--surface));color:var(--ink)}
 .vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px}
 .visrow{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:var(--bg)}
 .visrow>span:last-child{display:flex;flex-direction:column}
@@ -1069,8 +1038,6 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
   .fields{grid-template-columns:1fr 1fr!important}
   .phase>summary{grid-template-columns:22px minmax(0,1fr) auto}
   .phase>summary .bar{display:none}
-  .cell{min-height:64px}
-  .cell .tag{display:none}
   .emo{width:calc(50% - 4px)}
   .plan-grid{grid-template-columns:1fr}
   .navsep{display:none}
@@ -1092,7 +1059,7 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
   button.sm,.btn.sm{min-height:34px;padding:5px 12px}
   .seg button{min-height:36px}
   .xlink{display:inline-block;padding:6px 0}
-  .tdel,.mood button,.likert button,.hcell,.cal .cell,nav.rail button,nav.rail a{min-height:0}
+  .tdel,.mood button,.likert button,.hcell,nav.rail button,nav.rail a{min-height:0}
   .visline .ord button,.ostrow .ord button{min-height:34px}
   .stepdetail{padding-left:0}
   .wincards{grid-template-columns:1fr 1fr}
@@ -1105,7 +1072,6 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sunk)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
 /* ---- splash ---- */
 #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f3ece0;color:#3b3631;cursor:pointer;transition:opacity .55s ease,visibility .55s}
 #splash.out{opacity:0;visibility:hidden}
@@ -1258,7 +1224,6 @@ const DEF={
   scale:'custom'
 };
 const TOEFL_TIMERS=JSON.stringify([{id:'n1',name:'閱讀',segs:[{n:'閱讀',s:1800}]},{id:'n2',name:'聽力',segs:[{n:'聽力',s:1740}]},{id:'n3',name:'寫作',segs:[{n:'寫作',s:1380}]},{id:'n4',name:'口說',segs:[{n:'口說',s:480}]},{id:'n5',name:'整場模考',segs:[{n:'閱讀',s:1800},{n:'聽力',s:1740},{n:'寫作',s:1380},{n:'口說',s:480}]}].map(t=>[t.id,t.name,t.segs]));
-const CAUSES=['觀念','單字','粗心','時間不夠','題型不熟','聽不清楚'];
 const SRS=[1,3,7,14,30];
 const SECS=[['r','閱讀','R'],['l','聽力','L'],['s','口說','S'],['w','寫作','W']];
 const CUSTOM_DEF={secs:[{id:'c1',n:'第一部分'},{id:'c2',n:'第二部分'}],max:100,step:1,total:'sum'};
@@ -1286,7 +1251,7 @@ function scaleEditorHTML(){
 /* ---------- store ---------- */
 const COLLS=['meta','days','mocks','mistakes','projects','reviews','quiz','quotes','pnotes','pages'];
 const S={};COLLS.forEach(c=>S[c]={});
-let backend='loading',base=null,dlNS=null,canWrite=true,localWhy='',unsubs=[],DBX=null,UIDX=null,IS_OWNER=false,FB={},fbUnsub=null;
+let backend='loading',base=null,dlNS=null,localWhy='',unsubs=[],DBX=null,UIDX=null,IS_OWNER=false,FB={},fbUnsub=null;
 const LKEY='studydesk-v1';
 const OLD_TIMERS='[{"id":"x1","name":"閱讀單節","segs":[{"n":"閱讀","s":1800}]},{"id":"x2","name":"聽力單節","segs":[{"n":"聽力","s":1800}]},{"id":"x3","name":"寫作單節","segs":[{"n":"寫作","s":1500}]},{"id":"x4","name":"口說一題","segs":[{"n":"準備","s":15},{"n":"作答","s":45}]},{"id":"x5","name":"整場模考","segs":[{"n":"閱讀","s":1800},{"n":"聽力","s":1800},{"n":"寫作","s":1500},{"n":"口說","s":600}]}]';
 function cfg(){const m=S.meta.main||{};const c=Object.assign(clone(DEF),m);if(!m.tv&&JSON.stringify(m.timers||null)===OLD_TIMERS)c.timers=clone(DEF.timers);{const sn=(m.subjects||[]).map(x=>x.name).join('|');if(sn==='閱讀|聽力|口說|寫作|論文'||sn==='托福閱讀|托福聽力|托福口說|托福寫作|論文|專案進度|專注靜心'||sn==='托福閱讀|托福聽力|托福口說|托福寫作|論文|專案進度|專注靜心|運動|閱讀')c.subjects=clone(DEF.subjects);}const cn=(m.counters||[]).map(x=>x.name).join('|');if(cn==='英文單字|跟讀句數|論文字數'||cn==='英文單字|跟讀句數|整理書摘'||(cn==='訂正錯題|完成練習題|練習達標次數'&&!oldCtrUsed())||!m.counters)c.counters=clone(DEF.counters);if(!m.exams||(m.exams.length===1&&m.exams[0].id==='toefl'&&!m.exams[0].date))c.exams=clone(DEF.exams);if(m.timers&&JSON.stringify(m.timers.map(t=>[t.id,t.name,t.segs]))===TOEFL_TIMERS&&exSceneRaw(m)==='exam')c.timers=clone(DEF.timers);if(!m.scale&&Object.values(S.mocks||{}).some(x=>(x.scale||'30')!=='custom'))c.scale='30';OPT_IN.forEach(r=>{if(!(m.optIn||{})[r]&&!(c.hidden||[]).includes(r))c.hidden=(c.hidden||[]).concat(r)});if(!m.pomo){const R=myRhythm();if(R&&R.ps)c.pomo=Object.assign({},c.pomo,{work:R.ps.w,short:R.ps.s}),c._pomoAuto=true}return c}
@@ -1505,7 +1470,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.12.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.17.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1620,8 +1585,6 @@ const subj=id=>allTags().find(s=>s.id===id)||(cfg().subjectsArchived||[]).find(s
 function tagOptions(sel){const t=allTags(),a=t.filter(x=>!x.proj),b=t.filter(x=>x.proj);return a.map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')+(b.length?`<optgroup label="計畫">${b.map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:'')}
 let tagAdding=false,tagEdit=false;
 const sdot=id=>`<span class="dot" style="background:var(--c${subj(id).c})"></span>`;
-function subjOptions(sel){return cfg().subjects.map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')}
-function projOptions(sel){return '<option value="">（不指定）</option>'+Object.entries(S.projects).map(([id,p])=>`<option value="${esc(id)}"${id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}
 function phaseOptions(pid,sel){const p=S.projects[pid];if(!p)return '<option value="">—</option>';return '<option value="">（不指定）</option>'+stagesOf(p).map(ph=>`<option value="${esc(ph.id)}"${ph.id===sel?' selected':''}>${esc(ph.name)}</option>`).join('')}
 const XL=(label,to,extra='')=>(to==='prefs'||to==='today'||isOn(to))?`<a class="xlink" href="#${to}" data-act="go" data-to="${to}" ${extra}>${label} →</a>`:'';
 function todayMindHTML(){
@@ -1792,7 +1755,6 @@ function tAdvance(){
 }
 
 /* ---------- ticking ---------- */
-let lastTitle='';
 let CUR_DAY=today();
 function tick(force){
   syncSched();syncNoise();try{spTick()}catch{}try{careTick()}catch{}try{remindTick()}catch{}try{slpTick()}catch{}try{callTick()}catch{}
@@ -2146,6 +2108,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-17',lv:'fix',t:'程式精簡：移除不再使用的程式與樣式（約 7 KB），功能不變；英文、越南文補上早上睡眠標籤的說明'},
  {d:'2026-12-12',lv:'fix',t:'靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響'},
  {d:'2026-12-11',lv:'fix',t:'靜心結束的兩聲拍板改成同樣的音高，像有人輕敲兩下提醒下坐：音域居中、敲擊較圓潤，第二聲力道稍輕；兩聲拍板、拍板到引磬都相隔約 1.7 秒'},
  {d:'2026-12-11',lv:'minor',t:'靜心結束的提示音改成兩聲清脆的拍板（間隔 1.4 秒，第二聲稍低），6 秒後響引磬；開始時的木魚不變'},
@@ -2649,7 +2612,6 @@ function revRender(){if(!REV)return;const R0=REV,tot=R0.ids.length;let body;
   const box=$('#modal .revbox');if(box)box.innerHTML=body;else $('#modal').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="revT"><div class="box revbox">${body}</div></div>`;
   setTimeout(()=>{const b=$('#modal .revbox .pri');b&&b.focus({preventScroll:true})},30)}
 const mkDot=id=>`<span class="dot" style="background:var(--c${mkSub(id).c})" title="${esc(mkSub(id).n)}"></span>`;
-const ENC=['準備好了就按開始，接下來這段時間只屬於你。','把手機放遠一點，專心面對眼前這一題。','不必完美，完整做完一次練習就很好。','每一次計時練習，都讓考場更熟悉一點。','卡住的題目先跳過，最後再回來。','累了就喝口水、伸個懶腰，再回來。'];
 // 同一件事的幾種說法：安靜的和溫暖一點的穿插出現（畫面上的依日期與時段輪替，提示訊息每次隨機）
 const pvR=a=>a[Math.floor(Math.random()*a.length)];
 const pvD=(a,salt)=>a[(Math.floor(Date.now()/36e5/3)+(salt||0))%a.length];
@@ -3271,7 +3233,6 @@ function vPrefs(){
   ${fbAdminHTML()}
   `;
 }
-function parseSegs(str){return str.split(/[,，、]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*(\d+)(?::(\d{1,2}))?$/);if(!m)return null;return {n:m[1].trim()||'計時',s:(+m[2])*60+(+(m[3]||0))}}).filter(s=>s&&s.s>0)}
 
 const VIEWS={work:vWork,mind:vMind,today:vToday,calendar:vCalendar,stats:vStats,exam:vExam,plan:vPlan,journal:vJournal,sport:vSport,letter:vLetter,quiz:vQuiz,prefs:vPrefs};
 
@@ -3415,18 +3376,10 @@ const A={
   revAns:el=>{if(!REV||!REV.flip)return;const v=el.dataset.v;mkReview(REV.ids[REV.i],v);REV.n[v==='1'?'ok':v==='f'?'fz':'ng']++;REV.i++;REV.flip=false;revRender()},
   revClose:()=>closeModal(),
   msF:el=>{mkFilter=el.dataset.m;render()},
-  msRev:el=>{const m=clone(S.mistakes[el.dataset.id]);const ok=el.dataset.ok==='1';m.hist=(m.hist||[]).concat([{d:today(),ok}]);if(ok){m.stage++;m.due=m.stage>=SRS.length?null:addDays(today(),SRS[m.stage])}else{m.stage=0;m.due=addDays(today(),1)}save('mistakes',el.dataset.id,m);render()},
   msDel:el=>{if(!twoStep(el))return;remove('mistakes',el.dataset.id);render()},
   projSel:el=>{planNew=!el.dataset.id;if(el.dataset.id)curProj=el.dataset.id;render()},
   projNew:el=>newProject(el.dataset.k),
   projDel:el=>{if(!twoStep(el))return;remove('projects',el.dataset.id);curProj=null;render()},
-  phAdd:()=>{editProj(p=>{const last=(p.phases||[]).slice(-1)[0];const s=last&&last.end?addDays(last.end,1):today();p.phases.push({id:rid(),name:'新階段',start:s,end:addDays(s,30),unit:'',target:0,done:0,next:'',status:'todo',ms:[]})});render()},
-  phDel:el=>{if(!twoStep(el))return;editProj(p=>{p.phases=p.phases.filter(x=>x.id!==el.dataset.id)});render()},
-  phMove:el=>{editProj(p=>{const i=p.phases.findIndex(x=>x.id===el.dataset.id),j=i+(+el.dataset.d);if(j<0||j>=p.phases.length)return;[p.phases[i],p.phases[j]]=[p.phases[j],p.phases[i]]});render()},
-  phProg:el=>{const id=el.dataset.id,v=parseFloat($('#pha'+id).value);if(!v)return toast('輸入今天完成的數量');editProj(p=>{const x=p.phases.find(y=>y.id===id);x.done=(+x.done||0)+v;if(x.status==='todo')x.status='doing';if(x.target&&x.done>=x.target)toast('這個階段的目標量已經做到了，可以把狀態改成完成');p.log=p.log||[];p.log.push({d:today(),ph:id,a:v})});render()},
-  msAddP:el=>{const id=el.dataset.id,t=$('#mst'+id).value.trim();if(!t)return;editProj(p=>{const x=p.phases.find(y=>y.id===id);x.ms=x.ms||[];x.ms.push({id:rid(),t,due:$('#msd'+id).value||'',done:false})});render()},
-  msRm:el=>{editProj(p=>{const x=p.phases.find(y=>y.id===el.dataset.id);x.ms=x.ms.filter(m=>m.id!==el.dataset.m)});render()},
-  mtAdd:()=>{const n=$('#mtN').value.trim(),a=$('#mtA').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!n&&!a.length)return;editProj(p=>{p.meetings=p.meetings||[];p.meetings.push({id:rid(),date:$('#mtD').value||today(),notes:n,acts:a.map(t=>({id:rid(),t,done:false}))})});render()},
   mtDel:el=>{if(!twoStep(el))return;editProj(p=>{p.meetings=p.meetings.filter(m=>m.id!==el.dataset.id)});render()},
   jTab:el=>{jTab=el.dataset.v;jMore=30;render();window.scrollTo(0,0)},
   jRange:el=>{jRange=el.dataset.v;jMore=30;render()},
@@ -3438,8 +3391,6 @@ const A={
   subDel:el=>{if(!twoStep(el))return;editCfg(c=>c.subjects.splice(+el.dataset.i,1));render()},
   ctrAdd:()=>{editCfg(c=>c.counters.push({id:rid(),name:'新計數器',goal:10,step:1}));render()},
   ctrDel:el=>{if(!twoStep(el))return;editCfg(c=>c.counters.splice(+el.dataset.i,1));render()},
-  tmrAdd:()=>{editCfg(c=>c.timers.push({id:rid(),name:'新預設',segs:[{n:'計時',s:600}]}));render()},
-  tmrDel:el=>{if(!twoStep(el))return;editCfg(c=>c.timers.splice(+el.dataset.i,1));render()},
   scale:el=>{editCfg(c=>{c.scale=el.dataset.v});if(el.dataset.v==='custom'&&!cfg().customScore)scaleEditing=true;render()},
   csEditT:()=>{scaleEditing=!scaleEditing;render()},
   csRead:()=>{const cs=Object.assign(clone(CUSTOM_DEF),cfg().customScore||{});cs.secs=cs.secs.map((x,i)=>({id:x.id,n:(($('#csn'+i)||{}).value||x.n).trim()||x.n}));const mx=$('#csMax');if(mx)cs.max=Math.max(1,+mx.value||100);const st=$('#csStep');if(st)cs.step=+st.value||1;const tt=$('#csTot');if(tt)cs.total=tt.value;return cs},
@@ -3470,13 +3421,10 @@ const C={
   exam:el=>{editCfg(c=>{const e=c.exams[+el.dataset.i];e[el.dataset.f]=el.value;if(el.dataset.f==='date')e.setAt=today()});render()},
   proj:el=>{editProj(p=>{p[el.dataset.f]=el.value});render()},
   ph:el=>{const f=el.dataset.f;editProj(p=>{const x=p.phases.find(y=>y.id===el.dataset.id);x[f]=(f==='target'||f==='done')?(+el.value||0):el.value});if(f!=='next'&&f!=='name')render()},
-  msDone:el=>{editProj(p=>{const x=p.phases.find(y=>y.id===el.dataset.id);const m=x.ms.find(y=>y.id===el.dataset.m);m.done=el.checked});render()},
-  mtAct:el=>{editProj(p=>{const m=p.meetings.find(y=>y.id===el.dataset.m);const a=m.acts.find(y=>y.id===el.dataset.a);a.done=el.checked});render()},
   jPick:el=>{if(el.value){jDay=el.value;render()}},
   sub:el=>{const f=el.dataset.f;editCfg(c=>{c.subjects[+el.dataset.i][f]=f==='c'?+el.value:el.value});if(f==='c')render()},
   pomo:el=>{editCfg(c=>{c.pomo[el.dataset.f]=Math.max(1,+el.value||1)});if(!P.running){P.left=null;savP()}},
   ctr:el=>{const f=el.dataset.f;editCfg(c=>{c.counters[+el.dataset.i][f]=f==='name'?el.value:Math.max(0,+el.value||0)})},
-  tmr:el=>{const f=el.dataset.f;if(f==='segs'){const s=parseSegs(el.value);if(!s.length)return toast('格式不對，例：閱讀 30:00, 聽力 29:00');editCfg(c=>{c.timers[+el.dataset.i].segs=s;c.tv=2})}else editCfg(c=>{c.timers[+el.dataset.i].name=el.value});render()},
   import:async el=>{const f=el.files&&el.files[0];if(!f)return;try{const o=JSON.parse(await f.text());const d=o&&o.data;if(!d||typeof d!=='object')throw 0;let n=0;for(const c of COLLS){for(const [id,v] of Object.entries(d[c]||{})){if(v&&typeof v==='object'){if(backend==='db'){S[c][id]=v;try{await base.collection(c).doc(id).set(v)}catch{}}else S[c][id]=v;n++}}}if(backend!=='db'){persistLocal();stampAll()}impMsg=`已匯入 ${n} 筆資料`;}catch{impMsg='檔案無法讀取，請確認是這個工作台匯出的 JSON'}render()},
 };
 Object.assign(A,{
@@ -3843,7 +3791,7 @@ function quizScreen(){
       `<div class="qq" id="q_sc${i}"><div class="qt"><span class="num muted">${i+1}</span> ${esc(sc.q)}</div>${optBtns('sc'+i,sc.o.map(([k,t])=>[t,k]).concat([['都不太像我','?']]),3)}</div>`).join('');
   }else if(st===6){
     const fu=QZ.pairs||[];const v=valScores(QZ.a);let n=0;
-    body=`<h2>追問</h2>`+(fu.length?`<p class="muted">你前面的回答裡，有 ${fu.length} 個價值的答案前後不太一致。這很常見：我們心裡想的和實際做的，常常不完全一樣。請直接選出最接近你的說法。</p>`+fu.map(k=>{const hiA=v.rA[k]<v.rS[k];
+    body=`<h2>追問</h2>`+(fu.length?`<p class="muted">你前面的回答裡，有 ${fu.length} 個價值的答案前後不太一致。這很常見：我們心裡想的和實際做的，常常不完全一樣。請直接選出最接近你的說法。</p>`+fu.map(k=>{
       return `<div class="qq" id="q_fu_${k}"><div class="qt"><span class="num muted">${++n}</span> 「${DRV[k].n}」對你來說是哪一種？</div><div class="ex">${esc(DRV[k].def)}。<br>像是：${esc(FU_EX[k]||'')}。</div>${optBtns('fu_'+k,FU_OPTS)}
       <label class="f" style="margin-top:8px">補充一句（選填）<input type="text" id="sa_fu_${k}" data-in="qs" data-q="fu_${k}" value="${esc(QZ.a['s_fu_'+k])}" placeholder="${esc(FU_PH[k]||'寫一句你自己的情況')}"></label></div>`}).join(''):`<p class="muted">你前後的回答很一致，不需要追問。</p>`)+
       `<div class="qq"><label class="qt" for="sa_oth"><span class="num muted">${++n}</span> 除了這 12 個價值，還有什麼力量在推動你？寫下它，並說明原因。<span class="muted">（選填）</span></label><div class="ex">例：「家人的期待，因為我想讓他們放心。」</div><textarea id="sa_oth" data-in="qs" data-q="oth" rows="2">${esc(QZ.a.s_oth)}</textarea></div>`;
@@ -4855,7 +4803,7 @@ Object.assign(A,{
   prDist:el=>{const v=el.dataset.v;editDay(el.dataset.k,d=>{const x=(d.j.practice||[]).find(y=>y.id===el.dataset.id);if(!x)return;x.dist=x.dist||[];if(v==='幾乎沒有')x.dist=x.dist.includes(v)?[]:[v];else{x.dist=x.dist.filter(y=>y!=='幾乎沒有');x.dist=x.dist.includes(v)?x.dist.filter(y=>y!==v):x.dist.concat([v])}});render()},
   prAdd2:()=>{const m=+$('#prMin').value,k=$('#prDate').value||today();if(!m)return;editDay(k,d=>{d.j.practice=d.j.practice||[];d.j.practice.push({id:rid(),min:m,method:$('#prM').value,q:null,note:''})});toast('已補登');render()}
 });
-Object.assign(C,{mkCap:el=>{editCfg(c=>{c.mkDailyCap=+el.value});render()},mkFSub:el=>{mkFSub=el.value;render()},mkFCause:el=>{mkFCause=el.value;render()},mkCauseOwn:el=>{const sub=MKF.sub;if(!sub)return;editCfg(c=>{const m=Object.assign({},c.mkCauses||{});if(el.checked)m[sub]=mkCauseList(sub).slice();else delete m[sub];c.mkCauses=m});render()},qnRem:el=>{qnRemind=el.value;const t=$('#qnRemT');if(t){t.hidden=el.value!=='t';if(!t.hidden)t.focus()}},flexSet:el=>{editProj(p=>{p.flex=el.checked});render()},splashSet:el=>{lsSet('sd-splash',el.checked?'on':'off')},noiseSet:el=>{lsSet('sd-noise-on',el.checked);nzWarm();if(el.checked)unlockAudio();syncNoise();render()},xwarnSet:el=>{lsSet('sd-xwarn',el.checked);syncSched();render()},bgSet:el=>{lsSet('sd-bg',el.checked);if(!el.checked)keepAlive(false);toast(el.checked?'已開啟背景響鈴':'已關閉背景響鈴')},wakeSet:el=>{lsSet('sd-wake',el.checked);syncSched()},nxWho:el=>{const ct=(proj(curProj).contacts||{})[el.value];const e=$('#nxE');if(e&&ct!==undefined)e.value=ct},zoomSet:el=>{lsSet('sd-zoom',+el.value);applyScale();render()},mMethod:el=>{if(el.value==='__add'){medAdding=true;render();setTimeout(()=>{const i=$('#mMethodNew');i&&i.focus()},30);return}MT.method=el.value;savMT()}});
+Object.assign(C,{mkCap:el=>{editCfg(c=>{c.mkDailyCap=+el.value});render()},mkFSub:el=>{mkFSub=el.value;render()},mkFCause:el=>{mkFCause=el.value;render()},mkCauseOwn:el=>{const sub=MKF.sub;if(!sub)return;editCfg(c=>{const m=Object.assign({},c.mkCauses||{});if(el.checked)m[sub]=mkCauseList(sub).slice();else delete m[sub];c.mkCauses=m});render()},qnRem:el=>{qnRemind=el.value;const t=$('#qnRemT');if(t){t.hidden=el.value!=='t';if(!t.hidden)t.focus()}},flexSet:el=>{editProj(p=>{p.flex=el.checked});render()},splashSet:el=>{lsSet('sd-splash',el.checked?'on':'off')},xwarnSet:el=>{lsSet('sd-xwarn',el.checked);syncSched();render()},bgSet:el=>{lsSet('sd-bg',el.checked);if(!el.checked)keepAlive(false);toast(el.checked?'已開啟背景響鈴':'已關閉背景響鈴')},wakeSet:el=>{lsSet('sd-wake',el.checked);syncSched()},nxWho:el=>{const ct=(proj(curProj).contacts||{})[el.value];const e=$('#nxE');if(e&&ct!==undefined)e.value=ct},zoomSet:el=>{lsSet('sd-zoom',+el.value);applyScale();render()},mMethod:el=>{if(el.value==='__add'){medAdding=true;render();setTimeout(()=>{const i=$('#mMethodNew');i&&i.focus()},30);return}MT.method=el.value;savMT()}});
 Object.assign(A,{
   emoEditT:()=>{emoEdit=!emoEdit;render()},
   emoDel:el=>{const k=el.dataset.e;editCfg(c=>{c.emoList=emoList().filter(x=>x.k!==k)});render()},
@@ -5965,7 +5913,7 @@ function slpLinkHTML(){const I=slpInsights();if(!I.n)return '';
     :`<p class="muted" style="margin:0">${I.n<8?`再記 ${8-I.n} 晚的睡眠，就能開始看看睡眠和白天的專注、心境、精力有沒有關係。`:'目前的紀錄裡，還看不出明顯的差別。兩種情況各有 4 天以上、差距夠明顯時，才會列出來。'}</p>`}</section>`}
 let slpPickK=null;
 Object.assign(A,{slpSave:()=>{const k=$('#slpK').value,b=$('#slpEB').value,w=$('#slpEW').value,q=+$('#slpEQ').value||null;if(!b||!w)return toast('填一下時間');editDay(k,d=>{const auto=d.slp&&d.j.sleep===Math.round((slpDur(d.slp)||0)/30)/2;d.slp={bed:b,wake:w,q};const du=slpDur(d.slp);if(du&&(d.j.sleep==null||auto))d.j.sleep=Math.round(du/30)/2});slpPickK=k;toast('已更新');render()}});
-Object.assign(C,{slpPick:el=>{slpPickK=el.value;render();setTimeout(()=>{const d=document.querySelector('details.slpedit');if(d)d.open=true},0)},slpF:el=>{const {k,f}=el.dataset;editDay(k,d=>{const x=Object.assign({},d.slp||{});if(f==='q')x.q=+el.value||null;else x[f]=el.value;d.slp=x;const du=slpDur(x);if(du&&(d.j.sleep==null))d.j.sleep=Math.round(du/30)/2});render()}});
+Object.assign(C,{slpPick:el=>{slpPickK=el.value;render();setTimeout(()=>{const d=document.querySelector('details.slpedit');if(d)d.open=true},0)}});
 const tmin=s=>{const [h,m]=String(s||'').split(':').map(Number);return isNaN(h)?null:h*60+(m||0)};
 const cdiff=(a,b)=>{const d=Math.abs(a-b)%1440;return Math.min(d,1440-d)};
 function rhPeriod(end,n){const ks=Array.from({length:n},(_,i)=>addDays(end,-i)),L=ks.map(k=>day(k).slp).filter(x=>x&&tmin(x.bed)!=null&&tmin(x.wake)!=null);

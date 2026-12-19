@@ -23,12 +23,13 @@ const mid=await pg.evaluate(()=>({dc:window.__dc,re:window.__st.length}));
 ok(mid.dc===0&&mid.re===0,'最後幾秒：拍板與引磬照原本的排程，不會被取消重排（取消 '+mid.dc+'、重排 '+mid.re+'）');
 await pg.evaluate(j=>{window.__off-=j},jmp);
 // 跳到結束
-const jump=async s=>{await pg.evaluate(s=>{window.__off+=s*1000;sessionStorage.setItem('__off',String(window.__off))},s);await pg.waitForTimeout(1500)};
+// 假時鐘的偏移也登記成 init script：sessionStorage 在負載下重新整理時可能遺失剛寫入的值，頁面就會回到真實時間
+const jump=async s=>{const off=await pg.evaluate(s=>{window.__off+=s*1000;sessionStorage.setItem('__off',String(window.__off));return window.__off},s);await c.addInitScript(o=>{window.__off=o},off);await pg.waitForTimeout(1500)};
 await jump(61);
 const held=await pg.evaluate(()=>({rows:document.querySelectorAll('.prhold').length,inputs:document.querySelectorAll('[data-act=prQ]').length,hint:/點一筆可以展開/.test(document.querySelector('main').textContent)}));
 ok(held.rows===1&&held.inputs===0&&!held.hint,'鈴聲後一分鐘內：只列出這次練習，沒有填寫欄位和提示');
 ok(await pg.evaluate(()=>window.__vib)===0,'鈴聲時不震動（震動和通知延到一分鐘後）');
-await jump(62);await pg.reload();await pg.waitForSelector('[data-act=prQ]',{timeout:15000}).catch(()=>{});
+await jump(62);await pg.reload();await pg.waitForFunction(()=>document.querySelectorAll('.prhold').length===0&&document.querySelectorAll('[data-act=prQ]').length>0,null,{timeout:30000}).catch(()=>{});
 const after=await pg.evaluate(()=>({rows:document.querySelectorAll('.prhold').length,inputs:document.querySelectorAll('[data-act=prQ]').length}));
 ok(after.rows===0&&after.inputs>0,'一分鐘後：出現安住程度、觀察筆記等填寫欄位');
 console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

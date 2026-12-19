@@ -1,4 +1,5 @@
 // 運動頁：預設隱藏、用途可打開、第一次選項目、瑜珈序列（左右換邊）與感受紀錄、健身組數與組間休息、上次成績、慢跑配速、步數
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tsp.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

@@ -1,4 +1,5 @@
 // 練習與番茄共用 25／5 節奏：短題組 3 分＋訂正 14 分 → 再一組 3 分＋訂正 8 分 → 累計 28 分提醒休息 → 今日番茄鐘切到短休
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tpr.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

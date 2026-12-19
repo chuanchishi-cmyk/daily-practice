@@ -1,4 +1,5 @@
 // 作息觀測第二期：睡眠和白天的對照（睡滿 7 小時 vs 沒睡滿的隔天專注、心境；運動的晚上睡得如何）；紀錄不夠時說明還差幾晚
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tslk.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

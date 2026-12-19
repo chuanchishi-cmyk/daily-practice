@@ -1,4 +1,5 @@
 // 我的最佳狀態：生活情境改成複選「我可能會這樣做」（最多 3 個，可選「都不太像我」），計分照常
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tqzs.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

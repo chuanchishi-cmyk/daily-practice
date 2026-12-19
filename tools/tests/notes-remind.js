@@ -1,4 +1,5 @@
 // 上班：接電話・臨時有事（先暫停番茄鐘、記來電）、隨手記可設提醒，時間到跳提示並出現在今日小卡；今日的「隨手記」（原雜念停車場）
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tnm.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

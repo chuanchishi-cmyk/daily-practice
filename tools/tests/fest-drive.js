@@ -1,4 +1,5 @@
 // 春節卡：小年夜、除夕、初一到初五；今日小語最多三句；驅動力題庫每個價值抽兩句、重新測驗換題；作息比對顯示下一次時間
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tfd.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

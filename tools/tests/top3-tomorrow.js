@@ -1,4 +1,5 @@
 // 今天的三件事 → 晚上出現「明天的三件事」→ 順延 → 隔天早上看到昨晚排好的；昨天沒做完的可以放下
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'t3t.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

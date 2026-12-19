@@ -1,4 +1,5 @@
 // 更新紀錄：第一次看列最近 5 則重要更新；之後只列上次看過之後的重要更新；小調整預設收起
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 const src=fs.readFileSync(SRC,'utf8');fs.writeFileSync(SP+'tclv.html','<!doctype html><meta charset=utf-8><body>'+src);

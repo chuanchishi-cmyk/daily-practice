@@ -1,4 +1,5 @@
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
+require('./_keep');
 (async()=>{const b=await chromium.launch();const errs=[];
 fs.writeFileSync(SP+'t71.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));
 const c=await b.newContext(devices['iPhone 13']);

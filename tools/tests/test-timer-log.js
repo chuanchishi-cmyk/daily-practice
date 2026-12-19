@@ -1,4 +1,5 @@
 // 目標衝刺的練習計時：跑完一組記進當天，顯示在目標衝刺頁、今日、統計；中途重設（練 5 分鐘以上）記為未完成；不算進番茄
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'ttl.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

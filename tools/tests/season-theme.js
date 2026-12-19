@@ -1,4 +1,5 @@
 // 四季：依節氣切換底色（立春、立夏、立秋、立冬為界），開場畫面附當令節氣插畫；設定可關
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tseason.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));
@@ -18,6 +19,6 @@ await at('2026-12-10T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>g
 await at('2027-05-07T10:00:00+08:00',async pg=>{const bg=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);ok(bg==='rgb(240, 245, 243)','初夏的底色是淡青（'+bg+'）');
   await pg.goto('file://'+SP+'tseason.html#prefs');await pg.waitForTimeout(500);await pg.$eval('[data-act=seasonSet][data-v=off]',e=>e.click());await pg.waitForTimeout(300);
   ok(!(await se(pg)),'設定關掉「隨四季變換」：回到原本的底色');
-  await pg.reload();await pg.waitForTimeout(600);ok(!(await se(pg)),'重新打開也維持關閉')});
+  await pg.reload();await pg.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').children.length,null,{timeout:10000}).catch(()=>{});await pg.waitForTimeout(300);ok(!(await se(pg)),'重新打開也維持關閉')});
 await at('2027-01-12T10:00:00+08:00',async pg=>{const v=await pg.evaluate(()=>[document.documentElement.dataset.phase,getComputedStyle(document.body).backgroundColor]);ok(v[0]==='late'&&v[1]==='rgb(237, 240, 242)','冬末（小寒）：轉為清冷的霜灰（'+v.join('、')+'）')});
 console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

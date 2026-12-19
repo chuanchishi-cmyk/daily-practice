@@ -1,4 +1,5 @@
 // 從 Claude 匯入：貼上 Claude 整理的 JSON → 預覽（可取消勾選）→ 匯入行程、三件事、計畫、目標日、作息、睡眠、筆記 → 整批復原
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'timp.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

@@ -1,4 +1,5 @@
 // 節氣卡只在節氣開始的前 3 天出現；第 7 天回顧卡；每月回顧卡；第一次使用的介紹卡
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tjq.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

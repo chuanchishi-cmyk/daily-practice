@@ -1,4 +1,5 @@
 // 靜心結束：兩聲拍板間隔 1.7 秒，第二聲後 1.7 秒響引磬；鈴聲後一分鐘內不出現任何填寫提示，一分鐘後才出現
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[];let fail=0;
 fs.writeFileSync(SP+'tmend.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

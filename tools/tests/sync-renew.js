@@ -1,4 +1,5 @@
 // 雲端同步：通行證存在 localStorage（關掉再開一小時內不必重連）；過期後點一下同步標籤就續上，帶上記住的帳號（login_hint），不用再選
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const HTML=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8');

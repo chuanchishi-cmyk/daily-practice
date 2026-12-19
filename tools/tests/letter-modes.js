@@ -1,4 +1,5 @@
 // 雁書回信方向：都可以／先陪陪我／具體做法／換個角度；新煩惱類型；內容不出現卜卦、吉凶等用語
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail++};
 const html=fs.readFileSync(SRC,'utf8');fs.writeFileSync(SP+'tlm.html','<!doctype html><meta charset=utf-8><body>'+html);

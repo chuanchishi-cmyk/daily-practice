@@ -1,4 +1,5 @@
 // 隨手記收件匣＋作息觀測第二期（兩週校正、趨勢）＋第三期（驅動力對照，使用者開啟）
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tnr.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

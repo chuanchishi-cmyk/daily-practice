@@ -1,4 +1,5 @@
 // 今日小卡：會談、目標倒數、照你調整等提醒合成一張；預設顯示兩則，其餘收在「還有 N 則」，展開狀態會記住
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'ttn.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

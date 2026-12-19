@@ -1,4 +1,5 @@
 // 雁書：寄信 → 起床前看不到回信 → 起床後收到（網站版用主題模板）；提到自傷立刻給求助資訊。作息觀測：早上記睡眠、週報告
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tlt.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

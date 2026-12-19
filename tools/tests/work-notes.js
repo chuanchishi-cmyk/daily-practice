@@ -1,4 +1,5 @@
 // 工作隨手記與今日隨手記分開；長的內容收起；通話計時；來電一鍵放進三件事；提醒加到手機行事曆（.ics）；工作頁用語
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'twn.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

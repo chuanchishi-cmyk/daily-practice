@@ -1,4 +1,5 @@
 // 錯題本 v2（第一批）：舊卡照常顯示與複習；錯因自訂、可複選、每科目自己的清單；連續新增（Enter 加入，科目錯因出處保留）；出處、規則；編輯不改進度；複習模式先重做再翻面、模糊不改輪次
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tmk2.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

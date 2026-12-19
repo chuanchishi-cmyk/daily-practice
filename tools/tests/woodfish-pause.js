@@ -1,4 +1,5 @@
 // 靜心開始的三聲木魚：響到一半按暫停 → 還沒響的取消；繼續 → 接著響剩下的；重設後開始 → 重新三聲
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[];let fail=0;
 fs.writeFileSync(SP+'twf.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

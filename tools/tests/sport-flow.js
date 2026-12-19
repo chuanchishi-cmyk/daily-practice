@@ -1,4 +1,5 @@
 // 健身連續模式：計時型全程自動（提示音預先排在音訊時鐘上），次數型按「完成這組」後休息自動倒數，最後一列記錄
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[];let fail=0;
 fs.writeFileSync(SP+'tsf.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

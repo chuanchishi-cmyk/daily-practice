@@ -1,4 +1,5 @@
 // 作息觀測第一期：睡前一小時的收工卡、過了預定睡覺時間畫面調暗（可關掉）、早上的睡眠標籤、兩週小實驗與提醒
+require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tslp.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));

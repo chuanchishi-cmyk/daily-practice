@@ -1,4 +1,5 @@
 // 每日打卡升級（原子習慣）：執行意圖、兩分鐘版本、休一天不算中斷、身分投票、環境安排；今日頁「習慣打卡」小卡；環境設計提示
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'thb.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

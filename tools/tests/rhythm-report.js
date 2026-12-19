@@ -1,4 +1,5 @@
 // 我的節奏：每兩個月用近 60 天紀錄比對作息類型與高峰時段，先問「要更新報告嗎？」，更新後報告標示「依紀錄更新」
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const path=require('path');const SRC=path.join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'trr.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

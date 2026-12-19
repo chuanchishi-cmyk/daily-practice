@@ -1,4 +1,5 @@
 // 靜心回饋：貼近寫下的內容優先於老師輪流；另一本書說到同一點時「也可以這樣看」；同樣的困難反覆出現時換角度並溫和追問；智者大師可指定
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'tmza.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

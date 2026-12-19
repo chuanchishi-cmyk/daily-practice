@@ -1,4 +1,5 @@
 // 網站版語言：中文 / English / Tiếng Việt 三種切換；越南語沒翻到的長內容以英文顯示，不出現中文
+require('./_keep');
 const {chromium,devices}=require('playwright');const path=require('path');
 const IDX='file://'+path.join(__dirname,'../../index.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;

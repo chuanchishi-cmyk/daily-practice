@@ -38,3 +38,5 @@
 =靜心結束的提示音改成兩聲清脆的拍板（間隔 1.4 秒，第二聲稍低），6 秒後響引磬；開始時的木魚不變	Âm báo kết thúc thiền nay là hai tiếng phách gỗ giòn (cách nhau 1,4 giây, tiếng thứ hai thấp hơn một chút), 6 giây sau là tiếng khánh; tiếng mõ lúc bắt đầu giữ nguyên
 =靜心結束的兩聲拍板改成同樣的音高，像有人輕敲兩下提醒下坐：音域居中、敲擊較圓潤，第二聲力道稍輕；兩聲拍板、拍板到引磬都相隔約 1.7 秒	Hai tiếng phách lúc kết thúc thiền nay cùng một cao độ, như có người gõ nhẹ hai cái báo xả thiền: âm vực vừa phải, tiếng gõ tròn hơn, tiếng thứ hai nhẹ tay hơn một chút; hai tiếng phách và tiếng khánh cách nhau khoảng 1,7 giây
 =靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響	Đã sửa lỗi chỉ nghe một tiếng phách khi kết thúc thiền: vài giây cuối, bộ hẹn giờ đồng bộ lại đã hủy các tiếng phách đã xếp lịch và chỉ giữ tiếng khánh; nay cả hai tiếng phách và tiếng khánh đều vang đúng giờ
+=昨晚的情況（可複選）	Đêm qua thế nào (chọn nhiều mục)
+=程式精簡：移除不再使用的程式與樣式（約 7 KB），功能不變；英文、越南文補上早上睡眠標籤的說明	Tinh gọn mã: bỏ phần mã và kiểu không còn dùng (khoảng 7 KB), chức năng không đổi; tiếng Anh, tiếng Việt dịch thêm nhãn của thẻ giấc ngủ buổi sáng

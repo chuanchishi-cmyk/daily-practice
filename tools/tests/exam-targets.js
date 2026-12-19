@@ -1,4 +1,5 @@
 // 錯題本第三批：目標分數與差距（1–6 總分 4.75→5.0、4.25→4.5）、0–30 只在有舊成績時顯示、計時記錯題數與題型目標、一週回顧卡、日期「預定」與報名提醒
+require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
 fs.writeFileSync(SP+'texT.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body>'+fs.readFileSync(SRC,'utf8'));

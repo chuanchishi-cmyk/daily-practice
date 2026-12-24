@@ -1,4 +1,4 @@
-// 雁書：寄信 → 起床前看不到回信 → 起床後收到（網站版用主題模板）；提到自傷立刻給求助資訊。作息觀測：早上記睡眠、週報告
+// 雁書（claude.ai 版，Claude 以假的 sample 代替）：寄信 → 起床前看不到回信 → 起床後收到 AI 回信，提示詞帶近況與篇幅規則；提到自傷立刻給求助資訊。作息觀測：早上記睡眠、週報告
 require('./_keep');
 const {chromium,devices}=require('playwright');const fs=require('fs');const SP=require('os').tmpdir()+'/';const SRC=require('path').join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
@@ -6,6 +6,7 @@ fs.writeFileSync(SP+'tlt.html','<!doctype html><meta charset=utf-8><body>'+fs.re
 const ok=(cond,msg)=>{console.log((cond?'ok   ':'FAIL ')+msg);if(!cond)fail++};
 const c=await b.newContext(Object.assign({},devices['iPhone 13'],{timezoneId:'Asia/Taipei'}));
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
+  window.__prompts=JSON.parse(sessionStorage.getItem('__pr')||'[]');window.claude={use:async n=>{if(n!=='sample')return null;const f=async(p)=>{window.__prompts.push(p);sessionStorage.setItem('__pr',JSON.stringify(window.__prompts));const m=(p.split('使用者的信：\n')[1]||'').slice(0,24);return {text:'收到你的信了。你說「'+m+'」，'+(p.includes('三個清楚')?'\n1. 先寫下一件事\n2. 做五分鐘\n3. 休息\n':'')+'我把信讀了好幾遍，'.repeat(50)+'\n\n雁書',truncated:false}};f.json=async()=>null;return f}};
   const D=Date;if(!localStorage.getItem('__base')){localStorage.setItem('__base',String(new D('2026-11-23T22:10:00+08:00')-D.now()))}
   window.__off=+localStorage.getItem('__base')+(+localStorage.getItem('__adv')||0);class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
@@ -33,6 +34,8 @@ await go('letter');await pg.click('[data-act=ltOpen]');await pg.waitForTimeout(4
 const rep=(await pg.textContent('.letter.reply .ltbody')).trim();
 ok(rep.length>=450&&/睡不著|工作很多|腦袋/.test(rep),'回信夠長、引用了信中的話（'+rep.length+' 字）：'+rep.slice(0,60)+'…');console.log(rep);
 ok(!/參考《/.test(await pg.textContent('.letter.reply'))&&/雁書$/.test(rep),'不列書名出處，署名「雁書」');
+const pr=await pg.evaluate(()=>window.__prompts.slice(-1)[0]||'');ok(/依信的長短和輕重決定篇幅/.test(pr)&&/寫信時間：/.test(pr)&&/繁體中文/.test(pr)&&/最後署名「雁書」/.test(pr),'提示詞：依情況決定篇幅、附上寫信時間等近況、繁體中文、署名雁書');
+ok(/這封回信由 Claude 書寫/.test(await pg.textContent('.letter.reply')),'標示回信由 Claude 書寫');
 await pg.click('[data-act=ltBack]');await pg.waitForTimeout(200);
 await pg.fill('#ltText','我覺得好累，有時候真的不想活了。');await pg.click('[data-act=ltSend]');await pg.waitForTimeout(400);
 ok(/1925/.test(await pg.textContent('main')),'提到自傷：立刻顯示求助專線');

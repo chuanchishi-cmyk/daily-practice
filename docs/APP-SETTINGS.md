@@ -267,7 +267,7 @@ node tools/tests/test-timer-log.js
 git add -A && git commit -m "說明這次改了什麼" && git push origin main
 ```
 
-6. claude.ai 版：用 Artifact 工具發佈 `src/studydesk.html`，並帶 `url: https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe`（沿用同一網址），`files` 加上四個 mp3（summer-night、stream、ocean、campfire）、`art/holidays/*.webp`（8 張） 與 `art/jieqi/*.webp`（24 張）。
+6. claude.ai 版：發佈的一定是 `src/studydesk.html`（`STANDALONE=false`，雲端資料、雁書、AI 建議都靠它），**不是** `index.html`（網站版，`STANDALONE=true`）。現在的工具是 `publish_files`：先把 src 包成完整文件（前面加 `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" …>`，`</title>` 後加 `claude:search` meta），以 `index.html` 發佈，帶 slug `CtM7ggrWV9W7UAzbftZpbe`、`base_version`（`get_artifact`）、`shared_live: public` 與 `artifact_title: 日課`；mp3 與插圖已在 artifact 上，沒改就不用重傳。舊說明：用 Artifact 工具發佈 `src/studydesk.html`，並帶 `url: https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe`（沿用同一網址），`files` 加上四個 mp3（summer-night、stream、ocean、campfire）、`art/holidays/*.webp`（8 張） 與 `art/jieqi/*.webp`（24 張）。
 7. 提醒使用者：手機把 App 完全關掉再開，就會換到新版。
 
 注意：如果 push 被拒（遠端有別的 session 推過），先 `git pull --rebase`。若衝突在 `index.html`，把遠端的改動合回 `src/studydesk.html` 再重新 build，不要直接覆蓋。
@@ -964,3 +964,21 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 沒做的：開勿擾、擋網站（網頁 App 做不到；可在 iPhone 捷徑裡先「設定專注模式」再「打開 URL #go=pomo」）、分割畫面、實體暫存紙（已有「隨手記」）。
 - 順手修正：設定裡勾選框旁的說明文字很長時，勾選框會被擠扁（`.rmchk input` 加 `flex:none`，提醒列表也一併受惠）。
 - 測試：`tools/tests/focus-read.js`。
+
+## 36ay. iPhone 捷徑說明到處可見；雁書只在 claude.ai 版、由 Claude 依情況回信（2026-12-24，App 2026.12.24.3）
+- **發佈修正**：2026.12.24.1 與 .2 誤把網站版 `index.html` 發佈到 claude.ai artifact（`STANDALONE=true`：讀不到雲端資料、雁書與 AI 建議停用）。已改回發佈 `src/studydesk.html`，第 12 節第 6 步已寫清楚。那段時間在 claude.ai 版記的東西存在該瀏覽器的本機，不會覆蓋雲端資料。
+- **iPhone 一鍵開始**：
+  - 設定 → 番茄鐘下方新增摺疊「iPhone 一鍵開始（捷徑）」（`ishortHTML`）：四個步驟，三個網址（`GO_LINKS`：pomo、med10、pause），各有「複製」（`goCopy`）。網址一律指向網站版（`GO_BASE`；claude.ai 版的網址不能帶 `#go=`），claude.ai 版多一句「捷徑會打開網站版，資料不互通」。
+  - 小建議卡 `ishort`：網站版、iPhone／iPad、累積 5 顆番茄以上；按「看設定步驟」打開設定裡的摺疊。
+  - 功能一覽 `GUIDE_FEAT` 新增「一鍵開始（iPhone 捷徑）」；`guide.html` 新增「iPhone 一鍵開始（捷徑）」一節（`#shortcut`），guide 的 i18n 版本號改成跟 App 一樣。
+- **休息提示**：「想睡也先別趴下…」改成「想睡可以站起來一下，動一動、走幾步，回來會清醒一點。」
+- **雁書只在 claude.ai 版**：
+  - 網站版（`STANDALONE`）的雁書頁只顯示介紹（`ltIntroHTML`）和「打開 claude.ai 版的雁書」；以前的信仍可在信匣讀。
+  - claude.ai 版：`ltSample()` 取得 `claude.use('sample')`（記住結果）；拿不到時（未允許、連不上）不顯示寫信框，顯示「現在連不上 Claude」與「再試一次」（`ltRetry`）。
+  - 回信只由 Claude 寫（`ltAsk` → `ltPrompt`），不再用模板接手。失敗時信留在「在路上」，5 分鐘內不自動重試；打開那封信會看到「雁子這次沒能把回信帶回來」與「再試一次」。
+  - 提示詞（`ltPrompt`）依情況：篇幅依信的長短輕重（輕鬆短信 300–500 字，沉重長信 700–1000 字）；附上近況（`ltCtx`：寫信時間與星期、近 7 晚平均睡眠與自評、近一週專注天數與時數、最近的考試倒數、近一週靜心次數、30 天內上一封信的開頭 120 字），並要求只在相關時自然帶到、不逐條複述；依介面語言用繁中／英文／越南文回信，署名分別是「雁書」／Wild Goose Letters／Thư nhạn；英越文版的求助資訊加上「當地的緊急求助電話」。
+  - 「想換個方式讀這封信」改由 Claude 依新的方向重寫（`ltRemode`），寫的時候顯示「雁子正在用另一種方式重讀你的信…」。網站版不顯示這排按鈕。
+  - AI 回信加 `data-nt`，翻譯引擎不會再動它；標示改成「這封回信由 Claude 書寫。」
+  - 介紹文字一起改：頁面選單說明（`OPTIONAL.letter`）、小建議卡、設定的 claude.ai 版／網站版摺疊、功能一覽、guide.html。
+  - `ltTemplate` 與 `LT_W` 等模板內容目前不再用來回信（今日小語的安心句仍用 `LT_THEMES`、`TC_LT`），之後可以另外清理。
+- 測試：`letter-modes.js`、`letter-sleep.js` 改用假的 `claude.use('sample')`，檢查提示詞（回信方向、篇幅規則、近況、語言、署名）、換方式重寫、網站版只有介紹、連不上時沒有寫信框。

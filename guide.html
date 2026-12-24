@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=3"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=17"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>日課・使用說明</title>
 <meta name="description" content="番茄鐘、計畫地圖、覺察日記與靜心。免下載、免註冊，加到手機主畫面就是 App。">
@@ -48,6 +48,7 @@ li{margin:4px 0}
 a{color:var(--sage)}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 @media (max-width:520px){.feat{grid-template-columns:1fr}h1{font-size:28px}}
+code{overflow-wrap:anywhere;font-size:.9em}
 </style>
 <script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
 </head>
@@ -68,6 +69,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <li><b>今日</b><span>今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒</span></li>
     <li><b>工作上班</b><span>休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談</span></li>
     <li><b>番茄鐘與白噪音</b><span>專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響</span></li>
+    <li><b>一鍵開始（iPhone 捷徑）</b><span>用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方</span></li>
     <li><b>計畫地圖</b><span>大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」</span></li>
     <li><b>目標準備</b><span>考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧</span></li>
     <li><b>靜心與覺察日記</b><span>計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧</span></li>
@@ -75,7 +77,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <li><b>隨手記</b><span>每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開</span></li>
     <li><b>月曆與統計</b><span>看見每天、每週、每月的累積，匯入的行程也在月曆上</span></li>
     <li><b>運動</b><span>瑜珈序列、健身連續模式、跑步配速、每日步數</span></li>
-    <li><b>雁書</b><span>把心事寫成信交給雁子，睡一覺後收到一封為你寫的長信（白天寫的信當晚就到）；可以指定回信方式，讀完也能換一種方式再讀</span></li>
+    <li><b>雁書</b><span>把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用</span></li>
     <li><b>從 Claude 匯入</b><span>把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原</span></li>
     <li><b>四季與外觀</b><span>依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt</span></li>
   </ul>
@@ -131,6 +133,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   </div>
 </section>
 
+<section id="shortcut">
+  <h2>iPhone 一鍵開始（捷徑）</h2>
+  <p>用 iPhone 的「捷徑」做一個按鈕，放在主畫面、小工具、控制中心或動作按鈕，一按就開始計時，不用在日課裡找按鈕。</p>
+  <ol>
+    <li>打開「捷徑」App，按右上角「＋」新增捷徑。</li>
+    <li>加入動作「打開 URL」，貼上下面其中一個網址。</li>
+    <li>幫捷徑取個名字，例如「開始專注」。</li>
+    <li>放到方便按的地方：按分享，選「加入主畫面」；或在主畫面長按，選「編輯」→「加入小工具」→「捷徑」；也可以放進控制中心、動作按鈕，或直接跟 Siri 說捷徑的名字。</li>
+  </ol>
+  <ul>
+    <li>開始番茄鐘（專注）：<code data-nt>https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo</code></li>
+    <li>開始 10 分鐘靜心：<code data-nt>https://chuanchishi-cmyk.github.io/daily-practice/#go=med10</code>（分鐘數可以改，例如 #go=med20）</li>
+    <li>暫停或繼續：<code data-nt>https://chuanchishi-cmyk.github.io/daily-practice/#go=pause</code></li>
+  </ul>
+  <p class="tip"><b>第一次按要點一下畫面：</b>從捷徑打開時，iPhone 不讓網頁直接出聲。點一下畫面，結束時才會響鈴，鎖定畫面的播放、暫停也能用。想同時開勿擾：在捷徑裡先加「設定專注模式」，再加「打開 URL」。</p>
+</section>
+
 <section>
   <h2>三種用法，選一種就好</h2>
   <ul>
@@ -149,11 +168,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
     <li>想讓手機和電腦自動同步：到「設定 → 資料保護與同步」用 Google 帳號登入。資料會存到<b>你自己的</b> Google 雲端硬碟（隱藏的 App 資料夾），日課沒有伺服器，看不到你的紀錄。上方出現「⟳ 點一下續上同步」時，點一下就會接著同步，不用重新登入。</li>
   </ul>
   <h3>claude.ai 版</h3>
-  <p style="margin:0">日課也有放在 claude.ai 上的版本，功能相同，另外有 AI 寫雁書回信與建議、直接加入 Google 日曆。兩個版本的資料不互通，用「下載備份檔」再匯入就能搬過去。<a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">打開 claude.ai 版</a></p>
+  <p style="margin:0">日課也有放在 claude.ai 上的版本，功能相同，另外有雁書（Claude 讀完你的信，依你的情況回信，只在這個版本）、AI 建議、直接加入 Google 日曆。兩個版本的資料不互通，用「下載備份檔」再匯入就能搬過去。<a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">打開 claude.ai 版</a></p>
 </section>
 
 <p style="text-align:center"><a class="cta" href="./">開始使用日課</a></p>
-<footer>日課 Daily Practice・<span class="muted"><!--AUTO-VER-->版本 2026.12.24.2<!--/AUTO-VER--></span>・<a href="privacy.html">隱私權政策</a></footer>
+<footer>日課 Daily Practice・<span class="muted"><!--AUTO-VER-->版本 2026.12.24.3<!--/AUTO-VER--></span>・<a href="privacy.html">隱私權政策</a></footer>
 </div>
 <script>
 (function(){var ua=navigator.userAgent,def=/Android/i.test(ua)?'and':/iPhone|iPad|iPod/.test(ua)?'ios':(/Mobi/.test(ua)?'ios':'pc');

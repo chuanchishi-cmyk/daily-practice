@@ -40,3 +40,18 @@
 =靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響	Đã sửa lỗi chỉ nghe một tiếng phách khi kết thúc thiền: vài giây cuối, bộ hẹn giờ đồng bộ lại đã hủy các tiếng phách đã xếp lịch và chỉ giữ tiếng khánh; nay cả hai tiếng phách và tiếng khánh đều vang đúng giờ
 =昨晚的情況（可複選）	Đêm qua thế nào (chọn nhiều mục)
 =程式精簡：移除不再使用的程式與樣式（約 7 KB），功能不變；英文、越南文補上早上睡眠標籤的說明	Tinh gọn mã: bỏ phần mã và kiểu không còn dùng (khoảng 7 KB), chức năng không đổi; tiếng Anh, tiếng Việt dịch thêm nhãn của thẻ giấc ngủ buổi sáng
+=一鍵開始：iPhone 捷徑打開 #go=pomo 開始番茄鐘、#go=med10 開始 10 分鐘靜心、#go=pause 暫停或繼續，不必在 App 裡找按鈕	Bắt đầu một chạm: phím tắt iPhone mở #go=pomo để bắt đầu pomodoro, #go=med10 để bắt đầu thiền 10 phút, #go=pause để tạm dừng hoặc tiếp tục — không cần tìm nút trong ứng dụng
+=番茄鐘開始了	Đã bắt đầu pomodoro
+=番茄鐘開始了・點一下畫面，結束時才會響鈴	Đã bắt đầu pomodoro · chạm vào màn hình để chuông có thể reo khi kết thúc
+=靜心開始了	Đã bắt đầu thiền
+=靜心開始了・點一下畫面，結束時才會響鈴	Đã bắt đầu thiền · chạm vào màn hình để chuông có thể reo khi kết thúc
+=番茄鐘繼續	Tiếp tục pomodoro
+=番茄鐘繼續・點一下畫面，結束時才會響鈴	Tiếp tục pomodoro · chạm vào màn hình để chuông có thể reo khi kết thúc
+=靜心繼續	Tiếp tục thiền
+=靜心繼續・點一下畫面，結束時才會響鈴	Tiếp tục thiền · chạm vào màn hình để chuông có thể reo khi kết thúc
+=番茄鐘已經在計時	Pomodoro đang chạy rồi
+=靜心正在計時	Thiền đang được tính giờ
+=番茄鐘暫停了	Đã tạm dừng pomodoro
+=靜心暫停了	Đã tạm dừng thiền
+=計時暫停了	Đã tạm dừng bộ hẹn giờ
+=目前沒有暫停中的計時	Hiện không có bộ hẹn giờ nào đang tạm dừng

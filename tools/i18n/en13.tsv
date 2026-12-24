@@ -39,3 +39,18 @@
 =靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響	Fixed hearing only one clapper knock at the end of meditation: in the last few seconds the timer's re-sync cancelled the scheduled knocks and kept only the bell; now both knocks and the bell play on time
 =昨晚的情況（可複選）	How last night went (choose any)
 =程式精簡：移除不再使用的程式與樣式（約 7 KB），功能不變；英文、越南文補上早上睡眠標籤的說明	Code cleanup: unused code and styles removed (about 7 KB) with no change in behaviour; English and Vietnamese now translate the label on the morning sleep tags
+=一鍵開始：iPhone 捷徑打開 #go=pomo 開始番茄鐘、#go=med10 開始 10 分鐘靜心、#go=pause 暫停或繼續，不必在 App 裡找按鈕	One-tap start: an iPhone Shortcut opening #go=pomo starts a pomodoro, #go=med10 starts a 10-minute meditation, #go=pause pauses or resumes — no need to find the button in the app
+=番茄鐘開始了	Pomodoro started
+=番茄鐘開始了・點一下畫面，結束時才會響鈴	Pomodoro started · tap the screen so the bell can ring at the end
+=靜心開始了	Meditation started
+=靜心開始了・點一下畫面，結束時才會響鈴	Meditation started · tap the screen so the bell can ring at the end
+=番茄鐘繼續	Pomodoro resumed
+=番茄鐘繼續・點一下畫面，結束時才會響鈴	Pomodoro resumed · tap the screen so the bell can ring at the end
+=靜心繼續	Meditation resumed
+=靜心繼續・點一下畫面，結束時才會響鈴	Meditation resumed · tap the screen so the bell can ring at the end
+=番茄鐘已經在計時	The pomodoro is already running
+=靜心正在計時	Meditation is already running
+=番茄鐘暫停了	Pomodoro paused
+=靜心暫停了	Meditation paused
+=計時暫停了	Timer paused
+=目前沒有暫停中的計時	No paused timer right now

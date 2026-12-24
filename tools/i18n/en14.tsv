@@ -154,5 +154,9 @@
 ~^改成 (\d+) 分鐘$	Change to $1 min
 ~^番茄鐘改成 (\d+) 分鐘了$	Pomodoro set to $1 minutes
 ~^已套用：專注 (\d+) 分、休息 (\d+) 分$	Applied: $1 min focus, $2 min break
+~^還有 (\d+) 件記下的事沒處理，排進待辦或刪掉。$	$1 noted items still open — move them to your to-do list or delete them.
+~^明天先做：(.+)$	First thing tomorrow: $1
+~^今天 (\S+) 收工了。辛苦了。$	Wrapped up at $1 today. Well done.
+~沒設的話，是睡前收工再往前兩小時（現在是 (\S+)）。	If not set, it’s two hours before your bedtime wind-down (currently $1).
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	min

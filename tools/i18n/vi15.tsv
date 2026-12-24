@@ -154,5 +154,9 @@
 ~^改成 (\d+) 分鐘$	Đổi thành $1 phút
 ~^番茄鐘改成 (\d+) 分鐘了$	Pomodoro đã đổi thành $1 phút
 ~^已套用：專注 (\d+) 分、休息 (\d+) 分$	Đã áp dụng: tập trung $1 phút, nghỉ $2 phút
+~^還有 (\d+) 件記下的事沒處理，排進待辦或刪掉。$	Còn $1 việc đã ghi chưa xử lý, chuyển vào việc cần làm hoặc xóa đi.
+~^明天先做：(.+)$	Ngày mai làm trước: $1
+~^今天 (\S+) 收工了。辛苦了。$	Hôm nay đã khép lại lúc $1. Vất vả rồi.
+~沒設的話，是睡前收工再往前兩小時（現在是 (\S+)）。	Nếu chưa đặt, là hai giờ trước giờ nghỉ tay trước khi ngủ (hiện là $1).
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	phút

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=17"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=18"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -469,6 +469,9 @@ button:has(>.ic){display:inline-flex;align-items:center;justify-content:center;g
 .pausebox{margin:12px 0 0;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--sunk)}
 .resume{margin:10px 0 0;text-align:center;font-size:calc(13px * var(--fs,1))}
 .ltintro ul{margin:8px 0;padding-left:20px}.ltintro li{margin:3px 0}
+.shutl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.shutl li{display:flex;gap:10px;align-items:flex-start}.shutl .grow{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.shutl .grow input{width:100%}
+.shutck{flex:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:2px;color:var(--accent-ink)}.shutl li.on .shutck{background:var(--accent);border-color:var(--accent)}.shutl li.on b,.shutl li.on .shutb{opacity:.7}
+.shutb{display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;box-shadow:none;padding:0;margin:0;color:inherit;text-align:left;font:inherit;cursor:pointer;min-height:auto}.shutb:hover{background:none}
 .ishort{margin:0 0 10px;padding-left:20px}.ishort li{margin:3px 0}
 .goln .grow{display:flex;flex-direction:column;min-width:0}.goln .num{font-size:calc(12px * var(--fs,1));overflow-wrap:anywhere}
 .pphase{margin:6px 0 0;text-align:center;font-size:calc(13px * var(--fs,1))}
@@ -1476,7 +1479,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.24.3'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.24.4'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1670,6 +1673,7 @@ function pomoHTML(){
   </div>
   ${pPaused()?`<div class="pausebox"><label class="f">暫停中・手邊做到哪裡？<input id="pPause" type="text" data-ch="pfield" data-k="pauseNote" value="${esc(P.pauseNote||'')}" placeholder="例：第二節寫到第三段，下一句要補引文"></label><p class="muted" style="margin:4px 0 0">寫一句就好。回來時看這行，就能馬上接上。</p></div>`:''}
   ${P.running&&P.pauseNote?`<p class="resume"><span class="muted">上次停在：</span>${esc(P.pauseNote)}</p>`:P.mode==='work'&&!pPaused()?(n=>n?`<p class="resume"><span class="muted">上次停在：</span>${esc(n.slice(0,80))}</p>`:'')(lastStop(P.sub)):''}
+  ${!P.running&&P.mode!=='work'||!P.running&&!pPaused()?((d=>(d.sessions||[]).length&&!cfg().shutOff&&!((d.shut||{}).done)&&!shutDue()?'<p style="text-align:center;margin:10px 0 0"><button class="ghost sm" data-act="shutOpen">今天到這裡，收尾</button></p>':'')(day(today()))):''}
   <p class="muted kbhint" style="text-align:center;margin:12px 0 0">空白鍵：開始／暫停</p>
   ${parkHTML()}`;
 }
@@ -2145,12 +2149,13 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 //  fix   調整除錯 → 靜默更新，只寫進 CHANGELOG
 //  ANNOUNCE 公告 → 頂部橫幅，有到期日
 // 功能一覽：設定的「使用說明」和 guide.html 共用這一份（tools/build.py 會依它和 CHANGELOG 重寫 guide.html 的功能區）
-const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
+const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 function featSum(t){const i=t.indexOf('：'),body=i>=0&&i<=8?t.slice(i+1):t;const x=body.split(/[，；：（]/)[0];return x.length>24?x.split('、')[0]:x}
 function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANGELOG.filter(c=>c.lv!=='fix'&&c.d>=from&&f.kw.some(k=>c.t.split(/[，：（]/)[0].includes(k))).slice(0,2)}
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-24',lv:'minor',t:'今日收尾：今天有專注紀錄時，到了收尾時間（可在設定調整），今日頁出現三分鐘的收尾清單：清空隨手記、寫下明天的第一步（放進明天的三件事）、關掉視窗、收好桌面、轉換環境，按「今天完成了」收起；番茄鐘下方也能按「今天到這裡，收尾」'},
  {d:'2026-12-24',lv:'minor',t:'iPhone 捷徑說明：設定（番茄鐘下方）、小建議卡、使用說明都加上一鍵開始的步驟；雁書改為只在 claude.ai 版使用，由 Claude 依你的信和最近的作息回信，信的長短輕重決定回信篇幅，換一種方式重讀也由 Claude 重寫；網站版的雁書頁改成介紹；休息提示改成「想睡可以站起來一下」'},
  {d:'2026-12-24',lv:'minor',t:'專注力（大量閱讀）：番茄鐘可選 20＋5、每 3 個長休；可把專注分成兩段（前半只讀、後半查證，中間輕響一聲）；休息時提示看遠方、喝水、伸展；記下停在哪裡，下次同一個標籤會顯示；20 分鐘很穩時建議加到 25 分鐘；今日小語多了專注提醒'},
  {d:'2026-12-24',lv:'minor',t:'一鍵開始：iPhone 捷徑打開 #go=pomo 開始番茄鐘、#go=med10 開始 10 分鐘靜心、#go=pause 暫停或繼續，不必在 App 裡找按鈕'},
@@ -2366,6 +2371,7 @@ function vToday(){
   ${jqHTML()}
   ${todayNotesHTML(clk)}
   ${slpMorningHTML(clk)}
+  ${shutHTML()}
   ${slpDayHTML()}
   ${clk.quiet?'':tipCardHTML()}
   <div class="grid2">
@@ -3230,6 +3236,10 @@ function vPrefs(){
       <p class="muted" style="margin:4px 0 0">一次專心不到半小時、又要大量閱讀時，20＋5 比較不會在後段累到恍神。用了一兩週，結束時還很輕鬆，再慢慢加到 25 分鐘（最好不超過 30）。</p>
       <label class="rmchk" style="margin-top:14px"><input type="checkbox" data-ch="pomoSplit"${c.pomoSplit?' checked':''}><span><b>專注分成兩段</b><span class="muted">前半只往下讀，不懂的先標記；後半再集中查資料、對照。中間輕響一聲。邊讀邊切視窗查，注意力會一直重新找位置。</span></span></label>
     </section>
+  ${fold('shut','今日收尾','每天結束前三分鐘：隨手記、明天的第一步、關視窗、收桌面',`<p style="margin-top:0">今天有專注紀錄時，到了收尾時間，今日頁會出現「今日收尾」；也可以隨時按番茄鐘下方的「今天到這裡，收尾」。</p>
+      <label class="rmchk"><input type="checkbox" data-ch="shutOn"${c.shutOff?'':' checked'}><span><b>顯示今日收尾</b><span class="muted">清空隨手記、寫下明天的第一步，再關掉視窗、收好桌面、轉換環境。</span></span></label>
+      <label class="f" style="margin-top:10px;max-width:220px">收尾時間<input type="time" data-ch="shutAt" value="${esc(c.shutAt||'')}"></label>
+      <p class="muted" style="margin:4px 0 0">沒設的話，是睡前收工再往前兩小時（現在是 ${hm(shutMin())}）。</p>`)}
   ${fold('ishort','iPhone 一鍵開始（捷徑）','不打開日課，從主畫面、小工具或 Siri 一按就開始計時',ishortHTML())}
   ${fold('ctr','計數器',c.counters.length?`${c.counters.length} 個：${esc(c.counters.slice(0,3).map(x=>x.name).join('、'))}${c.counters.length>3?'…':''}`:'還沒有計數器',`
       <div class="list">${c.counters.map((x,i)=>`<div class="li ctrrow"><label class="f ctrname">名稱<input id="cn${i}" type="text" data-ch="ctr" data-i="${i}" data-f="name" value="${esc(x.name)}"></label><label class="f ctrnum">目標<input id="cg${i}" type="number" min="0" data-ch="ctr" data-i="${i}" data-f="goal" value="${x.goal}"></label><label class="f ctrnum">每次<input id="cs${i}" type="number" min="1" data-ch="ctr" data-i="${i}" data-f="step" value="${x.step}"></label><button class="ghost sm" data-act="ctrDel" data-i="${i}" aria-label="刪除">×</button></div>`).join('')}</div>
@@ -3483,6 +3493,8 @@ const C={
   jPick:el=>{if(el.value){jDay=el.value;render()}},
   sub:el=>{const f=el.dataset.f;editCfg(c=>{c.subjects[+el.dataset.i][f]=f==='c'?+el.value:el.value});if(f==='c')render()},
   pomo:el=>{editCfg(c=>{c.pomo[el.dataset.f]=Math.max(1,+el.value||1)});if(!P.running){P.left=null;savP()}},
+  shutOn:el=>{editCfg(c=>{c.shutOff=!el.checked});render()},
+  shutAt:el=>{editCfg(c=>{c.shutAt=el.value||''});render()},
   pomoSplit:el=>{editCfg(c=>{c.pomoSplit=el.checked});try{syncSched()}catch{}render()},
   ctr:el=>{const f=el.dataset.f;editCfg(c=>{c.counters[+el.dataset.i][f]=f==='name'?el.value:Math.max(0,+el.value||0)})},
   import:async el=>{const f=el.files&&el.files[0];if(!f)return;try{const o=JSON.parse(await f.text());const d=o&&o.data;if(!d||typeof d!=='object')throw 0;let n=0;for(const c of COLLS){for(const [id,v] of Object.entries(d[c]||{})){if(v&&typeof v==='object'){if(backend==='db'){S[c][id]=v;try{await base.collection(c).doc(id).set(v)}catch{}}else S[c][id]=v;n++}}}if(backend!=='db'){persistLocal();stampAll()}impMsg=`已匯入 ${n} 筆資料`;}catch{impMsg='檔案無法讀取，請確認是這個工作台匯出的 JSON'}render()},
@@ -5170,7 +5182,7 @@ function tcRand(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.i
 /* @content:tc */
 Object.assign(TC_LT,{"setback": ["不順的日子，先照顧好自己，力氣會慢慢回來。", "今天只要比昨天穩一點，就夠了。"], "change": ["新的環境，給自己多一點時間適應。", "在變動的日子裡，守住一個小習慣，心就有地方停靠。"], "rest": ["累了，就允許自己早點休息。", "今天少做一件事，也沒關係。"], "plateau": ["看不到成果的時候，可能只是還在高原期。", "今天只練最弱的那一塊就好。"]});
 // 專注小語：排休息不排專注、讀與查分開、高喚醒休息、停損點
-const TC_FOC=['坐下、翻開，就按下計時；讓計時器決定什麼時候停。','在累垮之前停下來，下一輪才接得上。','讀的時候只往下讀，不懂的先做記號，查資料留到後面一起查。','每切換一次視窗，腦子就要重新找一次位置；能並排就並排，用眼睛代替滑鼠。','讀完一小段，寫下三五個字的重點，腦子就不會跟著睡著。','突然想起別的事，寫在旁邊，三秒鐘，再回來。','停下來時寫一句「下次從這裡開始」，心就能放下這件事。','休息時看看遠方、喝口水、伸伸腰；滑手機不是休息。','讀到想睡，就站起來讀一會兒。','三輪番茄算一組，做完就離開書桌，休息久一點。','時間到時如果還很輕鬆，下週再加五分鐘。'];
+const TC_FOC=['坐下、翻開，就按下計時；讓計時器決定什麼時候停。','在累垮之前停下來，下一輪才接得上。','讀的時候只往下讀，不懂的先做記號，查資料留到後面一起查。','每切換一次視窗，腦子就要重新找一次位置；能並排就並排，用眼睛代替滑鼠。','讀完一小段，寫下三五個字的重點，腦子就不會跟著睡著。','突然想起別的事，寫在旁邊，三秒鐘，再回來。','停下來時寫一句「下次從這裡開始」，心就能放下這件事。','休息時看看遠方、喝口水、伸伸腰；滑手機不是休息。','讀到想睡，就站起來讀一會兒。','三輪番茄算一組，做完就離開書桌，休息久一點。','時間到時如果還很輕鬆，下週再加五分鐘。','收工時說一聲「今天完成了」，腦子才肯真的下班。','把明天的第一步寫下來，今晚就不用一直惦記。'];
 const TC_WIS=["萬事起頭難，撐過開頭那一段，事情會慢慢站穩。", "把一件難事拆成十件小事，今天先做第一件。", "先承擔，再找改變的方法；只要求別人改，力氣會漏掉。", "跌一跤也有好處：哪裡要調整，看得清清楚楚。", "一次沒做成，退回來重新準備，換個方式再試。", "不順的時候，先照顧好自己，耐心等力量長出來。", "不怕犯小錯，怕的是一直不敢開始。", "很多時候不是做不好，而是想太多。", "節制不是少了什麼，而是讓心有地方安定。", "學東西像染布，要反覆浸過，顏色才會留下來。", "心裡有真實在乎的事，日子就有方向。", "退一步，從旁人的角度看，事情常常沒那麼糾結。", "不必每件事都圓滿，留一點未完成，明天才有想做的事。", "走得再遠，也記得回家的路。", "每個行動，都是在為想成為的自己投一票。", "錯過一次沒關係，別連續錯過兩次。", "把好習慣的提示放在看得見的地方。", "看不到成果的時候，可能只是還在高原期。", "與其重讀，不如闔上書考考自己。", "用講給外行人聽的方式說一遍，就知道哪裡還不懂。", "直擊最弱的那一環，進步最快。", "看得出差距，就是潛力的開始。", "把失敗的代價變小，嘗試就容易了。", "輕鬆自在，有時是停滯的訊號。", "照顧心，也值得每天十分鐘。", "擠不出十分鐘的日子，兩分鐘也好。", "能啟動的焦慮，也能慢慢關掉。", "接納、悲憫、真實，像一件披風陪你出門。"];
 TC_CALM.push(...["心跑掉了，再憶念一次正在看的對象，回來就好。", "吃七八分飽再坐，心比較清明。", "走路、做事、說話時，知道自己在做什麼，也是練習。", "鑽木取火，還沒熱就不停手；練習也是。"]);
 /* @end:tc */
@@ -5863,6 +5875,29 @@ function slpExpHTML(){const e=slpExp();
     <div class="opts">${SLP_EXP.slice().sort((a,b)=>(b.k===r.k)-(a.k===r.k)).map(x=>`<button class="opt" data-act="slpExpGo" data-k="${x.k}">${esc(x.n)}${x.k===r.k?'（建議）':''}<small>${esc(x.d)}</small></button>`).join('')}</div>
     <p class="muted" style="margin:8px 0 0;font-size:calc(12px * var(--fs,1))">選好後，日課會在適合的時間提醒你；兩週後，用你自己的睡眠紀錄看看有沒有變化。</p></section>`}
 function slpExpLineHTML(when){const e=slpExp();if(!e||e.done||e.when!==when)return '';return `<p class="slpexp"><b>小實驗・第 ${e.day} 天</b>${esc(e.tip())}</p>`}
+/* 今日收尾（3 分鐘）：一天的讀書／工作結束、離開書桌前。把現有的隨手記、明天的三件事接起來，再加上關視窗、收桌面、換環境
+   出現時機：今天有專注紀錄，且到了收尾時間（設定；沒設就是睡前收工卡再往前兩小時）；或按番茄鐘下方「今天到這裡」。完成或「今天不用」後收起 */
+let SHUT_OPEN=false;
+const SHUT_ITEMS=[['win','關掉讀書用的分頁、檔案，解除勿擾'],['desk','書和講義收起來，桌面清空'],['env','關掉白光檯燈、換件衣服，轉換一下環境']];
+function shutMin(){const v=cfg().shutAt;const m=hm2m(v);return m!=null?m:((ltWind()-120)%1440+1440)%1440}
+function shutDue(){if(cfg().shutOff)return false;const k=today(),d=day(k),x=d.shut||{};if(x.done||x.skip)return false;if(SHUT_OPEN)return true;
+  if(!(d.sessions||[]).length)return false;const m=nowMin(),sm=shutMin(),tb=toBed();return m>=sm&&tb>60}
+function shutOpenItems(){return qnItems().filter(x=>x.src==='park'&&!x.done)}
+function shutHTML(){const k=today(),x=day(k).shut||{};
+  if(x.done)return `<p class="slpdone shutdone">今天 ${esc(x.done)} 收工了。辛苦了。</p>`;
+  if(!shutDue())return '';
+  const tk=addDays(k,1),t3=((((day(tk).j||{}).top3)||[]).filter(y=>y&&y.t)),open=shutOpenItems(),c=x.c||{},last=lastStop(P.sub);
+  const row=(on,body)=>`<li class="${on?'on':''}"><span class="shutck" aria-hidden="true">${on?'✓':''}</span><div class="grow">${body}</div></li>`;
+  return `<section class="card shut" style="margin-bottom:14px" aria-label="今日收尾"><h2>今日收尾 <span class="muted">離開書桌前，花三分鐘讓腦子也下班</span></h2>
+  <ol class="shutl">
+    ${row(!open.length,open.length?`<b>清空隨手記</b><span class="muted">還有 ${open.length} 件記下的事沒處理，排進待辦或刪掉。</span><button class="sm" data-act="shutQn">整理隨手記</button>`:'<b>隨手記清空了</b>')}
+    ${row(!!t3.length,t3.length?`<b>明天的第一步</b><span class="muted">明天先做：${esc(t3[0].t)}</span>`:`<b>寫下明天的第一步</b><span class="muted">坐下來第一個具體動作，例如「打開某個檔案第 15 頁，核對數據」。會放進明天的三件事。</span><input type="text" id="shutT3" data-in="top3" data-k="${tk}" data-i="0" placeholder="${esc(last?'例：'+last.slice(0,30):'例：打開第三章，從第二節開始讀')}">`)}
+    ${SHUT_ITEMS.map(([id,n])=>`<li class="${c[id]?'on':''}"><button class="shutb" data-act="shutTick" data-v="${id}" role="checkbox" aria-checked="${!!c[id]}"><span class="shutck" aria-hidden="true">${c[id]?'✓':''}</span><b>${n}</b></button></li>`).join('')}
+  </ol>
+  <div class="row sb" style="margin-top:10px"><button class="ghost sm" data-act="shutSkip">今天不用</button><button class="pri" data-act="shutDone">今天完成了</button></div></section>`}
+// 有計時器在跑、剛好到收尾時間：提醒一次
+function shutTick(){if(cfg().shutOff)return;const k=today(),x=day(k).shut||{};if(x.done||x.skip||!(day(k).sessions||[]).length)return;const m=nowMin(),sm=shutMin();
+  if(m>=sm&&m<sm+2&&lsGet('sd-shutnudge','')!==k){lsSet('sd-shutnudge',k);toast('到收尾時間了：做完這一輪，花三分鐘收工。');if(kaRunning())notify('今日收尾','做完這一輪，花三分鐘收工。');softRender()}}
 // 今日頁：早上（起床到中午）、午後（13:00–14:30）的實驗提醒；睡前一小時的收工卡
 function slpDayHTML(){const m=nowMin(),wk=slpWake(),tb=toBed(),e=slpExp(),act=e&&!e.done;let h='';
   if(act&&e.when==='am'&&m>=wk-30&&m<12*60&&day(today()).slp)h+=`<section class="card slpwind" style="margin-bottom:14px">${slpExpLineHTML('am')}</section>`;
@@ -5874,12 +5909,18 @@ function slpDayHTML(){const m=nowMin(),wk=slpWake(),tb=toBed(),e=slpExp(),act=e&
       <div class="opts">${items.map(([k,n,on])=>`<button class="opt sm" data-act="slpWind" data-v="${k}" aria-pressed="${!!on}">${n}</button>`).join('')}</div></section>`}
   return h}
 // 有計時器在跑、剛好到睡前一小時：提醒一次（畫面不在前景時也發通知）
-function slpTick(){const tb=toBed(),nk=slpNightKey();if(tb<=60&&tb>=58&&lsGet('sd-slpnudge','')!==nk&&kaRunning()){lsSet('sd-slpnudge',nk);toast(`再一小時就是你預定的睡覺時間（${hm(slpBed())}），可以開始收工了。`);notify('準備收工',`再一小時就是你預定的睡覺時間（${hm(slpBed())}）。`)}
+function slpTick(){try{shutTick()}catch{}
+  const tb=toBed(),nk=slpNightKey();if(tb<=60&&tb>=58&&lsGet('sd-slpnudge','')!==nk&&kaRunning()){lsSet('sd-slpnudge',nk);toast(`再一小時就是你預定的睡覺時間（${hm(slpBed())}），可以開始收工了。`);notify('準備收工',`再一小時就是你預定的睡覺時間（${hm(slpBed())}）。`)}
   const on=!!slpModeState();if(on!==document.body.classList.contains('sleepmode'))softRender()}
 Object.assign(A,{
   slpModeOff:()=>{lsSet('sd-slpoff',slpNightKey());render()},
   slpScan:()=>{MT.method='身體放鬆掃描';savMT();location.hash='#mind'},
   slpTag:el=>{const v=el.dataset.v;editDay(today(),d=>{const t=d.slpT||[];d.slpT=t.includes(v)?t.filter(x=>x!==v):t.concat([v])});el.setAttribute('aria-pressed',(day(today()).slpT||[]).includes(v))},
+  shutTick:el=>{const v=el.dataset.v;editDay(today(),d=>{d.shut=Object.assign({},d.shut||{});d.shut.c=Object.assign({},d.shut.c||{});d.shut.c[v]=!d.shut.c[v]});render()},
+  shutQn:()=>{qnOpen()},
+  shutOpen:()=>{SHUT_OPEN=true;render();setTimeout(()=>{const e=document.querySelector('.shut');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)},
+  shutSkip:()=>{SHUT_OPEN=false;editDay(today(),d=>{d.shut=Object.assign({},d.shut||{},{skip:true})});render()},
+  shutDone:()=>{SHUT_OPEN=false;const n=new Date();editDay(today(),d=>{d.shut=Object.assign({},d.shut||{},{done:pad(n.getHours())+':'+pad(n.getMinutes())})});toast('今天完成了。辛苦了，好好休息。');render()},
   slpWind:el=>{const v=el.dataset.v,nk=slpNightKey();editDay(nk,d=>{d.wind=Object.assign({},d.wind||{});d.wind[v]=!d.wind[v]});if(v==='t3'&&!(day(nk).wind||{}).t3)return render();el.setAttribute('aria-pressed',!!(day(nk).wind||{})[v])},
   slpExpGo:el=>{editCfg(c=>{c.slpExp={k:el.dataset.k,start:today()}});toast('好，這兩週就試試看。');render()},
   slpExpStop:()=>{editCfg(c=>{delete c.slpExp});render()},

@@ -163,6 +163,10 @@ p(r'這兩週做完了 (\d+) 顆 (\d+) 分鐘的番茄。如果時間到時還�
 p(r'^改成 (\d+) 分鐘$','Change to $1 min','Đổi thành $1 phút')
 p(r'^番茄鐘改成 (\d+) 分鐘了$','Pomodoro set to $1 minutes','Pomodoro đã đổi thành $1 phút')
 p(r'^已套用：專注 (\d+) 分、休息 (\d+) 分$','Applied: $1 min focus, $2 min break','Đã áp dụng: tập trung $1 phút, nghỉ $2 phút')
+p(r'^還有 (\d+) 件記下的事沒處理，排進待辦或刪掉。$','$1 noted items still open — move them to your to-do list or delete them.','Còn $1 việc đã ghi chưa xử lý, chuyển vào việc cần làm hoặc xóa đi.')
+p(r'^明天先做：(.+)$','First thing tomorrow: $1','Ngày mai làm trước: $1')
+p(r'^今天 (\S+) 收工了。辛苦了。$','Wrapped up at $1 today. Well done.','Hôm nay đã khép lại lúc $1. Vất vả rồi.')
+p(r'沒設的話，是睡前收工再往前兩小時（現在是 (\S+)）。','If not set, it’s two hours before your bedtime wind-down (currently $1).','Nếu chưa đặt, là hai giờ trước giờ nghỉ tay trước khi ngủ (hiện là $1).')
 # generic tail (keep last); plain units like 分鐘 live in the dictionary so longer keys win
 p(r'([A-Za-z%)”À-ỹ])、','$1, ','$1, ')
 for lang,fn,i in [('en','en14.tsv',1),('vi','vi15.tsv',2)]:

@@ -149,5 +149,10 @@
 ~明天 (\S+) 起床後，回信會送到這裡，今日頁也會提醒你。今晚就把心事交給雁子，安心休息吧。	Your reply will arrive here after you wake at $1 tomorrow, and the Today page will remind you. Hand your worries to the geese tonight and rest easy.
 ~明天 (\S+) 起床後，回信會送到這裡。今晚就把心事交給雁子，安心休息吧。	Your reply will arrive here after you wake at $1 tomorrow. Hand your worries to the geese tonight and rest easy.
 ~^(\d+) 封信正由雁子帶往遠方$	$1 letters are being carried far away by the geese
+~^(\d+) 分鐘的番茄已經很穩了$	$1-minute pomodoros are steady now
+~這兩週做完了 (\d+) 顆 (\d+) 分鐘的番茄。如果時間到時還很輕鬆，可以試試 (\d+) 分鐘；一次最好不超過 30 分鐘。	You finished $1 $2-minute pomodoros in the past two weeks. If it still feels easy when time’s up, try $3 minutes; ideally no more than 30 at a time.
+~^改成 (\d+) 分鐘$	Change to $1 min
+~^番茄鐘改成 (\d+) 分鐘了$	Pomodoro set to $1 minutes
+~^已套用：專注 (\d+) 分、休息 (\d+) 分$	Applied: $1 min focus, $2 min break
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	min

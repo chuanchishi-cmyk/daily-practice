@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=15"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=16"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -468,6 +468,8 @@ button:has(>.ic){display:inline-flex;align-items:center;justify-content:center;g
 .opt[data-v="?"][aria-pressed="true"]{color:var(--surface)}
 .pausebox{margin:12px 0 0;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--sunk)}
 .resume{margin:10px 0 0;text-align:center;font-size:calc(13px * var(--fs,1))}
+.pphase{margin:6px 0 0;text-align:center;font-size:calc(13px * var(--fs,1))}
+.pompre{gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .park{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .nt.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nt{white-space:pre-wrap;overflow-wrap:anywhere}.ntmore{margin-left:4px;font-size:calc(12px * var(--fs,1))}
@@ -743,7 +745,7 @@ main .grid2+.setgrp{margin-top:26px}
 .rmrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .rmrow.off{opacity:.65}
 .rmchk{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:200px;cursor:pointer}
-.rmchk input{margin-top:3px}
+.rmchk input{margin-top:3px;flex:none}
 .rmchk>span{display:flex;flex-direction:column}
 .rmchk .muted{font-size:calc(12px * var(--fs,1))}
 .rmctl{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px;align-items:center;flex:1 1 260px;min-width:0}
@@ -1471,7 +1473,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.24.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.24.2'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1626,6 +1628,12 @@ if(P.cday!==today()){P.cycles=0;P.cday=today()}
 const savP=()=>lsSet('sd-pomo',P);
 function modeSec(m){const p=cfg().pomo;return Math.round((m==='work'?p.work:m==='short'?p.short:p.long)*60)}
 function pLeft(){return P.running?Math.max(0,(P.endAt-Date.now())/1000):(P.left??modeSec(P.mode))}
+const POMO_PRE=[[25,5,15,4,'25＋5・每 4 個長休'],[20,5,15,3,'20＋5・每 3 個長休']];
+// 專注分兩段（大量閱讀用）：前半純讀、後半查證
+const pSplitOn=()=>!!cfg().pomoSplit&&P.mode==='work';
+function pPhaseTxt(){return pLeft()>modeSec('work')/2?'前半・只往下讀，不懂的先標「？」':'後半・集中查剛才標記的地方'}
+// 同一個標籤上次記下的「停在哪裡」（兩週內）
+function lastStop(sub){for(let i=0;i<14;i++){const ss=day(addDays(today(),-i)).sessions||[];for(let j=ss.length-1;j>=0;j--){const x=ss[j];if(x.sub===sub&&x.note)return x.note}}return ''}
 function pomoHTML(){
   {const tg=allTags();if(tg.length&&!tg.some(t=>t.id===P.sub)){P.sub=tg[0].id;P.proj=tg[0].proj||'';savP()}}
   const c=cfg(),every=c.pomo.every,done=P.cycles%every;
@@ -1634,6 +1642,7 @@ function pomoHTML(){
   </div><span class="muted">今天已完成 ${(day(today()).sessions||[]).length} 個</span></div>
   <div class="clock" id="pomoTime">--:--</div>
   <div class="pbar"><i id="pomoBar"></i></div>
+  ${pSplitOn()?`<p class="pphase muted" id="pomoPh">${pPhaseTxt()}</p>`:''}
   <div class="cycles">${Array.from({length:every},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('')}<span>每 ${every} 個番茄長休一次</span></div>
   <div class="ctrl">
     <button class="pri" data-act="ptoggle" id="pToggle" aria-label="${P.running?'暫停':'開始'}">${playLbl(P.running,'開始')}</button>
@@ -1650,7 +1659,7 @@ function pomoHTML(){
     ${P.proj&&isOn('plan')?`<label class="f wide">階段<select id="pPhase" data-ch="pfield" data-k="phase">${phaseOptions(P.proj,P.phase)}</select></label>`:''}
   </div>
   ${pPaused()?`<div class="pausebox"><label class="f">暫停中・手邊做到哪裡？<input id="pPause" type="text" data-ch="pfield" data-k="pauseNote" value="${esc(P.pauseNote||'')}" placeholder="例：第二節寫到第三段，下一句要補引文"></label><p class="muted" style="margin:4px 0 0">寫一句就好。回來時看這行，就能馬上接上。</p></div>`:''}
-  ${P.running&&P.pauseNote?`<p class="resume"><span class="muted">上次停在：</span>${esc(P.pauseNote)}</p>`:''}
+  ${P.running&&P.pauseNote?`<p class="resume"><span class="muted">上次停在：</span>${esc(P.pauseNote)}</p>`:P.mode==='work'&&!pPaused()?(n=>n?`<p class="resume"><span class="muted">上次停在：</span>${esc(n.slice(0,80))}</p>`:'')(lastStop(P.sub)):''}
   <p class="muted kbhint" style="text-align:center;margin:12px 0 0">空白鍵：開始／暫停</p>
   ${parkHTML()}`;
 }
@@ -1787,6 +1796,7 @@ function tick(force){
   const me=$('#mTime');if(me){me.textContent=mmss(mLeft());me.classList.toggle('run',MT.running)}
   const pl=pLeft(),tot=modeSec(P.mode);
   const el=$('#pomoTime');
+  {const ph=$('#pomoPh');if(ph)ph.textContent=pPhaseTxt()}
   if(el){el.textContent=mmss(pl);el.classList.toggle('run',P.running&&P.mode==='work');const b=$('#pomoBar');if(b)b.style.width=(100*(1-pl/tot))+'%'}
   const mini=$('#miniClock');
   if(mini){const on=P.running||T.running||MT.running;mini.classList.toggle('on',on&&R!=='today');mini.textContent=P.running?`${P.mode==='work'?'專注':'休息'} ${mmss(pl)}`:T.running?`測驗 ${mmss(tLeft())}`:MT.running?`靜心 ${mmss(mLeft())}`:''}
@@ -1863,8 +1873,9 @@ function syncSched(){
   if(MT.running){const pre=MT.min*60>MZ_END_WF+8&&MT.endAt-MZ_END_WF*1000>Date.now()+300,xm=SCH.m,keep=xm&&xm.seq&&Math.abs(xm.endAt+xm.seq*1000-MT.endAt)<1500;
     // 結束序列已排好、引磬時間仍對得上：最後幾秒不要重排（否則會把拍板取消，只剩引磬）
     want.m=keep?{end:xm.endAt,fn:mEndSeq}:pre?{end:MT.endAt-MZ_END_WF*1000,fn:mEndSeq}:{end:MT.endAt,fn:()=>yinqing(1,0)}}
+  if(P.running&&pSplitOn()){const mid=P.endAt-modeSec('work')*500;if(mid>Date.now()+200)want.ph={end:mid,fn:warnTone}}
   if(T.running&&xwarnOn()){const tot=tSegSec();[300,60].forEach(th=>{if(tot>th+5&&T.endAt-th*1000>Date.now()+200)want['w'+th]={end:T.endAt-th*1000,fn:warnTone}})}
-  ['p','t','m','w300','w60'].forEach(k=>{const w=want[k],x=SCH[k];if(!w){if(x&&!(AC&&AC.currentTime>=x.at+(x.seq||0)-.3))cancelSched(k);return}
+  ['p','t','m','w300','w60','ph'].forEach(k=>{const w=want[k],x=SCH[k];if(!w){if(x&&!(AC&&AC.currentTime>=x.at+(x.seq||0)-.3))cancelSched(k);return}
     if(AC&&(!x||Math.abs(x.endAt-w.end)>1500)){schedule(k,(w.end-Date.now())/1000,w.fn);if(w.fn===mEndSeq&&SCH[k])SCH[k].seq=MZ_END_WF}});
   const any=kaRunning();
   // paused: keep the lock-screen controls for a few minutes so the timer can be resumed from there
@@ -1908,6 +1919,7 @@ function drawRecord(){
       <div class="opts" style="margin-top:6px">${['被打斷','提早完成','太累了','卡住了','時間到了要出門'].map(t=>`<button class="opt sm" data-act="recWhy" data-v="${t}">${t}</button>`).join('')}</div>
       <p class="muted" style="margin:4px 0 0">記下原因，累積幾次就能看出自己常在哪裡中斷，下次提早準備。</p></div>`:''}
     <label class="f">筆記（卡在哪、下次從哪開始）<textarea id="rNote" rows="2" placeholder="${PH('例：第三章第二節寫到一半，下次先補完那段引文','例：簡報做到第 5 頁，下次先補上數據')}">${esc(r.note)}</textarea></label>
+    <p class="muted" style="margin:-4px 0 0;font-size:calc(12px * var(--fs,1))">寫一句停在哪裡，心就能先放下；下次開始同一個標籤時，會顯示在番茄鐘下方。</p>
     <div class="row sb"><button class="ghost" data-act="recCancel">不記錄</button><button class="pri" data-act="recSave">儲存</button></div>
   </div></div>`;
   setTimeout(()=>{const f=$('#rOut');if(f&&!r.manual)f.focus();else{const t=$('#rTask');t&&t.focus()}},30);
@@ -2129,6 +2141,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-24',lv:'minor',t:'專注力（大量閱讀）：番茄鐘可選 20＋5、每 3 個長休；可把專注分成兩段（前半只讀、後半查證，中間輕響一聲）；休息時提示看遠方、喝水、伸展；記下停在哪裡，下次同一個標籤會顯示；20 分鐘很穩時建議加到 25 分鐘；今日小語多了專注提醒'},
  {d:'2026-12-24',lv:'minor',t:'一鍵開始：iPhone 捷徑打開 #go=pomo 開始番茄鐘、#go=med10 開始 10 分鐘靜心、#go=pause 暫停或繼續，不必在 App 裡找按鈕'},
  {d:'2026-12-17',lv:'fix',t:'程式精簡：移除不再使用的程式與樣式（約 7 KB），功能不變；英文、越南文補上早上睡眠標籤的說明'},
  {d:'2026-12-12',lv:'fix',t:'靜心結束只聽到一聲拍板的問題已修正：最後幾秒計時器重新對時時，會把已排好的拍板取消、只留引磬；現在兩聲拍板和引磬都會照原本的時間響'},
@@ -2287,6 +2300,10 @@ function tipsState(){const v=lsGet('sd-tips',null);return v&&typeof v==='object'
 const tipsSave=v=>lsSet('sd-tips',v);
 function firstUse(){let f=lsGet('sd-first','');if(!f&&backend==='loading')return today();if(!f){const ks=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort();f=ks[0]&&ks[0]<today()?ks[0]:today();lsSet('sd-first',f)}return f}
 function recentDays(n,fn){let c=0;for(let i=0;i<n;i++)if(fn(day(addDays(today(),-i))))c++;return c}
+// 耐力校準：兩週內至少 7 天、12 顆完整的番茄，很少提前結束 → 建議加 5 分鐘（上限 30）
+function pomoSpan(){const w=+cfg().pomo.work,nx=Math.min(30,w+5);if(w<15||w>=30)return {ok:false};let n=0,early=0;const ds=new Set();
+  for(let i=0;i<14;i++){const k=addDays(today(),-i);(day(k).sessions||[]).forEach(s=>{if(Math.abs(+s.min-w)<=1){n++;ds.add(k)}else if(+s.min<w-1&&s.why)early++})}
+  return {id:'span-'+nx,ok:n>=12&&ds.size>=7&&early<=1,t:`${w} 分鐘的番茄已經很穩了`,b:`這兩週做完了 ${n} 顆 ${w} 分鐘的番茄。如果時間到時還很輕鬆，可以試試 ${nx} 分鐘；一次最好不超過 30 分鐘。`,btn:`改成 ${nx} 分鐘`}}
 function tipList(){const hid=cfg().hidden||[],ss7=Array.from({length:7},(_,i)=>(day(addDays(today(),-i)).sessions||[]).length).reduce((a,b)=>a+b,0),allSs=Object.values(S.days).reduce((a,d)=>a+(d.sessions||[]).length,0),age=diffDays(firstUse(),today());
   return [
    {id:'mind',ok:!isOn('mind')&&ss7>=4,t:`這週已經專注 ${ss7} 個番茄了`,b:'休息時靜心 3 分鐘，讓頭腦真正放鬆，下一顆番茄更好進入狀態。',btn:'打開靜心',page:'mind'},
@@ -2302,7 +2319,8 @@ function tipList(){const hid=cfg().hidden||[],ss7=Array.from({length:7},(_,i)=>(
    {id:'scene',ok:isOn('exam')&&!cfg().exScene,t:'目標準備不只用在考試',b:'比賽、演出、發表也能用，選好情境後，用語、每日提醒和計時項目會一起換。',btn:'去選情境',go:'exam'},
    {id:'env',ok:age>=3&&allSs>=3,t:'讓開始變得容易一點',b:'前一晚把明天要讀的書翻到那一頁、放在桌上；專注時把手機放到另一個房間。想做的事看得見，會分心的東西拿不到，開始就容易得多。',btn:'知道了'},
    {id:'hbset',ok:Object.values(S.pages||{}).some(p=>(p.blocks||[]).some(b=>b.type==='habit'&&!b.when&&!b.after&&Object.keys(b.days||{}).length>=3)),t:'替習慣寫一句「什麼時候做」',b:'「刷完牙之後，我會讀一頁書」比「我要多讀書」更容易做到。也可以設一個兩分鐘版本，累的時候做它就算數。',btn:'去設定',go:'habit'},
-   {id:'nav',ok:age>=7&&hid.length>0&&!(cfg().navOrder||[]).length,t:'選單可以照你的習慣調整',b:'在「設定 → 要顯示哪些頁面」打開其他頁面，或調整選單順序。',btn:'去設定',go:'pages'}].filter(x=>x.ok)}
+   {id:'nav',ok:age>=7&&hid.length>0&&!(cfg().navOrder||[]).length,t:'選單可以照你的習慣調整',b:'在「設定 → 要顯示哪些頁面」打開其他頁面，或調整選單順序。',btn:'去設定',go:'pages'},pomoSpan()
+].filter(x=>x.ok)}
 /* 回顧卡：第 7 天「日課開始認識你」、每月初「這個月的你」 */
 function focusStats(keys){let mins=0,n=0,days=0;const per={};keys.forEach(k=>{const ss=day(k).sessions||[];if(ss.length)days++;ss.forEach(x=>{mins+=+x.min||0;n++;const h=new Date(x.t).getHours();const p=h<5?'深夜':h<11?'上午':h<14?'中午':h<18?'下午':h<22?'晚上':'深夜';per[p]=(per[p]||0)+(+x.min||0)})});
   const top=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];let t=0,d=0;keys.forEach(k=>{const tp=(((day(k).j||{}).top3)||[]).filter(x=>x&&x.t);t+=tp.length;d+=tp.filter(x=>x.done).length});
@@ -2339,7 +2357,7 @@ function vToday(){
   ${slpDayHTML()}
   ${clk.quiet?'':tipCardHTML()}
   <div class="grid2">
-    <section class="card pomo" aria-label="番茄鐘">${pomoHTML()}${isOn('work')?breakTipHTML():''}</section>
+    <section class="card pomo" aria-label="番茄鐘">${pomoHTML()}${breakTipHTML()}</section>
     <div class="stack">
       <section class="card"><h2>今天最重要的三件事${((day(k).j||{}).top3||[]).some(x=>x&&x.pre&&x.t)?'<span class="t3pre">昨晚排好的</span>':''} ${XL('寫今天的覺察日記','journal')}</h2>${clk.isEve?'':carryHTML(addDays(k,-1),k,'昨天還有 N 件沒完成，要怎麼安排？')}${top3HTML(k)}</section>
       ${clk.isEve?`<section class="card"><h2>明天最重要的三件事 <span class="muted">睡前先排好，明天一早就能開始</span></h2>${tomorrowHTML()}</section>`:''}
@@ -3196,6 +3214,9 @@ function vPrefs(){
       <div style="margin-top:10px"><button data-act="subAdd">新增標籤</button></div>`)}
   <section class="card" style="margin-bottom:12px"><h2>番茄鐘（分鐘）${c._pomoAuto?' <span class="pill good">依你的節奏</span>':''}</h2>${c._pomoAuto?'<p class="muted" style="margin-top:0">依「我的節奏」的結果預設；改了任一欄，就以你的設定為準。</p>':''}
       <div class="row">${[['work','專注'],['short','短休'],['long','長休'],['every','每幾個番茄長休一次']].map(([k,n])=>`<label class="f">${n}<input id="po${k}" type="number" min="1" max="180" data-ch="pomo" data-f="${k}" value="${c.pomo[k]}"></label>`).join('')}</div>
+      <div class="row pompre"><span class="muted">常用</span>${POMO_PRE.map(([w,sh,l,e,n])=>`<button class="sm" data-act="pomoPre" data-v="${w},${sh},${l},${e}" aria-pressed="${c.pomo.work===w&&c.pomo.short===sh&&c.pomo.long===l&&c.pomo.every===e}">${n}</button>`).join('')}</div>
+      <p class="muted" style="margin:4px 0 0">一次專心不到半小時、又要大量閱讀時，20＋5 比較不會在後段累到恍神。用了一兩週，結束時還很輕鬆，再慢慢加到 25 分鐘（最好不超過 30）。</p>
+      <label class="rmchk" style="margin-top:14px"><input type="checkbox" data-ch="pomoSplit"${c.pomoSplit?' checked':''}><span><b>專注分成兩段</b><span class="muted">前半只往下讀，不懂的先標記；後半再集中查資料、對照。中間輕響一聲。邊讀邊切視窗查，注意力會一直重新找位置。</span></span></label>
     </section>
   ${fold('ctr','計數器',c.counters.length?`${c.counters.length} 個：${esc(c.counters.slice(0,3).map(x=>x.name).join('、'))}${c.counters.length>3?'…':''}`:'還沒有計數器',`
       <div class="list">${c.counters.map((x,i)=>`<div class="li ctrrow"><label class="f ctrname">名稱<input id="cn${i}" type="text" data-ch="ctr" data-i="${i}" data-f="name" value="${esc(x.name)}"></label><label class="f ctrnum">目標<input id="cg${i}" type="number" min="0" data-ch="ctr" data-i="${i}" data-f="goal" value="${x.goal}"></label><label class="f ctrnum">每次<input id="cs${i}" type="number" min="1" data-ch="ctr" data-i="${i}" data-f="step" value="${x.step}"></label><button class="ghost sm" data-act="ctrDel" data-i="${i}" aria-label="刪除">×</button></div>`).join('')}</div>
@@ -3335,7 +3356,9 @@ const A={
   exIcs:async el=>{const e=(cfg().exams||[])[+el.dataset.i];if(!e||!e.date)return;const evs=goalIcs(e);if(!evs.length)return toast('日期已經過了');if(await saveFile((e.name||'目標')+'倒數提醒.ics',icsFile(evs),'text/calendar','rike-goal.ics')){lsSet('sd-goalics',true);toast('已下載，打開後選「全部加入」')}},
   purApply:()=>{if(!applyPurpose())return toast('至少選一個');closeModal();toast('已依用途調整頁面');render()},
   tipNo:el=>{const st=tipsState();st.done[el.dataset.id]='no';st.cur=null;st.quiet=today();tipsSave(st);render()},
+  pomoPre:el=>{const [w,sh,l,e]=el.dataset.v.split(',').map(Number);editCfg(c=>{c.pomo={work:w,short:sh,long:l,every:e}});if(!P.running){P.left=null;savP()}toast('已套用：專注 '+w+' 分、休息 '+sh+' 分');render()},
   tipGo:el=>{const id=el.dataset.id,st=tipsState();st.done[id]='yes';st.cur=null;st.quiet=today();tipsSave(st);
+    if(id.startsWith('span-')){const w=+id.slice(5);editCfg(c=>{c.pomo.work=w});if(!P.running){P.left=null;savP()}toast('番茄鐘改成 '+w+' 分鐘了');render();return}
     if(id.startsWith('cal-')){rhApply();return}
     if(id.startsWith('rep-')){rhReportApply();return}
     if(id==='n-qn'){render();qnOpen();return}
@@ -3446,6 +3469,7 @@ const C={
   jPick:el=>{if(el.value){jDay=el.value;render()}},
   sub:el=>{const f=el.dataset.f;editCfg(c=>{c.subjects[+el.dataset.i][f]=f==='c'?+el.value:el.value});if(f==='c')render()},
   pomo:el=>{editCfg(c=>{c.pomo[el.dataset.f]=Math.max(1,+el.value||1)});if(!P.running){P.left=null;savP()}},
+  pomoSplit:el=>{editCfg(c=>{c.pomoSplit=el.checked});try{syncSched()}catch{}render()},
   ctr:el=>{const f=el.dataset.f;editCfg(c=>{c.counters[+el.dataset.i][f]=f==='name'?el.value:Math.max(0,+el.value||0)})},
   import:async el=>{const f=el.files&&el.files[0];if(!f)return;try{const o=JSON.parse(await f.text());const d=o&&o.data;if(!d||typeof d!=='object')throw 0;let n=0;for(const c of COLLS){for(const [id,v] of Object.entries(d[c]||{})){if(v&&typeof v==='object'){if(backend==='db'){S[c][id]=v;try{await base.collection(c).doc(id).set(v)}catch{}}else S[c][id]=v;n++}}}if(backend!=='db'){persistLocal();stampAll()}impMsg=`已匯入 ${n} 筆資料`;}catch{impMsg='檔案無法讀取，請確認是這個工作台匯出的 JSON'}render()},
 };
@@ -5015,8 +5039,11 @@ function careOf(k){return Object.assign({eye:0,water:0,walk:0,stretch:0},(day(k)
 function careAdd(kind){editDay(today(),d=>{const c=d.j.care=Object.assign({eye:0,water:0,walk:0,stretch:0},d.j.care||{});c[kind]++;d.j.careAt=Object.assign({},d.j.careAt||{},{[kind]:Date.now()})})}
 function careTick(){if(!CARE_T)return;const left=Math.ceil((CARE_T.end-Date.now())/1000),el=$('#careT');if(left<=0){CARE_T=null;careAdd('eye');try{unlockAudio();flTone('go')}catch{}toast('眼睛休息好了');render();return}if(el)el.textContent=left}
 function sitMin(){const k=today(),at=Math.max(+(((day(k).j||{}).careAt||{}).walk)||0,+(((day(k).j||{}).careAt||{}).stretch)||0);return (day(k).sessions||[]).filter(x=>+new Date(x.t)>at).reduce((a,x)=>a+(+x.min||0),0)+(P.running&&P.mode==='work'&&P.startedAt&&+new Date(P.startedAt)>at?Math.round((Date.now()-new Date(P.startedAt))/60000):0)}
-function breakTipHTML(){if(P.mode==='work')return '';const long=P.mode==='long',pick=long?['stretch','walk']:[['eye','water','walk'][(P.cycles||0)%3]];
-  return `<div class="brktip"><span class="muted">休息時</span>${pick.map(k=>{const x=CARE.find(c=>c[0]===k);return `<button class="sm brkbtn" data-act="care" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${x[3]}</svg>${x[1]}・${x[2]}</button>`}).join('')}${long&&isOn('mind')?'<a class="xlink" href="#mind">或靜心 3 分鐘 →</a>':''}${(P.cycles||0)%2?`<p class="brkenv muted">${esc(['趁休息，把下一顆番茄要用的東西擺到手邊。','開始下一顆前，把手機放遠一點。','桌上只留下一件要做的事，其他的先收起來。','把水杯放在看得見的地方。'][Math.floor((P.cycles||0)/2)%4])}</p>`:''}</div>`}
+function breakTipHTML(){if(P.mode==='work')return '';const long=P.mode==='long',cy=P.cycles||0;
+  // 沒開「工作上班」：只給文字提示。高喚醒休息：動一動、看遠方、喝水；不滑手機、不趴睡
+  if(!isOn('work'))return `<div class="brktip"><span class="muted">休息時</span><span>${long?'離開書桌，走一走、伸展一下，休息久一點。':['站起來，走到窗邊看遠方一分鐘。','喝一杯水，或用冷水洗把臉。','做 20 下深蹲，或把胸口打開伸展一下。'][cy%3]}</span><p class="brkenv muted">${cy%2?'想睡也先別趴下，趴著容易真的睡著，醒來更昏沉；動一動反而清醒。':'休息時先不滑手機、不看訊息：新的資訊會留在腦中，回來更難接上。'}</p></div>`;
+  const _=0,pick=long?['stretch','walk']:[['eye','water','walk'][(P.cycles||0)%3]];
+  return `<div class="brktip"><span class="muted">休息時</span>${pick.map(k=>{const x=CARE.find(c=>c[0]===k);return `<button class="sm brkbtn" data-act="care" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${x[3]}</svg>${x[1]}・${x[2]}</button>`}).join('')}${long&&isOn('mind')?'<a class="xlink" href="#mind">或靜心 3 分鐘 →</a>':''}${(P.cycles||0)%2?`<p class="brkenv muted">${esc(['趁休息，把下一顆番茄要用的東西擺到手邊。','開始下一顆前，把手機放遠一點。','桌上只留下一件要做的事，其他的先收起來。','把水杯放在看得見的地方。','休息時先不滑手機、不回訊息，回來比較容易接上。'][Math.floor((P.cycles||0)/2)%5])}</p>`:''}</div>`}
 function careHTML(){const c=careOf(today()),goal=+cfg().waterGoal||8,sit=sitMin();
   return `<section class="card"><h2>照顧身體 <span class="muted">休息時做一件就好</span></h2>
     ${sit>=50?`<p class="banner" style="margin:0 0 10px">已經坐著專注了 ${sit} 分鐘，起來走走吧。</p>`:''}
@@ -5128,6 +5155,8 @@ const TC_LT={calm:['擔心的事，先寫下來交給紙，現在只做眼前能
 function tcRand(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
 /* @content:tc */
 Object.assign(TC_LT,{"setback": ["不順的日子，先照顧好自己，力氣會慢慢回來。", "今天只要比昨天穩一點，就夠了。"], "change": ["新的環境，給自己多一點時間適應。", "在變動的日子裡，守住一個小習慣，心就有地方停靠。"], "rest": ["累了，就允許自己早點休息。", "今天少做一件事，也沒關係。"], "plateau": ["看不到成果的時候，可能只是還在高原期。", "今天只練最弱的那一塊就好。"]});
+// 專注小語：排休息不排專注、讀與查分開、高喚醒休息、停損點
+const TC_FOC=['坐下、翻開，就按下計時；讓計時器決定什麼時候停。','在累垮之前停下來，下一輪才接得上。','讀的時候只往下讀，不懂的先做記號，查資料留到後面一起查。','每切換一次視窗，腦子就要重新找一次位置；能並排就並排，用眼睛代替滑鼠。','讀完一小段，寫下三五個字的重點，腦子就不會跟著睡著。','突然想起別的事，寫在旁邊，三秒鐘，再回來。','停下來時寫一句「下次從這裡開始」，心就能放下這件事。','休息時看看遠方、喝口水、伸伸腰；滑手機不是休息。','讀到想睡，就站起來讀一會兒。','三輪番茄算一組，做完就離開書桌，休息久一點。','時間到時如果還很輕鬆，下週再加五分鐘。'];
 const TC_WIS=["萬事起頭難，撐過開頭那一段，事情會慢慢站穩。", "把一件難事拆成十件小事，今天先做第一件。", "先承擔，再找改變的方法；只要求別人改，力氣會漏掉。", "跌一跤也有好處：哪裡要調整，看得清清楚楚。", "一次沒做成，退回來重新準備，換個方式再試。", "不順的時候，先照顧好自己，耐心等力量長出來。", "不怕犯小錯，怕的是一直不敢開始。", "很多時候不是做不好，而是想太多。", "節制不是少了什麼，而是讓心有地方安定。", "學東西像染布，要反覆浸過，顏色才會留下來。", "心裡有真實在乎的事，日子就有方向。", "退一步，從旁人的角度看，事情常常沒那麼糾結。", "不必每件事都圓滿，留一點未完成，明天才有想做的事。", "走得再遠，也記得回家的路。", "每個行動，都是在為想成為的自己投一票。", "錯過一次沒關係，別連續錯過兩次。", "把好習慣的提示放在看得見的地方。", "看不到成果的時候，可能只是還在高原期。", "與其重讀，不如闔上書考考自己。", "用講給外行人聽的方式說一遍，就知道哪裡還不懂。", "直擊最弱的那一環，進步最快。", "看得出差距，就是潛力的開始。", "把失敗的代價變小，嘗試就容易了。", "輕鬆自在，有時是停滯的訊號。", "照顧心，也值得每天十分鐘。", "擠不出十分鐘的日子，兩分鐘也好。", "能啟動的焦慮，也能慢慢關掉。", "接納、悲憫、真實，像一件披風陪你出門。"];
 TC_CALM.push(...["心跑掉了，再憶念一次正在看的對象，回來就好。", "吃七八分飽再坐，心比較清明。", "走路、做事、說話時，知道自己在做什麼，也是練習。", "鑽木取火，還沒熱就不停手；練習也是。"]);
 /* @end:tc */
@@ -5152,6 +5181,7 @@ function todayCoach(){const R=myRhythm(),k=today(),now=new Date(),h=now.getHours
   if([...Array(7).keys()].some(i=>((day(addDays(k,-i)).j||{}).practice||[]).length))add('calm','c',pick(TC_CALM),1.3);
   // 安心（最近一週寫了雁書：依煩惱類型，不引用內容）
   {const L=(typeof lettersAll==='function'?lettersAll():[]).filter(x=>diffDays(x.k,k)<=7);if(L.length){const th=(typeof LT_THEMES!=='undefined'?LT_THEMES:[]).find(t=>t.re.test(L[0].text||''));const kk=th&&TC_LT[th.k]?th.k:'calm',pool=TC_LT[kk].concat(tcWarm()&&TC_LT_W[kk]?TC_LT_W[kk]:[]);add('lt','l'+(th?th.k:''),pick(pool),2)}}
+  if(recentDays(7,d=>(d.sessions||[]).length))add('foc','f',pick(TC_FOC),1.1);
   add('wis','w',pick(TC_WIS),.9);
   const warm=tcWarm();add('enc','e',pick(warm?TC_ENC.concat(TC_ENC_W):TC_ENC),.8);
   // 挑選：類別不重複、依權重隨機；避開最近幾個時段用過的句子

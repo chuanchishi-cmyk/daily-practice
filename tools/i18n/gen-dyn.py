@@ -158,6 +158,11 @@ p(r'今晚收工時間（(\S+)），回信會送到這裡。先去忙吧，雁�
 p(r'明天 (\S+) 起床後，回信會送到這裡，今日頁也會提醒你。今晚就把心事交給雁子，安心休息吧。','Your reply will arrive here after you wake at $1 tomorrow, and the Today page will remind you. Hand your worries to the geese tonight and rest easy.','Sáng mai thức dậy lúc $1, thư hồi âm sẽ đến đây, trang Hôm nay cũng sẽ nhắc bạn. Tối nay hãy gửi nỗi lòng cho chim nhạn và yên tâm nghỉ ngơi.')
 p(r'明天 (\S+) 起床後，回信會送到這裡。今晚就把心事交給雁子，安心休息吧。','Your reply will arrive here after you wake at $1 tomorrow. Hand your worries to the geese tonight and rest easy.','Sáng mai thức dậy lúc $1, thư hồi âm sẽ đến đây. Tối nay hãy gửi nỗi lòng cho chim nhạn và yên tâm nghỉ ngơi.')
 p(r'^(\d+) 封信正由雁子帶往遠方$','$1 letters are being carried far away by the geese','$1 lá thư đang được chim nhạn mang đi xa')
+p(r'^(\d+) 分鐘的番茄已經很穩了$','$1-minute pomodoros are steady now','Pomodoro $1 phút đã ổn định rồi')
+p(r'這兩週做完了 (\d+) 顆 (\d+) 分鐘的番茄。如果時間到時還很輕鬆，可以試試 (\d+) 分鐘；一次最好不超過 30 分鐘。','You finished $1 $2-minute pomodoros in the past two weeks. If it still feels easy when time’s up, try $3 minutes; ideally no more than 30 at a time.','Hai tuần qua bạn đã làm xong $1 Pomodoro $2 phút. Nếu hết giờ vẫn còn nhẹ nhàng, hãy thử $3 phút; mỗi lần tốt nhất không quá 30 phút.')
+p(r'^改成 (\d+) 分鐘$','Change to $1 min','Đổi thành $1 phút')
+p(r'^番茄鐘改成 (\d+) 分鐘了$','Pomodoro set to $1 minutes','Pomodoro đã đổi thành $1 phút')
+p(r'^已套用：專注 (\d+) 分、休息 (\d+) 分$','Applied: $1 min focus, $2 min break','Đã áp dụng: tập trung $1 phút, nghỉ $2 phút')
 # generic tail (keep last); plain units like 分鐘 live in the dictionary so longer keys win
 p(r'([A-Za-z%)”À-ỹ])、','$1, ','$1, ')
 for lang,fn,i in [('en','en14.tsv',1),('vi','vi15.tsv',2)]:

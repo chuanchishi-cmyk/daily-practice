@@ -7,7 +7,7 @@ const ok=(cond,msg)=>{console.log((cond?'ok   ':'FAIL ')+msg);if(!cond)fail++};
 const c=await b.newContext(devices['iPhone 13']);
 await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');
   window.__st=[];const o=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){window.__st.push({d:Math.round(((t||0)-this.context.currentTime)),f:this.frequency.value});return o.apply(this,arguments)};
-  const D=Date;window.__off=+(sessionStorage.getItem('__off')||0);class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
+  const D=Date;if(!sessionStorage.getItem('__off'))sessionStorage.setItem('__off',String(new D('2026-12-21T10:00:00')-D.now()));window.__off=+sessionStorage.getItem('__off');class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 const U='file://'+SP+'tfoc.html';
 await pg.goto(U+'#prefs');await pg.waitForTimeout(800);

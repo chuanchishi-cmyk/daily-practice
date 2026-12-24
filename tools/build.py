@@ -1,6 +1,7 @@
 # 由 src/studydesk.html（Artifact 版原始碼）產生 GitHub Pages 用的 index.html
 # 用法：在 repo 根目錄執行  python3 tools/build.py
 import io,os,shutil
+BASE='https://chuanchishi-cmyk.github.io/daily-practice/'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=os.path.join(ROOT,'src','studydesk.html')
 s=io.open(SRC,encoding='utf8').read()
@@ -14,10 +15,12 @@ head='''<!doctype html>
 <meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="日課 Daily Practice">
+<meta property="og:title" content="日課 Daily Practice｜番茄鐘、讀書計時、靜心與習慣追蹤">
 <meta property="og:description" content="番茄鐘、論文地圖、覺察日記與靜心。免下載、免註冊，加到手機主畫面就是 App。">
 <meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
 <meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/">
+<link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"日課 Daily Practice","alternateName":["日課","Daily Practice"],"url":"https://chuanchishi-cmyk.github.io/daily-practice/","description":"免下載、免註冊的每日練習工作台：番茄鐘與讀書計時、月曆與統計、計畫地圖、覺察日記、靜心計時與每日小語。加到手機主畫面就是 App，資料只存在你的瀏覽器。","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, Android, Windows, macOS, Linux（網頁瀏覽器）","browserRequirements":"需要支援 JavaScript 的現代瀏覽器","inLanguage":["zh-Hant","en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"image":"https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png","featureList":["番茄鐘與白噪音","讀書與工作計時","月曆與統計","計畫地圖","覺察日記","靜心計時","今日收尾","iPhone 捷徑一鍵開始"]}</script>
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -31,6 +34,8 @@ head='''<!doctype html>
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
 '''
+te=body.index('</title>')+len('</title>')
+body=body.replace('<title>日課</title>','<title>日課 Daily Practice｜番茄鐘、讀書計時、靜心與習慣追蹤</title>',1)
 te=body.index('</title>')+len('</title>')
 out=head+body[:te]+'\n</head>\n<body>\n'+body[te:]+'\n</body>\n</html>\n'
 io.open(os.path.join(ROOT,'index.html'),'w',encoding='utf8').write(out)
@@ -65,3 +70,9 @@ fl='\n  <ul class="feat">'+''.join('\n    <li><b>%s</b><span>%s</span>%s</li>'%(
 g=re.sub(r'<!--AUTO-FEAT-->.*?<!--/AUTO-FEAT-->','<!--AUTO-FEAT-->'+fl+'<!--/AUTO-FEAT-->',g,flags=re.S)
 io.open(GP,'w',encoding='utf8').write(g)
 print('built')
+
+# sitemap.xml：三個公開頁面，lastmod 用今天（每次發版都會更新）
+import datetime
+_d=datetime.date.today().isoformat()
+_u=[('',1.0,'weekly'),('guide.html',0.8,'weekly'),('privacy.html',0.3,'yearly')]
+io.open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{_d}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n' for u,p,f in _u)+'</urlset>\n')

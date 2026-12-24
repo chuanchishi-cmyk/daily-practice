@@ -1011,3 +1011,9 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
   5. **說明與版本**：手機 App 卡、「說明與分享」（原本「使用說明」和「分享給讀書夥伴」兩張卡合併，四個按鈕＋功能一覽）、claude.ai 版／網站版、更新紀錄。
 - 頁面從約 4,170px 縮短到約 3,000px（iPhone 13，全部收合時）。
 - 測試：`focus-read.js` 先打開番茄鐘摺疊再按常用設定；`i18n-lang.js` 涵蓋新的分組名稱與說明。
+
+## 36bb. SEO 三項（2026-12-24，App 2026.12.24.6）
+- **首頁標題**：`tools/build.py` 只在網站版把 `<title>日課</title>` 換成「日課 Daily Practice｜番茄鐘、讀書計時、靜心與習慣追蹤」，og:title 同步；claude.ai 版（src）維持「日課」。主畫面圖示名稱由 `apple-mobile-web-app-title` 與 manifest 決定，不受影響。
+- **標準網址＋結構化資料**：`index.html`（由 build.py 寫入）`<link rel="canonical">` 與 JSON-LD `WebApplication`（名稱、免費、平台、語言、功能列表，不放作者個資）；`guide.html` 標題改成「日課使用說明｜加到手機主畫面、iPhone 捷徑與功能介紹」、描述加長，加 canonical 與 JSON-LD `WebPage`；`privacy.html` 加描述、canonical 與 JSON-LD `WebPage`。
+- **sitemap.xml**：build.py 每次產生，三個網址，lastmod 用發版當天。
+- robots.txt：GitHub Pages 專案網站在子路徑 `/daily-practice/`，搜尋引擎只讀網域根目錄的 robots.txt，放在這個 repo 沒有作用，所以不做；改到 Google Search Console 用「網址前置字元」資源 `https://chuanchishi-cmyk.github.io/daily-practice/` 驗證（HTML 標記放進 build.py 的 head），再提交 `sitemap.xml`。

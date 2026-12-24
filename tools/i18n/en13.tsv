@@ -179,3 +179,4 @@
 =依節氣微調底色和開場畫面，現在是秋天	Gently shifts the background and opening screen with the solar terms; it’s autumn now
 =依節氣微調底色和開場畫面，現在是冬天	Gently shifts the background and opening screen with the solar terms; it’s winter now
 =設定頁重新整理：依常用程度排成「每天會用到、外觀與語言、資料與同步、進階、說明與版本」；番茄鐘改成可收合，外觀與語言合成一張卡，不常調的四季顏色、版面縮放、開場畫面收進「更多」；說明與分享合在一起	Settings reorganised by how often you use them: Everyday, Appearance and language, Data and sync, Advanced, Help and versions. Pomodoro now folds away; appearance and language share one card, with the rarely changed seasonal colours, zoom and opening screen tucked under “more”; help and sharing are combined
+=網站版讓搜尋引擎更容易找到：首頁標題寫出主要功能，三個頁面加上標準網址與結構化資料，新增網站地圖（sitemap.xml）	Easier for search engines to find the website version: the home page title now names the main features, the three pages have canonical addresses and structured data, and a sitemap (sitemap.xml) was added

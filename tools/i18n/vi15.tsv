@@ -158,5 +158,10 @@
 ~^明天先做：(.+)$	Ngày mai làm trước: $1
 ~^今天 (\S+) 收工了。辛苦了。$	Hôm nay đã khép lại lúc $1. Vất vả rồi.
 ~沒設的話，是睡前收工再往前兩小時（現在是 (\S+)）。	Nếu chưa đặt, là hai giờ trước giờ nghỉ tay trước khi ngủ (hiện là $1).
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・分兩段・依你的節奏$	Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · chia hai nửa · theo nhịp của bạn
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・分兩段$	Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · chia hai nửa
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・依你的節奏$	Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · theo nhịp của bạn
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休$	Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4
+~^整個畫面一起放大縮小，只套用在這台裝置；手機預設 (\d+)%$	Phóng to thu nhỏ cả màn hình, chỉ áp dụng trên thiết bị này; điện thoại mặc định $1%
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	phút

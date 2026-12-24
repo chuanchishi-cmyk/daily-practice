@@ -167,6 +167,11 @@ p(r'^還有 (\d+) 件記下的事沒處理，排進待辦或刪掉。$','$1 note
 p(r'^明天先做：(.+)$','First thing tomorrow: $1','Ngày mai làm trước: $1')
 p(r'^今天 (\S+) 收工了。辛苦了。$','Wrapped up at $1 today. Well done.','Hôm nay đã khép lại lúc $1. Vất vả rồi.')
 p(r'沒設的話，是睡前收工再往前兩小時（現在是 (\S+)）。','If not set, it’s two hours before your bedtime wind-down (currently $1).','Nếu chưa đặt, là hai giờ trước giờ nghỉ tay trước khi ngủ (hiện là $1).')
+p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・分兩段・依你的節奏$','Focus $1 · short break $2 · long break $3 min · long break every $4 · split in two · from your rhythm','Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · chia hai nửa · theo nhịp của bạn')
+p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・分兩段$','Focus $1 · short break $2 · long break $3 min · long break every $4 · split in two','Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · chia hai nửa')
+p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・依你的節奏$','Focus $1 · short break $2 · long break $3 min · long break every $4 · from your rhythm','Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · theo nhịp của bạn')
+p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休$','Focus $1 · short break $2 · long break $3 min · long break every $4','Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4')
+p(r'^整個畫面一起放大縮小，只套用在這台裝置；手機預設 (\d+)%$','Zooms the whole screen, on this device only; phones default to $1%','Phóng to thu nhỏ cả màn hình, chỉ áp dụng trên thiết bị này; điện thoại mặc định $1%')
 # generic tail (keep last); plain units like 分鐘 live in the dictionary so longer keys win
 p(r'([A-Za-z%)”À-ỹ])、','$1, ','$1, ')
 for lang,fn,i in [('en','en14.tsv',1),('vi','vi15.tsv',2)]:

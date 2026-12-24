@@ -11,6 +11,7 @@ await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localSto
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 const U='file://'+SP+'tfoc.html';
 await pg.goto(U+'#prefs');await pg.waitForTimeout(800);
+await pg.click('details[data-fold=pomo] summary');await pg.waitForTimeout(200);
 await pg.click('[data-act=pomoPre][data-v="20,5,15,3"]');await pg.waitForTimeout(200);
 await pg.check('[data-ch=pomoSplit]');await pg.waitForTimeout(200);
 const m=await pg.evaluate(()=>JSON.parse(localStorage.getItem('studydesk-v1')).meta.main);

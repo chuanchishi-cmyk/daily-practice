@@ -158,5 +158,10 @@
 ~^明天先做：(.+)$	First thing tomorrow: $1
 ~^今天 (\S+) 收工了。辛苦了。$	Wrapped up at $1 today. Well done.
 ~沒設的話，是睡前收工再往前兩小時（現在是 (\S+)）。	If not set, it’s two hours before your bedtime wind-down (currently $1).
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・分兩段・依你的節奏$	Focus $1 · short break $2 · long break $3 min · long break every $4 · split in two · from your rhythm
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・分兩段$	Focus $1 · short break $2 · long break $3 min · long break every $4 · split in two
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・依你的節奏$	Focus $1 · short break $2 · long break $3 min · long break every $4 · from your rhythm
+~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休$	Focus $1 · short break $2 · long break $3 min · long break every $4
+~^整個畫面一起放大縮小，只套用在這台裝置；手機預設 (\d+)%$	Zooms the whole screen, on this device only; phones default to $1%
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	min

@@ -402,9 +402,11 @@ svg .ax{fill:var(--muted);font-size:calc(10px * var(--fs,1));font-family:var(--f
 svg .lbl{fill:var(--ink);font-size:calc(11px * var(--fs,1));font-family:var(--f-body)}
 svg .today{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3}
 .hbars .li{gap:8px}
-.hbars .nm{width:56px;flex:none;font-size:calc(13px * var(--fs,1))}
+.hbars .nm{width:120px;flex:none;font-size:calc(13px * var(--fs,1))}
 .hbars .bar{flex:1;height:10px}
-.hbars .val{width:110px;text-align:right;font-size:calc(12px * var(--fs,1));flex:none}
+.hbars .val{min-width:110px;text-align:right;font-size:calc(12px * var(--fs,1));flex:none;white-space:nowrap}
+.hbars .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){.hbars .li{flex-wrap:wrap;row-gap:4px}.hbars .nm{width:auto;flex:1 1 auto;min-width:0}.hbars .val{min-width:0}.hbars .bar{flex:1 1 100%;order:3}}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .kpi .l{font-size:calc(12px * var(--fs,1));color:var(--muted)}
@@ -1077,7 +1079,7 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
   .tseg.on{min-width:132px}
   .tseg .tlab{font-size:calc(12px * var(--fs,1));padding:6px 8px}
   .ph{flex-direction:column;align-items:stretch;gap:10px}
-  .ph .chips{min-width:0;max-width:calc(100% + 32px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 2px;scroll-padding:0 16px}.ph .chips::-webkit-scrollbar{display:none}.ph .chips>.chip{flex:none;white-space:nowrap}
+  .ph .chips{min-width:0;max-width:calc(100% + 32px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 2px;scroll-padding:0 16px}.ph .chips::-webkit-scrollbar{display:none}.ph .chips{align-items:center}.ph .chips>*{flex:none;white-space:nowrap}
   .ph>div:first-child{flex:none}
   .ph h1{font-size:calc(26px * var(--fs,1));overflow-wrap:anywhere}
   .card{padding:16px}
@@ -1627,7 +1629,7 @@ function render(){
 /* ---------- subjects / small parts ---------- */
 function allTags(){const t=cfg().subjects.filter(x=>(x.name||'').trim()).map(x=>Object.assign({},x));if(isOn('plan'))Object.keys(S.projects).forEach((pid,i)=>{const pj=proj(pid);t.push({id:'p:'+pid,name:pj.name,c:(6+i)%12,unit:'',proj:pid})});return t}
 const LEGACY_TAGS=[{id:'R',name:'托福閱讀',c:0},{id:'L',name:'托福聽力',c:3},{id:'S',name:'托福口說',c:2},{id:'W',name:'托福寫作',c:1}];
-const subj=id=>allTags().find(s=>s.id===id)||(cfg().subjectsArchived||[]).find(s=>s.id===id)||LEGACY_TAGS.find(s=>s.id===id)||(S.projects[String(id||'').slice(2)]?{id,name:S.projects[String(id).slice(2)].name,c:6,unit:''}:{id,name:id||'未分類',c:7,unit:''});
+const subj=id=>allTags().find(s=>s.id===id)||(cfg().subjectsArchived||[]).find(s=>s.id===id)||LEGACY_TAGS.find(s=>s.id===id)||(S.projects[String(id||'').slice(2)]?{id,name:S.projects[String(id).slice(2)].name,c:6,unit:''}:S.projects[id]?{id,name:S.projects[id].name,c:6,unit:''}:{id,name:'未分類',c:7,unit:''});
 function tagOptions(sel){const t=allTags(),a=t.filter(x=>!x.proj),b=t.filter(x=>x.proj);return a.map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')+(b.length?`<optgroup label="計畫">${b.map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:'')}
 let tagAdding=false,tagEdit=false;
 const sdot=id=>`<span class="dot" style="background:var(--c${subj(id).c})"></span>`;
@@ -2178,6 +2180,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-25',lv:'fix',t:'手機版修正：目標準備頁上方的目標倒數不再被撐得很高；統計的科目分配在手機上改成名稱一行、長條在下，長名稱不會壓到長條，電腦版名稱欄加寬；找不到名稱的標籤（例如計畫的舊紀錄）顯示計畫名稱或「未分類」，不再出現一串代碼'},
  {d:'2026-12-25',lv:'minor',t:'美感升級：背景換成很淡的宣紙紋（細纖維、淡淡的雲紋），跟著四季底色變化，深色模式更淡，卡片保持乾淨；手機今日頁的目標倒數改成一行可左右滑動，最多顯示三個，其餘收成「還有 N 個目標」；英越文不再翻譯你自己寫的目標名稱、標籤、隨手記與三件事；目標準備頁的階段標籤在窄螢幕會換行'},
  {d:'2026-12-24',lv:'fix',t:'網站版讓搜尋引擎更容易找到：首頁標題寫出主要功能，三個頁面加上標準網址與結構化資料，新增網站地圖（sitemap.xml）'},
  {d:'2026-12-24',lv:'minor',t:'設定頁重新整理：依常用程度排成「每天會用到、外觀與語言、資料與同步、進階、說明與版本」；番茄鐘改成可收合，外觀與語言合成一張卡，不常調的四季顏色、版面縮放、開場畫面收進「更多」；說明與分享合在一起'},

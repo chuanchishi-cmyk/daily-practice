@@ -57,6 +57,13 @@
 :root[data-theme="dark"][data-season="winter"][data-phase="late"]{--bg:#191b1d;--surface:#22262a;--sunk:#1b1d20;--line:#3b4045;--hint:#d6a17a;--pop:#2b2622}:root[data-theme="dark"][data-season="summer"]{--hint:#d9a878;--pop:#29251f}
 *{box-sizing:border-box}
 html,body{height:100%}
+/* 宣紙質感：頁面底色上鋪一層很淡的紙紋（細顆粒＋橫向纖維），卡片保持乾淨。紙色跟著四季的 --bg；深色模式改成淺色纖維、再淡一點 */
+:root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .2 0 0 0 0.500 -0.200'/%3E%3C/filter%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0125' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .2 0 0 0 0.600 -0.250'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='turbulence' baseFrequency='.035' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .2 0 0 0 -2.200 0.200'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");--paper-op:.5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 0.500 -0.200'/%3E%3C/filter%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0125' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 0.600 -0.250'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='turbulence' baseFrequency='.035' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 -2.200 0.200'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");--paper-op:.2}}
+:root[data-theme="dark"]{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 0.500 -0.200'/%3E%3C/filter%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0125' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 0.600 -0.250'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='turbulence' baseFrequency='.035' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 -2.200 0.200'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");--paper-op:.2}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--paper);background-size:400px 400px;opacity:var(--paper-op)}
+@media print{body::before{display:none}}
+
 body{--fs:var(--fsu,1);accent-color:var(--focus);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:calc(14px * var(--fs,1));line-height:1.55}
 .app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100%}
 nav.rail{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:calc(100vh / var(--zoom,1));padding:20px 12px 20px max(12px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;background:var(--sunk)}
@@ -100,7 +107,8 @@ h3{font-size:calc(13px * var(--fs,1));font-weight:700;margin:14px 0 8px}
 .row.sb{justify-content:space-between}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:baseline;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:calc(12px * var(--fs,1));color:var(--ink);text-decoration:none}
-.ltwant{margin-top:10px}.ltwant .row{gap:6px;flex-wrap:wrap;margin-top:6px}button.chip{cursor:pointer;min-height:32px;font-weight:400}.ltwant .chip.on{border-color:var(--focus);color:var(--focus);background:var(--pop,var(--surface))}.ltwanth{margin:6px 0 0;font-size:calc(12px * var(--fs,1))}.ltwant summary{cursor:pointer;font-size:calc(13px * var(--fs,1))}.ltremode{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ltremode .row{gap:6px;flex-wrap:wrap;margin-top:6px}
+.ltwant{margin-top:10px}.ltwant .row{gap:6px;flex-wrap:wrap;margin-top:6px}button.chip{cursor:pointer;min-height:32px;font-weight:400}
+.chip.more{align-items:center;color:var(--muted)}.ltwant .chip.on{border-color:var(--focus);color:var(--focus);background:var(--pop,var(--surface))}.ltwanth{margin:6px 0 0;font-size:calc(12px * var(--fs,1))}.ltwant summary{cursor:pointer;font-size:calc(13px * var(--fs,1))}.ltremode{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ltremode .row{gap:6px;flex-wrap:wrap;margin-top:6px}
 .chip b{font-family:var(--f-mono);font-size:calc(15px * var(--fs,1))}
 .chip.hot{border-color:var(--accent);color:var(--accent)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
@@ -131,6 +139,7 @@ label.f>input,label.f>select,label.f>textarea{color:var(--ink)}
 .bar{height:6px;border-radius:99px;background:var(--sunk);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--focus);border-radius:99px}
 .pill{font-size:calc(11px * var(--fs,1));padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.exphase .pill{white-space:normal;max-width:100%;display:inline-block;line-height:1.5}
 .pill.good{color:var(--good)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.pill.mut{color:var(--muted)}
 .banner{position:relative;background:color-mix(in srgb,var(--sunk) 70%,var(--surface));border:1px solid var(--line);border-radius:12px;padding:9px 14px 9px 28px;font-size:calc(12.5px * var(--fs,1));line-height:1.65;color:color-mix(in srgb,var(--ink) 65%,var(--muted));margin-bottom:14px}
 .banner::before{content:"";position:absolute;left:12px;top:calc(9px + .62em);width:6px;height:6px;border-radius:50%;background:var(--focus);opacity:.65}
@@ -1038,6 +1047,7 @@ p.hbintent{background:none;padding:0 0 2px;font-size:calc(12.5px * var(--fs,1))}
   .tseg.on{min-width:132px}
   .tseg .tlab{font-size:calc(12px * var(--fs,1));padding:6px 8px}
   .ph{flex-direction:column;align-items:stretch;gap:10px}
+  .ph .chips{min-width:0;max-width:calc(100% + 32px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 2px;scroll-padding:0 16px}.ph .chips::-webkit-scrollbar{display:none}.ph .chips>.chip{flex:none;white-space:nowrap}
   .ph>div:first-child{flex:none}
   .ph h1{font-size:calc(26px * var(--fs,1));overflow-wrap:anywhere}
   .card{padding:16px}
@@ -1456,7 +1466,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.24.6'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.25.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1602,7 +1612,13 @@ function todayMindHTML(){
 function examChips(){
   const ex=cfg().exams.filter(e=>e.date);
   if(!ex.length)return `<a class="chip" href="#exam">${esc(exL('chip'))}</a>`;
-  return ex.map(e=>{const n=diffDays(today(),e.date);return n<0?`<span class="chip">${esc(e.name)} 已結束</span>`:`<a class="chip${n<=30?' hot':''}" href="#exam">${esc(e.name)} 還有 <b>${n}</b> 天</a>`}).join('');
+  // 依日期排；已結束超過 3 天的不再顯示；最多三個，其餘收成「還有 N 個目標」
+  const t=today(),L=ex.map(e=>({e,n:diffDays(t,e.date)})).filter(x=>x.n>=-3).sort((a,b)=>(a.n<0)-(b.n<0)||a.n-b.n);
+  if(!L.length)return `<a class="chip" href="#exam">${esc(exL('chip'))}</a>`;
+  const more=L.length-3;
+  // 目標名稱是使用者自己的資料，不翻譯（data-nt）；倒數文字依語言直接寫好
+  const en=window.APPLANG==='en'&&window.APPLOC!=='vi',vi=window.APPLOC==='vi',left=n=>en?`<b>${n}</b> ${n===1?'day':'days'} left`:vi?`còn <b>${n}</b> ngày`:`還有 <b>${n}</b> 天`;
+  return L.slice(0,more>0?2:3).map(({e,n})=>n<0?`<span class="chip" data-nt>${esc(e.name)} ${en?'ended':vi?'đã kết thúc':'已結束'}</span>`:`<a class="chip${n<=30?' hot':''}" href="#exam" data-nt>${esc(e.name)} ${left(n)}</a>`).join('')+(more>0?`<a class="chip more" href="#exam" data-nt>${en?`${more+1} more goals`:vi?`còn ${more+1} mục tiêu`:`還有 ${more+1} 個目標`}</a>`:'');
 }
 
 /* ---------- pomodoro ---------- */
@@ -1641,7 +1657,7 @@ function pomoHTML(){
   </div>
   <div class="pform">
     <div class="wide tagpick"><div class="row sb"><span class="muted" style="font-size:calc(12px * var(--fs,1))">記錄到</span><button class="ghost sm" data-act="ptagEditT" style="padding:1px 6px;font-size:calc(12px * var(--fs,1))">${tagEdit?'完成':'編輯'}</button></div>
-      <div class="tags${tagEdit?' editing':''}" id="pTags">${allTags().map(t=>tagEdit?(t.proj?'':`<span class="tagc editing" style="--tc:var(--c${t.c})">${esc(t.name)}<button class="tdel" data-act="ptagDel" data-id="${esc(t.id)}" aria-label="刪除「${esc(t.name)}」">×</button></span>`):`<button class="tagc${P.sub===t.id?' on':''}" data-act="ptag" data-id="${esc(t.id)}" style="--tc:var(--c${t.c})">${t.proj?'<span class="pj">專案</span>':''}${esc(t.name)}</button>`).join('')}${tagEdit?'':`<button class="tagc add" data-act="ptagNew">${tagAdding?'取消':'＋ 自填'}</button>`}</div>
+      <div class="tags${tagEdit?' editing':''}" id="pTags">${allTags().map(t=>tagEdit?(t.proj?'':`<span class="tagc editing" style="--tc:var(--c${t.c})"><span data-nt>${esc(t.name)}</span><button class="tdel" data-act="ptagDel" data-id="${esc(t.id)}" aria-label="刪除「${esc(t.name)}」">×</button></span>`):`<button class="tagc${P.sub===t.id?' on':''}" data-act="ptag" data-id="${esc(t.id)}" style="--tc:var(--c${t.c})">${t.proj?'<span class="pj">專案</span>':''}<span data-nt>${esc(t.name)}</span></button>`).join('')}${tagEdit?'':`<button class="tagc add" data-act="ptagNew">${tagAdding?'取消':'＋ 自填'}</button>`}</div>
       ${tagEdit?'<span class="muted" style="font-size:calc(12px * var(--fs,1))">刪除後，過去的紀錄仍會保留並顯示原名稱。計畫的標籤請到計畫地圖管理。</span>':''}
       ${tagAdding?`<div class="row" style="margin-top:6px"><input id="ptagName" type="text" placeholder="例：日文、健身、備課、讀書會" style="flex:1"><button class="sm sec" data-act="ptagSave">加入</button></div>`:''}
     </div>
@@ -1701,7 +1717,7 @@ let parkMore=false,CALL_MIN=null;const CLAMP=new Set();
 let CALL=lsGet('sd-call',null);
 const workCtx=()=>R==='work';
 function parkOf(k,ctx){return (((day(k).j||{}).park)||[]).filter(x=>ctx==='work'?x.ctx==='work':x.ctx!=='work')}
-function noteTxt(text,key){const long=(text||'').length>40||/\n/.test(text||'');return `<span class="nt${long&&!CLAMP.has(key)?' clamp':''}">${esc(text)}</span>${long?`<button class="linkbtn ntmore" data-act="clampT" data-key="${esc(key)}">${CLAMP.has(key)?'收起':'展開'}</button>`:''}`}
+function noteTxt(text,key){const long=(text||'').length>40||/\n/.test(text||'');return `<span class="nt${long&&!CLAMP.has(key)?' clamp':''}" data-nt>${esc(text)}</span>${long?`<button class="linkbtn ntmore" data-act="clampT" data-key="${esc(key)}">${CLAMP.has(key)?'收起':'展開'}</button>`:''}`}
 function remTxt(x){return x.remind&&!x.done?`<span class="muted"> ・提醒 ${new Date(x.remind).toTimeString().slice(0,5)}${x.remind.slice(0,10)!==today()?'（明天）':''}</span>`:''}
 function parkRow(x,k,w){const ref=`data-src="park" data-k="${k}" data-id="${x.id}"`;
   return `<div class="li parkit${x.done?' done':''}"><input type="checkbox" data-ch="parkDone" data-id="${x.id}" ${x.done?'checked':''} aria-label="處理完了"><span class="num muted">${esc(x.t)}</span><span class="grow">${x.kind&&x.kind!=='待辦'?`<span class="pill mut">${esc(x.kind)}</span> `:''}${noteTxt(x.text,'p'+x.id)}${x.callMin?`<span class="muted"> ・通話 ${x.callMin} 分</span>`:''}${remTxt(x)}
@@ -2049,9 +2065,9 @@ function resumeLine(){const k=today(),act=d=>{const x=day(d);return (x.sessions|
     :P([`隔了 ${g} 天，不用一次補回來。先答應自己專注兩分鐘：打開書、寫下第一行，時間到想停就停。`,`好幾天沒開始了，沒關係。今天只要坐下來兩分鐘，剩下的交給開始之後。`,`停了 ${g} 天，重新開始本身就是一種能力。先挑三件事裡最小的那件，做兩分鐘。`]);
   return {k:'接回來',t}}
 function todayNotesHTML(clk){const L=remindLines(),lt=letterLine();if(lt)L.push(lt);meetDueLines().forEach(x=>L.push(x));{const rs=!clk||!clk.quiet?resumeLine():null;if(rs)L.push(rs)}
-  const co=todayCoach();if(co)L.push({k:'今日小語',t:co});{const rg=regLine();if(rg)L.push(rg)}const ex=examTodayHTML();if(ex)L.push({k:ex.k,t:ex.t,href:'#exam',num:true,hot:ex.mile});const sj=shujiuLine();if(sj)L.push(sj);const ad=adaptNote(clk);if(ad)L.push({k:'日課記得',t:ad,soft:true});
+  const co=todayCoach();if(co)L.push({k:'今日小語',t:co});{const rg=regLine();if(rg)L.push(rg)}const ex=examTodayHTML();if(ex)L.push({k:ex.k,kh:ex.kh,t:ex.t,href:'#exam',num:true,hot:ex.mile});const sj=shujiuLine();if(sj)L.push(sj);const ad=adaptNote(clk);if(ad)L.push({k:'日課記得',t:ad,soft:true});
   if(!L.length)return '';const open=lsGet('sd-tn-open',false)===true,more=L.length-2;
-  const li=x=>`<div class="tn${x.soft?' soft':''}${x.hot?' hot':''}"><span class="tnk${x.num?' num':''}">${esc(x.k)}</span><span class="tnt">${x.href?`<a href="${x.href}">${esc(x.t)} →</a>`:esc(x.t)}</span>${x.btn||''}</div>`;
+  const li=x=>`<div class="tn${x.soft?' soft':''}${x.hot?' hot':''}"><span class="tnk${x.num?' num':''}">${x.kh||esc(x.k)}</span><span class="tnt">${x.href?`<a href="${x.href}">${esc(x.t)} →</a>`:esc(x.t)}</span>${x.btn||''}</div>`;
   return `<section class="todaynotes" aria-label="今天的提醒">${L.slice(0,2).map(li).join('')}${more>0?`<div class="tnmore"${open?'':' hidden'}>${L.slice(2).map(li).join('')}</div><button class="tntog" data-act="tnTog">${open?'收起':`還有 ${more} 則`}</button>`:''}</section>`}
 let TK='';
 function timeKey(){try{const c=dayClock();return today()+(c.isEve?'e':'')+(c.quiet?'q':'')}catch{return ''}}
@@ -2132,6 +2148,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-25',lv:'minor',t:'美感升級：背景換成很淡的宣紙紋（細纖維、淡淡的雲紋），跟著四季底色變化，深色模式更淡，卡片保持乾淨；手機今日頁的目標倒數改成一行可左右滑動，最多顯示三個，其餘收成「還有 N 個目標」；英越文不再翻譯你自己寫的目標名稱、標籤、隨手記與三件事；目標準備頁的階段標籤在窄螢幕會換行'},
  {d:'2026-12-24',lv:'fix',t:'網站版讓搜尋引擎更容易找到：首頁標題寫出主要功能，三個頁面加上標準網址與結構化資料，新增網站地圖（sitemap.xml）'},
  {d:'2026-12-24',lv:'minor',t:'設定頁重新整理：依常用程度排成「每天會用到、外觀與語言、資料與同步、進階、說明與版本」；番茄鐘改成可收合，外觀與語言合成一張卡，不常調的四季顏色、版面縮放、開場畫面收進「更多」；說明與分享合在一起'},
  {d:'2026-12-24',lv:'minor',t:'今日收尾：今天有專注紀錄時，到了收尾時間（可在設定調整），今日頁出現三分鐘的收尾清單：清空隨手記、寫下明天的第一步（放進明天的三件事）、關掉視窗、收好桌面、轉換環境，按「今天完成了」收起；番茄鐘下方也能按「今天到這裡，收尾」'},
@@ -2415,8 +2432,8 @@ function dayDetail(k){
   ${sessionsHTML(k)}
   <div style="margin:8px 0 4px"><button class="sm" data-act="manual" data-k="${k}">補登這天</button> <a class="btn sm" href="#journal" data-act="toJournal" data-k="${k}">寫這天的日記</a> ${isOn('stats')?`<a class="btn sm" href="#stats" data-act="go" data-to="stats" data-m="week" data-k="${k}">看這週統計</a>`:''}</div>
   ${c.counters.some(x=>+((d.counts||{})[x.id]))?`<h3>計數</h3>${c.counters.filter(x=>+((d.counts||{})[x.id])).map(x=>`<div class="row sb"><span>${esc(x.name)}</span><span class="num">${+((d.counts||{})[x.id])||0}${x.goal?' / '+x.goal:''}</span></div>`).join('')}`:''}
-  ${(j.park||[]).length?`<h3>隨手記</h3><div class="list">${j.park.map(x=>`<div class="li"><span aria-hidden="true">${x.done?'✓':'○'}</span><span class="num muted">${esc(x.t)}</span><span class="grow${x.done?' muted':''}">${esc(x.text)}</span></div>`).join('')}</div>`:''}
-  <h3>三件事</h3>${(j.top3||[]).filter(x=>x&&x.t).length?`<div class="list">${(j.top3||[]).filter(x=>x&&x.t).map(x=>`<div class="li"><span aria-hidden="true">${x.done?'✓':'○'}</span><span class="grow${x.done?' muted':''}">${esc(x.t)}</span></div>`).join('')}</div>`:'<p class="empty">這天沒有寫三件事。</p>'}
+  ${(j.park||[]).length?`<h3>隨手記</h3><div class="list">${j.park.map(x=>`<div class="li"><span aria-hidden="true">${x.done?'✓':'○'}</span><span class="num muted">${esc(x.t)}</span><span class="grow${x.done?' muted':''}" data-nt>${esc(x.text)}</span></div>`).join('')}</div>`:''}
+  <h3>三件事</h3>${(j.top3||[]).filter(x=>x&&x.t).length?`<div class="list">${(j.top3||[]).filter(x=>x&&x.t).map(x=>`<div class="li"><span aria-hidden="true">${x.done?'✓':'○'}</span><span class="grow${x.done?' muted':''}" data-nt>${esc(x.t)}</span></div>`).join('')}</div>`:'<p class="empty">這天沒有寫三件事。</p>'}
   ${(j.moments||[]).length?`<h3>覺察片段</h3><div class="list">${j.moments.map(m=>`<div class="li" style="align-items:flex-start"><span class="num muted">${esc(m.t||'')}</span><div class="grow">${m.e?`<span class="chip">${esc(emoName(m.e))}</span> `:''}${esc(m.w||'')}${m.b||m.r?`<div class="muted">${m.b?'身體：'+esc(m.b):''}${m.b&&m.r?'・':''}${m.r?'回應：'+esc(m.r):''}</div>`:''}</div></div>`).join('')}</div>`:''}
   <details class="dayfold"${j.intent||j.mood||wins.length||j.good||j.adjust?'':' hidden'}><summary>覺察日記${j.mood?` <span class="muted">心境 ${j.mood}</span>`:''}</summary>
   ${j.intent?`<p class="qa"><b>意向：</b>${esc(j.intent)}</p>`:''}
@@ -2549,7 +2566,7 @@ function weekReview(keys,A,subs){
   const top=subs[0];
   return `<section class="card"><h2>週回顧 <span class="muted">回頭看看這一週，寫下下週想調整的事</span></h2>
   <div class="grid3">
-    <div><h3>這週的數字</h3><p>專注 ${fmtMin(A.mins)}、${A.n} 個番茄。${top?`花最多時間在「${esc(top.n)}」（${fmtMin(top.v)}）。`:''}</p>${projMoves?`<h3>計畫推進</h3><ul style="margin:0;padding-left:18px">${projMoves}</ul>`:''}</div>
+    <div><h3>這週的數字</h3><p>專注 ${fmtMin(A.mins)}、${A.n} 個番茄。${top?`花最多時間在「<span data-nt>${esc(top.n)}</span>」（${fmtMin(top.v)}）。`:''}</p>${projMoves?`<h3>計畫推進</h3><ul style="margin:0;padding-left:18px">${projMoves}</ul>`:''}</div>
     <div><h3>這週做到的事 <span class="muted">${wins.length} 則</span></h3>${wins.length?`<ul style="margin:0;padding-left:18px">${wins.slice(0,12).map(x=>`<li><span class="muted">${fmtMD(x.k)}</span> ${esc(x.w)}</li>`).join('')}</ul>`:'<p class="empty">這週還沒寫回顧。</p>'}</div>
     <div><h3>下週要調整</h3><textarea id="rv${wk}" data-in="review" data-k="${wk}" rows="6" placeholder="${PH('例：口說練習排在早上；論文每天至少 1 個番茄','例：重要的事排在上午；每天留一個番茄處理專案')}">${esc(rv.text)}</textarea></div>
   </div></section>`;
@@ -2803,7 +2820,7 @@ function examCardHTML(e,i,t){const n=e.date?diffDays(t,e.date):null;
     ${n>0?`<button class="ghost sm excal" data-act="exIcs" data-i="${i}" title="把 D-30、14、7、3、1 和當天加到手機行事曆">加到行事曆</button>`:''}</div></div>`}
 function examTodayHTML(){if(!isOn('exam'))return '';const t=today(),ex=(cfg().exams||[]).filter(e=>e.date).map(e=>({e,n:diffDays(t,e.date)})).filter(x=>x.n>=0&&x.n<=120).sort((a,b)=>a.n-b.n)[0];if(!ex)return '';
   const mile=[90,60,30,14,7,3,1,0].includes(ex.n);
-  return {k:`${ex.e.name} ${ex.n===0?'今天':'D-'+ex.n}`,t:(mile&&ex.n>0?phName(exKind(ex.e.name),exPhase(ex.n))+'：':'')+exTip(ex.e,ex.n),mile}}
+  return {k:`${ex.e.name} ${ex.n===0?'今天':'D-'+ex.n}`,kh:`<span data-nt>${esc(ex.e.name)}</span> ${ex.n===0?'今天':'D-'+ex.n}`,t:(mile&&ex.n>0?phName(exKind(ex.e.name),exPhase(ex.n))+'：':'')+exTip(ex.e,ex.n),mile}}
 function vExam(){
   const c=cfg(),p=tPreset();
   const mocks=Object.entries(S.mocks).sort((a,b)=>a[1].date<b[1].date?-1:1);
@@ -3246,7 +3263,7 @@ function vPrefs(){
   <h3 class="setgrp">資料與同步</h3>
   ${dataCardHTML()}${syncCardHTML()}
   <h3 class="setgrp">進階</h3>
-  ${fold('tags','記錄標籤',`${c.subjects.length} 個：${esc(c.subjects.slice(0,4).map(x=>x.name).join('、'))}${c.subjects.length>4?'…':''}`,`<p class="muted" style="margin-top:0">番茄鐘的分類，統計會依標籤分開計算。</p>
+  ${fold('tags','記錄標籤',`${c.subjects.length} 個：<span data-nt>${esc(c.subjects.slice(0,4).map(x=>x.name).join('、'))}</span>${c.subjects.length>4?'…':''}`,`<p class="muted" style="margin-top:0">番茄鐘的分類，統計會依標籤分開計算。</p>
       <div class="list">${c.subjects.map((s,i)=>`<div class="li"><button class="swatch" data-act="colOpen" data-i="${i}" style="--sw:var(--c${s.c})" aria-label="顏色：${COLN[s.c]||''}，點一下更換" aria-expanded="${colOpen===i}"><i></i><span>${COLN[s.c]||''}</span></button><input id="sn${i}" type="text" data-ch="sub" data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="例：日文、健身、備課" style="flex:1"><input id="su${i}" type="text" data-ch="sub" data-i="${i}" data-f="unit" value="${esc(s.unit)}" placeholder="單位" style="width:70px"><button class="ghost sm" data-act="subDel" data-i="${i}" aria-label="刪除">×</button></div>${colOpen===i?`<div class="palette" role="group" aria-label="選擇顏色">${COLN.map((n,k)=>`<button class="pal" data-act="colSet" data-i="${i}" data-c="${k}" style="--sw:var(--c${k})" aria-pressed="${s.c===k}"><i></i>${n}</button>`).join('')}</div>`:''}`).join('')}</div>
       <div style="margin-top:10px"><button data-act="subAdd">新增標籤</button></div>`)}
   ${fold('ctr','計數器',c.counters.length?`${c.counters.length} 個：${esc(c.counters.slice(0,3).map(x=>x.name).join('、'))}${c.counters.length>3?'…':''}`:'還沒有計數器',`

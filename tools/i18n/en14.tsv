@@ -41,6 +41,7 @@
 ~精力 4–5 分的日子平均專注 (.+?) 分，1–2 分的日子 (.+?) 分。	On days with energy 4–5, average focus was $1 min; on days with 1–2, $2 min.
 ~心境 4–5 分的日子平均 (.+?) 分，1–2 分的日子 (.+?) 分。	On days with mood 4–5, the average was $1 min; on days with 1–2, $2 min.
 ~更早的更新（(\d+)）	Earlier updates ($1)
+~再過 1 天是	Tomorrow: 
 ~再過 (\d+) 天是	In $1 days: 
 ~今天進入一九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the first nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
 ~今天進入二九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the second nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
@@ -163,5 +164,6 @@
 ~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・依你的節奏$	Focus $1 · short break $2 · long break $3 min · long break every $4 · from your rhythm
 ~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休$	Focus $1 · short break $2 · long break $3 min · long break every $4
 ~^整個畫面一起放大縮小，只套用在這台裝置；手機預設 (\d+)%$	Zooms the whole screen, on this device only; phones default to $1%
+~^」（(.+)）。$	” ($1).
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	min

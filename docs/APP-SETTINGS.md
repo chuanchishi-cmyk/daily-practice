@@ -1018,3 +1018,10 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **sitemap.xml**：build.py 每次產生，三個網址，lastmod 用發版當天。
 - robots.txt：GitHub Pages 專案網站在子路徑 `/daily-practice/`，搜尋引擎只讀網域根目錄的 robots.txt，放在這個 repo 沒有作用，所以不做；改到 Google Search Console 用「網址前置字元」資源 `https://chuanchishi-cmyk.github.io/daily-practice/` 驗證（HTML 標記放進 build.py 的 head），再提交 `sitemap.xml`。
 - Google Search Console：網址前置字元資源已用 HTML 標記驗證（`google-site-verification` meta 寫在 build.py 的 head，只在網站版首頁）。不要刪掉，刪了驗證會失效。
+
+## 36bc. 美感升級：宣紙紋背景、手機目標倒數、版面巡檢（2026-12-25，App 2026.12.25.1）
+- **宣紙紋**：`body::before` 固定一層 400×400 的 SVG 紙紋（`--paper`，三層 feTurbulence：低頻雲紋、細顆粒、細纖維；`x/y/width/height` 設成整個 tile、頻率乘 400 為整數，接縫看不到）。淺色用暖褐色、不透明度 `.5`；深色用淺色纖維、`.2`。紙色本身就是各季的 `--bg`，所以四季自動跟著變；卡片（`--surface`）不鋪紋路，文字可讀性不變。列印時不顯示。
+- **手機今日頁的目標倒數**（`examChips`）：依日期排序，已結束超過 3 天的不顯示，最多三個，再多就顯示兩個加「還有 N 個目標」（連到目標準備頁）。820px 以下 `.ph .chips` 改成一行、可左右滑動，不再堆疊好幾行。倒數文字依語言直接寫好（`20 days left`／`còn 20 ngày`），名稱 `data-nt`。
+- **版面巡檢**：用腳本在 iPhone 13、320px 窄螢幕、820px 平板、1280px 桌面 × 中英越，逐頁檢查水平溢出：只有目標準備頁的階段標籤（`.exphase .pill`）在英越文會超出，改成可換行。
+- **使用者資料不再被翻譯**：英越文時翻譯引擎會把使用者寫的字拆開翻（例如「口說練習」變成「Speaking練習」）。加上 `data-nt`：番茄鐘的標籤、隨手記（`noteTxt`）、月曆裡的三件事與隨手記、今日頁考試倒數那一行（`kh`）、統計週報裡的標籤名稱、設定的標籤摘要。統計那句的「」（…）。」另加一條翻譯規則。
+- 英文「In 1 days」改成「Tomorrow: …」。

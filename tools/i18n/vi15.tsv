@@ -41,6 +41,7 @@
 ~精力 4–5 分的日子平均專注 (.+?) 分，1–2 分的日子 (.+?) 分。	Những ngày năng lượng 4–5, tập trung trung bình $1 phút; những ngày 1–2, $2 phút.
 ~心境 4–5 分的日子平均 (.+?) 分，1–2 分的日子 (.+?) 分。	Những ngày tâm trạng 4–5, trung bình $1 phút; những ngày 1–2, $2 phút.
 ~更早的更新（(\d+)）	Cập nhật trước đó ($1)
+~再過 1 天是	Ngày mai là 
 ~再過 (\d+) 天是	Còn $1 ngày nữa là 
 ~今天進入一九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 1. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
 ~今天進入二九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 2. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
@@ -163,5 +164,6 @@
 ~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・依你的節奏$	Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · theo nhịp của bạn
 ~^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休$	Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4
 ~^整個畫面一起放大縮小，只套用在這台裝置；手機預設 (\d+)%$	Phóng to thu nhỏ cả màn hình, chỉ áp dụng trên thiết bị này; điện thoại mặc định $1%
+~^」（(.+)）。$	” ($1).
 ~([A-Za-z%)”À-ỹ])、	$1, 
 =分鐘	phút

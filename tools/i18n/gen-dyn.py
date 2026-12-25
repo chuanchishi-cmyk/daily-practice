@@ -48,6 +48,7 @@ p(r'^(\d+) 次・(.+?) 分鐘・平均安住 ','$1 sessions · $2 min · avg set
 p(r'精力 4–5 分的日子平均專注 (.+?) 分，1–2 分的日子 (.+?) 分。','On days with energy 4–5, average focus was $1 min; on days with 1–2, $2 min.','Những ngày năng lượng 4–5, tập trung trung bình $1 phút; những ngày 1–2, $2 phút.')
 p(r'心境 4–5 分的日子平均 (.+?) 分，1–2 分的日子 (.+?) 分。','On days with mood 4–5, the average was $1 min; on days with 1–2, $2 min.','Những ngày tâm trạng 4–5, trung bình $1 phút; những ngày 1–2, $2 phút.')
 p(r'更早的更新（(\d+)）','Earlier updates ($1)','Cập nhật trước đó ($1)')
+p(r'再過 1 天是','Tomorrow: ','Ngày mai là ')
 p(r'再過 (\d+) 天是','In $1 days: ','Còn $1 ngày nữa là ')
 NUM=['一','二','三','四','五','六','七','八','九']
 EN=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth']
@@ -172,6 +173,7 @@ p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・�
 p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休・依你的節奏$','Focus $1 · short break $2 · long break $3 min · long break every $4 · from your rhythm','Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4 · theo nhịp của bạn')
 p(r'^專注 (\d+)・短休 (\d+)・長休 (\d+) 分鐘・每 (\d+) 個長休$','Focus $1 · short break $2 · long break $3 min · long break every $4','Tập trung $1 · nghỉ ngắn $2 · nghỉ dài $3 phút · nghỉ dài sau mỗi $4')
 p(r'^整個畫面一起放大縮小，只套用在這台裝置；手機預設 (\d+)%$','Zooms the whole screen, on this device only; phones default to $1%','Phóng to thu nhỏ cả màn hình, chỉ áp dụng trên thiết bị này; điện thoại mặc định $1%')
+p(r'^」（(.+)）。$','” ($1).','” ($1).')
 # generic tail (keep last); plain units like 分鐘 live in the dictionary so longer keys win
 p(r'([A-Za-z%)”À-ỹ])、','$1, ','$1, ')
 for lang,fn,i in [('en','en14.tsv',1),('vi','vi15.tsv',2)]:

@@ -1645,10 +1645,13 @@ function pLeft(){return P.running?Math.max(0,(P.endAt-Date.now())/1000):(P.left?
 // iPhone 捷徑（一鍵開始）：網址都指向網站版（claude.ai 版的網址不能帶 #go=）
 const GO_BASE=/\.github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://chuanchishi-cmyk.github.io/daily-practice/';
 const GO_LINKS=[['pomo','開始番茄鐘（專注）'],['med10','開始 10 分鐘靜心'],['pause','暫停或繼續']];
-function ishortHTML(){return `<p style="margin-top:0">用 iPhone 的「捷徑」做一個按鈕，放在主畫面、小工具、控制中心或動作按鈕，一按就開始計時，不用在日課裡找按鈕。</p>
-  <ol class="ishort"><li>打開「捷徑」App，按右上角「＋」新增捷徑。</li><li>加入動作「打開 URL」，貼上下面其中一個網址。</li><li>幫捷徑取個名字，例如「開始專注」。</li><li>放到方便按的地方：按分享，選「加入主畫面」；或在主畫面長按，選「編輯」→「加入小工具」→「捷徑」；也可以放進控制中心、動作按鈕，或直接跟 Siri 說捷徑的名字。</li></ol>
+function ishortHTML(){return `<p style="margin-top:0">用 iPhone 內建的「捷徑」App 做一個主畫面按鈕，一按就開始計時，不用打開日課找按鈕。大約 2 分鐘。</p>
+  <a class="btn pri" href="${GO_BASE}iphone.html" target="_blank" rel="noopener">看圖文教學（每一步都有示意圖）</a>
+  <h3 style="margin:16px 0 4px">先複製網址</h3>
   <div class="list">${GO_LINKS.map(([g,n])=>`<div class="li goln"><span class="grow"><b>${n}</b><span class="muted num" data-nt>${esc(GO_BASE)}#go=${g}</span></span><button class="sm" data-act="goCopy" data-v="${g}">複製</button></div>`).join('')}</div>
-  <p class="muted" style="margin:10px 0 0">靜心的分鐘數可以改，例如 #go=med20。從捷徑打開時，iPhone 不讓網頁直接出聲：點一下畫面，結束時才會響鈴，鎖定畫面的播放、暫停也能用。想同時開勿擾：在捷徑裡先加「設定專注模式」，再加「打開 URL」。</p>${STANDALONE?'':'<p class="muted" style="margin:6px 0 0">捷徑會打開網站版的日課，資料和這裡不互通。</p>'}`}
+  <h3 style="margin:16px 0 4px">再照六個步驟做</h3>
+  <ol class="ishort"><li>打開「捷徑」App（藍紫色圖示）。</li><li>點右上角的「＋」。</li><li>點「加入動作」，搜尋「URL」，點「打開 URL」。</li><li>點藍色的「URL」字樣，選「貼上」。</li><li>點最上方的名稱 →「重新命名」，例如「開始專注」，再點「完成」。</li><li>長按做好的捷徑 →「分享」→「加入主畫面」→「加入」。</li></ol>
+  <p class="muted" style="margin:10px 0 0">打開後先點一下畫面，結束時才會響鈴。捷徑會用 Safari 打開日課；如果你平常從主畫面的日課圖示使用，iPhone 會把兩邊的資料分開存放，可以用「設定 → 資料保護」的備份檔搬過去。</p>${STANDALONE?'':'<p class="muted" style="margin:6px 0 0">捷徑會打開網站版的日課，資料和這裡不互通。</p>'}`}
 const POMO_PRE=[[25,5,15,4,'25＋5・每 4 個長休'],[20,5,15,3,'20＋5・每 3 個長休']];
 // 專注分兩段（大量閱讀用）：前半純讀、後半查證
 const pSplitOn=()=>!!cfg().pomoSplit&&P.mode==='work';
@@ -2163,6 +2166,7 @@ function featRecent(f,days){const from=addDays(today(),-(days||60));return CHANG
 function featListHTML(){return `<ul class="featlist">${GUIDE_FEAT.map(f=>{const r=featRecent(f);return `<li><b>${esc(f.n)}</b><span class="muted">${esc(f.d)}</span>${r.length&&window.APPLANG!=="en"?`<small class="featnew">最近：${esc(featSum(r[0].t))}（${fmtMD(r[0].d)}）</small>`:''}</li>`}).join('')}</ul>`}
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-29',lv:'minor',t:'iPhone 一鍵開始改成圖文教學：新增教學頁，六個步驟每一步都有示意圖、標出要點的位置，網址可以直接複製；設定裡的說明改成一步一個動作，並提醒捷徑用 Safari 打開時資料和主畫面圖示分開'},
  {d:'2026-12-29',lv:'minor',t:'靜心回饋加入日常語境：依《小止觀》調飲食、睡眠、身體、呼吸與心，新增「吃太飽或太餓」「沒睡好」「久坐沒運動」「剛下班很忙」四種情況與九段新教導；claude.ai 版回覆也會參考你昨晚的睡眠、今天的專注與運動。開場動畫改成等 App 載入好才播放圓環與文字，慢的手機也不卡；設定與使用說明新增「網站版與 claude.ai 版」對照表'},
  {d:'2026-12-29',lv:'minor',t:'claude.ai 版的靜心：回饋改由 Claude 依禪修資料庫（妙境長老、智者大師、聖嚴法師等老師的教導）回覆，先挑出和你這次紀錄最相關的幾段再回答；新增「問一個禪修問題」，可以直接請教練習上的疑問。網站版維持原本的回饋'},
  {d:'2026-12-29',lv:'minor',t:'英文名改為 Inkday（副標：番茄鐘・讀書計畫・習慣追蹤）；新增番茄鐘、讀書計畫與考試倒數、習慣追蹤、靜心計時，以及英文、越南文的介紹頁，讓第一次來的人更快知道日課能做什麼'},

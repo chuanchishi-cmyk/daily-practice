@@ -174,3 +174,110 @@ def build(root, ver):
     for p in PAGES:
         io.open(os.path.join(root, p['file']), 'w', encoding='utf8').write(page(p, ver))
     return [p['file'] for p in PAGES]
+
+# ---------- iPhone 捷徑圖文教學（iphone.html）：每一步一張示意圖，標出要點的位置 ----------
+def _phone(body, hx=None, hy=None, hr=16, box=None):
+    if box:
+        x, y, w, h = box
+        body += f'<rect x="{x-4}" y="{y-4}" width="{w+8}" height="{h+8}" rx="10" fill="none" stroke="#c2704f" stroke-width="2.5"/>'
+        hx = None
+    ring = f'<circle cx="{hx}" cy="{hy}" r="{hr}" fill="none" stroke="#c2704f" stroke-width="3"/><circle cx="{hx}" cy="{hy}" r="{hr+7}" fill="none" stroke="#c2704f" stroke-width="1.5" opacity=".45"/>' if hx is not None else ''
+    return (f'<svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph">'
+            f'<rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/>'
+            f'<rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/>{body}{ring}</svg>')
+def _t(x, y, s, size=11, w=400, fill='#3b3631', anchor='start'):
+    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">{H.escape(s)}</text>'
+def _r(x, y, w, h, fill='#ecebe7', rx=10, stroke='none'):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}"/>'
+
+def _steps():
+    S = []
+    # 1 主畫面找到捷徑 App
+    icons = ''.join(_r(22 + (i % 4) * 42, 52 + (i // 4) * 50, 32, 32, ['#d9d4cc', '#e2ddd5', '#d5d9d2', '#ddd6d0'][i % 4], 8) for i in range(16) if i != 9)
+    icons += _r(64, 152, 32, 32, '#5b5bd6', 8) + _r(70, 158, 20, 20, '#ff5f87', 5) + _t(80, 196, '捷徑', 9, 600, anchor='middle')
+    S.append(('打開「捷徑」App', '在主畫面或 App 資料庫找到藍紫色、像兩個疊在一起的方塊的「捷徑」圖示。找不到的話，到 App Store 搜尋「捷徑」免費下載（iPhone 內建）。', _phone(icons, 80, 168, 22)))
+    # 2 右上角 +
+    b = _t(20, 60, '所有捷徑', 15, 700) + _t(176, 60, '＋', 20, 400, '#3b6fd6', 'middle') + ''.join(_r(20 + (i % 2) * 84, 80 + (i // 2) * 64, 76, 54, ['#e8a0a0', '#9fc4e8', '#a8d3a8', '#e8cf9a'][i % 4], 12) for i in range(4))
+    S.append(('點右上角的「＋」', '進入「捷徑」分頁（下方第一個），點右上角的「＋」新增一個捷徑。', _phone(b, 176, 55, 15)))
+    # 3 加入動作 → 搜尋 URL → 打開 URL
+    b = _t(20, 58, '新捷徑', 13, 700) + _r(20, 76, 160, 36, '#e7eefb', 10) + _t(100, 99, '＋ 加入動作', 12, 600, '#3b6fd6', 'middle') + _r(20, 128, 160, 28, '#ecebe7', 9) + _t(32, 146, '🔍 URL', 11, 400, '#6b645c') + _r(20, 166, 160, 34, '#fff', 9, '#ddd8cf') + _t(34, 188, '🧭  打開 URL', 12, 600) + _r(20, 206, 160, 34, '#fff', 9, '#ddd8cf') + _t(34, 228, 'URL', 12, 400, '#6b645c')
+    S.append(('加入「打開 URL」這個動作', '點「加入動作」，在上方搜尋框輸入「URL」，在結果中點「打開 URL」。', _phone(b, box=(20, 166, 160, 34))))
+    # 4 點 URL 字樣，貼上網址
+    b = _t(20, 58, '新捷徑', 13, 700) + _r(20, 76, 160, 44, '#fff', 12, '#ddd8cf') + _t(34, 103, '打開', 12, 600) + _r(64, 89, 44, 20, '#dce7fb', 6) + _t(86, 103, 'URL', 11, 600, '#3b6fd6', 'middle') + _r(60, 128, 70, 26, '#2b2622', 8) + _t(95, 145, '貼上', 11, 600, '#fff', 'middle')
+    S.append(('把網址貼進去', '先在下面（或日課裡）按「複製」複製網址，再點藍色的「URL」字樣，選「貼上」。', _phone(b, box=(64, 89, 44, 20))))
+    # 5 改名、完成
+    b = _r(30, 44, 140, 26, '#ecebe7', 9) + _t(100, 61, '打開 URL ⌄', 12, 700, anchor='middle') + _t(178, 61, '完成', 11, 600, '#3b6fd6', 'end') + _r(40, 76, 120, 92, '#fff', 12, '#ddd8cf') + _t(54, 98, '重新命名', 11, 600, '#3b6fd6') + _t(54, 122, '選擇圖像', 11) + _t(54, 146, '加入主畫面', 11)
+    S.append(('取個名字，按「完成」', '點最上方的名稱，選「重新命名」，輸入例如「開始專注」。改好後點右上角「完成」，捷徑就做好了。', _phone(b, box=(46, 84, 100, 20))))
+    # 6 加入主畫面
+    b = _r(20, 60, 76, 54, '#9fc4e8', 12) + _t(28, 104, '開始專注', 10, 600, '#fff') + _r(28, 124, 140, 96, '#fff', 12, '#ddd8cf') + _t(42, 146, '分享', 11, 600) + _t(42, 170, '詳細資訊', 11) + _t(42, 194, '刪除', 11, 400, '#c0392b') + _r(20, 236, 160, 70, '#f3f2ef', 14) + _t(36, 262, '＋ 加入主畫面', 12, 700, '#3b6fd6') + _t(36, 288, '拷貝 iCloud 連結', 11, 400, '#6b645c')
+    S.append(('放到主畫面', '在「所有捷徑」長按剛做好的捷徑，點「分享」，再點「加入主畫面」，最後按右上角「加入」。主畫面就會出現一個按鈕，一按就開始。', _phone(b, box=(26, 246, 148, 24))))
+    return S
+
+def iphone_page(ver):
+    e = H.escape
+    links = [('pomo', '開始番茄鐘（專注）', '最常用：一按就開始專注計時'), ('med10', '開始 10 分鐘靜心', '數字可以改，例如 med20 就是 20 分鐘'), ('pause', '暫停或繼續', '正在計時就暫停，暫停中就繼續')]
+    rows = ''.join(f'<div class="lk"><div><b>{e(n)}</b><span>{e(d)}</span><code>{BASE}#go={g}</code></div><button class="cp" data-u="{BASE}#go={g}">複製</button></div>' for g, n, d in links)
+    steps = ''.join(f'<li class="st"><div class="stx"><span class="no">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>{svg}</li>' for i, (t, d, svg) in enumerate(_steps(), 1))
+    extra_css = '''
+.lk{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunk);border-radius:14px;padding:12px 14px;margin-top:10px}
+.lk span{display:block;color:var(--muted);font-size:14px}.lk code{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.cp{flex:none;font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;background:var(--sunk);border-radius:16px;padding:16px}
+.stx h3{font-size:18px;margin:6px 0 4px}.stx p{margin:0}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
+.ph{width:170px;height:auto;display:block}
+@media (max-width:560px){.st{grid-template-columns:1fr}.ph{width:min(62%,200px);justify-self:center}}
+'''
+    js = '''<script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('長按選取並複製：',u)})}else{prompt('長按選取並複製：',u)}});</script>'''
+    ld = {"@context": "https://schema.org", "@type": "HowTo", "name": "用 iPhone 捷徑一鍵開始 Inkday 日課的番茄鐘", "inLanguage": "zh-Hant", "url": BASE + 'iphone.html',
+          "step": [{"@type": "HowToStep", "position": i, "name": t, "text": d} for i, (t, d, _) in enumerate(_steps(), 1)]}
+    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in ZH_NAV)
+    return f'''<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone 一鍵開始番茄鐘：捷徑設定圖文教學｜Inkday 日課</title>
+<meta name="description" content="用 iPhone 內建的「捷徑」做一個主畫面按鈕，一按就開始 Inkday 日課的番茄鐘或靜心。六個步驟，每一步都有示意圖，網址可以直接複製。">
+<link rel="canonical" href="{BASE}iphone.html">
+<meta property="og:title" content="iPhone 一鍵開始番茄鐘：捷徑設定圖文教學">
+<meta property="og:image" content="{BASE}icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>
+<style>{CSS}{extra_css}</style>
+{GC}
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links">{nav}</span></nav>
+<div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">iPhone 一鍵開始：<br>做一個主畫面按鈕</h1>
+<p class="lead" style="font-size:17px;margin:0">用 iPhone 內建的「捷徑」App，做一個像 App 一樣的按鈕。之後不用打開日課找按鈕，一按就開始計時。大約 2 分鐘。</p></div>
+<section><h2>先複製要用的網址</h2><p style="margin:0" class="note">一個按鈕對應一個網址。第一次建議先做「開始番茄鐘」。</p>{rows}</section>
+<section><h2>六個步驟</h2><ol class="sts">{steps}</ol></section>
+<section><h2>也可以放在這些地方</h2><ul style="margin:0;padding-left:20px">
+<li><b>主畫面小工具</b>：在主畫面空白處長按 → 左上角「編輯」→「加入小工具」→ 搜尋「捷徑」→ 選大小 →「加入小工具」。一個小工具可以放好幾個捷徑。</li>
+<li><b>Siri</b>：直接說「嘿 Siri，開始專注」（就是你取的捷徑名稱）。</li>
+<li><b>控制中心</b>（iOS 18 以上）：從右上角往下滑 → 左上角「＋」→「加入控制項目」→ 搜尋「捷徑」→ 選你的捷徑。</li>
+<li><b>動作按鈕</b>（iPhone 15 Pro 以上）：「設定」→「動作按鈕」→ 滑到「捷徑」→ 選你的捷徑。</li>
+</ul></section>
+<section><h2>常見問題</h2>
+<details><summary>按下去之後沒有聲音？</summary><p>iPhone 不讓網頁在沒有點擊的情況下出聲。打開後先點一下畫面，結束時就會響鈴，鎖定畫面的播放／暫停也能用。</p></details>
+<details><summary>打開的日課沒有我的紀錄？</summary><p>捷徑會用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，iPhone 會把兩邊的資料分開存放。可以改成在 Safari 使用日課；或在原本的日課「設定 → 資料保護」下載備份檔，再到 Safari 打開的日課「從備份還原」。</p></details>
+<details><summary>想同時開勿擾模式？</summary><p>在第 3 步多加一個動作「設定專注模式」，選「勿擾」→「開啟」，把它拖到「打開 URL」上面。</p></details>
+<details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
+</section>
+<p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<span>{e(ver)}</span></footer>
+</div>
+{js}
+</body>
+</html>
+'''
+
+_build_orig = build
+def build(root, ver):
+    out = _build_orig(root, ver)
+    io.open(os.path.join(root, 'iphone.html'), 'w', encoding='utf8').write(iphone_page(ver))
+    return out + ['iphone.html']

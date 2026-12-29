@@ -1074,3 +1074,9 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 ## 36bi. iPhone 捷徑圖文教學（2026-12-29，App 2026.12.29.4）
 - 新頁 `iphone.html`（`tools/landing.py` 的 `iphone_page`，build.py 一起產生、加入 sitemap）：先複製網址（三個，各有複製按鈕；複製失敗時跳出可選取的文字），再六個步驟（打開捷徑 App → 右上角＋ → 加入動作、搜尋 URL、打開 URL → 點 URL 貼上 → 重新命名、完成 → 長按、分享、加入主畫面）。每一步一張 SVG 手機示意圖（`_steps`），用橘色圈或框標出要點的地方。另有小工具、Siri、控制中心、動作按鈕的放法，以及常見問題（沒聲音、沒有紀錄、同時開勿擾、改 20 分鐘）。HowTo 結構化資料。
 - 設定裡的「iPhone 一鍵開始」改成：一顆「看圖文教學」按鈕、複製網址、六個一行一動作的步驟；提醒捷徑用 Safari 打開，iPhone 會把 Safari 和主畫面圖示的資料分開存放，可用備份檔搬過去。使用說明頁的捷徑一節也加上教學頁連結。
+
+## 36bj. 加到主畫面教學頁；說明與分享拿掉功能一覽（2026-12-29，App 2026.12.29.5）
+- 新頁 `install.html`（`tools/landing.py` 的 `install_page`）：iPhone／iPad（Safari 五步：用 Safari 開、分享、加入主畫面、加入、從主畫面打開）、Android（Chrome 五步）、電腦（Chrome／Edge 三步＋Mac Safari 加入 Dock）三個分頁，依裝置自動選分頁，也可以用 `#ios`、`#android`、`#pc` 指定。每一步一張示意圖。常見問題：為什麼要加、加了以後紀錄不見（iPhone 的 Safari 與主畫面 App 資料分開，用備份檔搬）、LINE 裡打開、怎麼刪除。HowTo 結構化資料，加入 sitemap。
+- 日課裡三個「看圖文說明」（設定的手機 App 卡、LINE 內建瀏覽器提示、今日頁的加到主畫面提示）改連 `install.html`，文字改成「看圖文教學」；使用說明頁的安裝一節也加上連結。
+- **功能一覽評估**：設定「說明與分享」裡的「功能一覽」和使用說明頁、六個介紹頁的內容重複，放在設定裡多半是收合著沒被打開；各頁面的用途在「要顯示哪些頁面」也都有一句說明。決定從設定移除（連同 `featListHTML`、`featSum`、`featRecent` 與 `.featlist` 樣式），`GUIDE_FEAT` 仍保留給 build.py 產生使用說明頁的功能列表。「完整說明」按鈕兩個版本都顯示（claude.ai 版連到網站版的使用說明）。
+- 設定的「iPhone 一鍵開始」再簡化：一句說明＋「看圖文教學」按鈕＋三個可複製的網址＋一句「先點一下畫面」；六個文字步驟與 Safari 資料說明都只放在 `iphone.html`。

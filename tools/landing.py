@@ -281,3 +281,109 @@ def build(root, ver):
     out = _build_orig(root, ver)
     io.open(os.path.join(root, 'iphone.html'), 'w', encoding='utf8').write(iphone_page(ver))
     return out + ['iphone.html']
+
+# ---------- 加到手機主畫面（install.html）：iPhone／Android／電腦，每一步一張示意圖 ----------
+def _bar(y=316):  # Safari 下方工具列
+    return _r(10, y, 180, 34, '#f1f0ec', 0) + _t(24, y + 22, '‹', 16, 400, '#3b6fd6') + _t(56, y + 22, '›', 16, 400, '#c9c4bc') + _t(100, y + 22, '⬆', 14, 600, '#3b6fd6', 'middle') + _t(140, y + 22, '▢', 14, 400, '#3b6fd6', 'middle') + _t(174, y + 22, '⧉', 13, 400, '#3b6fd6', 'middle')
+def _install_steps():
+    URL = _r(20, 280, 160, 26, '#e6e4df', 13) + _t(100, 297, 'chuanchishi-cmyk.github.io', 9, 400, '#6b645c', 'middle')
+    APP = _r(20, 46, 160, 210, '#fffdfa', 12, '#e2ddd4') + _t(36, 76, '今日', 15, 700) + _r(36, 90, 128, 60, '#f0ece5', 10) + _t(100, 128, '25:00', 20, 700, '#c2704f', 'middle') + _r(36, 160, 128, 14, '#ece9e3', 5) + _r(36, 182, 100, 14, '#ece9e3', 5)
+    ios = [
+     ('用 Safari 打開日課', '用 iPhone 內建的 Safari 打開日課網址。如果是從 LINE、Instagram 點開的，先點右下角或右上角的「⋯」，選「用 Safari 開啟」。', _phone(APP + URL + _bar(), box=(20, 280, 160, 26))),
+     ('點下方的「分享」按鈕', '點畫面下方中間的「分享」按鈕（方框加向上的箭頭）。新版 iOS 如果沒看到，先點網址列旁的「⋯」，再點「分享」。', _phone(APP + URL + _bar(), 100, 333, 15)),
+     ('往下滑，點「加入主畫面」', '分享選單打開後往下滑，找到「加入主畫面」（方框裡有一個＋）。', _phone(_r(14, 120, 172, 196, '#f3f2ef', 16) + ''.join(_r(24 + i * 38, 134, 30, 30, ['#9fc4e8', '#a8d3a8', '#e8cf9a', '#e8a0a0'][i], 15) for i in range(4)) + _r(24, 180, 152, 28, '#fff', 8) + _t(36, 199, '拷貝', 11) + _r(24, 214, 152, 28, '#fff', 8) + _t(36, 233, '加入書籤', 11) + _r(24, 248, 152, 28, '#fff', 8) + _t(36, 267, '⊞  加入主畫面', 11, 700), box=(24, 248, 152, 28))),
+     ('點右上角的「加入」', '確認名稱是「日課」，點右上角的「加入」。', _phone(_t(24, 62, '取消', 11, 400, '#3b6fd6') + _t(100, 62, '加入主畫面', 12, 700, anchor='middle') + _t(178, 62, '加入', 12, 700, '#3b6fd6', 'end') + _r(20, 80, 160, 56, '#fff', 12, '#e2ddd4') + _r(30, 90, 36, 36, '#c2704f', 9) + _t(78, 106, '日課', 12, 600) + _t(78, 124, 'chuanchishi-cmyk…', 8, 400, '#8a8178'), 162, 58, 14)),
+     ('之後從主畫面打開', '主畫面會出現日課的圖示，之後都從這裡打開，就像一般 App：沒有網路也能用，螢幕鎖定照樣響鈴，資料也比較不會被清掉。', _phone(''.join(_r(22 + (i % 4) * 42, 52 + (i // 4) * 50, 32, 32, ['#d9d4cc', '#e2ddd5', '#d5d9d2', '#ddd6d0'][i % 4], 8) for i in range(12) if i != 6) + _r(106, 102, 32, 32, '#c2704f', 8) + _t(122, 146, '日課', 9, 600, anchor='middle'), 122, 118, 22)),
+    ]
+    CHR = _r(10, 40, 180, 30, '#f1f0ec', 0) + _r(18, 46, 140, 18, '#e6e4df', 9) + _t(28, 59, 'chuanchishi-cmyk.github.io', 8, 400, '#6b645c') + _t(176, 60, '⋮', 16, 700, '#3b3631', 'middle')
+    APP2 = _r(20, 80, 160, 170, '#fffdfa', 12, '#e2ddd4') + _t(36, 108, '今日', 15, 700) + _r(36, 120, 128, 56, '#f0ece5', 10) + _t(100, 156, '25:00', 20, 700, '#c2704f', 'middle')
+    MENU = _r(70, 64, 118, 170, '#fff', 10, '#ddd8cf') + _t(82, 88, '新分頁', 11) + _t(82, 112, '書籤', 11) + _t(82, 136, '記錄', 11) + _t(82, 160, '安裝應用程式', 11, 700) + _t(82, 184, '設定', 11)
+    android = [
+     ('用 Chrome 打開日課', '用 Chrome 打開日課網址。從 LINE 點開的話，先點右上角「⋮」，選「用預設瀏覽器開啟」。', _phone(CHR + APP2, box=(18, 46, 140, 18))),
+     ('點右上角的「⋮」', '點網址列右邊的三個點「⋮」。', _phone(CHR + APP2, 176, 55, 13)),
+     ('點「安裝應用程式」', '選單裡點「安裝應用程式」；有些手機寫的是「加到主畫面」。', _phone(CHR + APP2 + MENU, box=(76, 146, 106, 22))),
+     ('按「安裝」', '跳出確認視窗後，按「安裝」。', _phone(_r(20, 120, 160, 110, '#fff', 14, '#ddd8cf') + _r(32, 134, 32, 32, '#c2704f', 8) + _t(74, 155, '安裝應用程式？', 12, 700) + _t(74, 172, '日課', 10, 400, '#8a8178') + _t(110, 212, '取消', 11, 600, '#5f8a74') + _t(160, 212, '安裝', 11, 700, '#5f8a74', 'middle'), 160, 208, 15)),
+     ('從主畫面或應用程式清單打開', '主畫面或應用程式清單會出現日課，之後都從這裡打開。', _phone(''.join(_r(22 + (i % 4) * 42, 52 + (i // 4) * 50, 32, 32, ['#d9d4cc', '#e2ddd5', '#d5d9d2', '#ddd6d0'][i % 4], 16) for i in range(12) if i != 5) + _r(64, 102, 32, 32, '#c2704f', 16) + _t(80, 146, '日課', 9, 600, anchor='middle'), 80, 118, 22)),
+    ]
+    def pc(body, hx=None, hy=None, box=None):
+        ring = ''
+        if box:
+            x, y, w, h = box; ring = f'<rect x="{x-4}" y="{y-4}" width="{w+8}" height="{h+8}" rx="8" fill="none" stroke="#c2704f" stroke-width="2.5"/>'
+        elif hx is not None:
+            ring = f'<circle cx="{hx}" cy="{hy}" r="14" fill="none" stroke="#c2704f" stroke-width="3"/>'
+        return f'<svg viewBox="0 0 320 200" class="ph pc" aria-hidden="true"><rect x="4" y="4" width="312" height="192" rx="12" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="4" y="4" width="312" height="30" rx="12" fill="#efede8"/>{_r(16, 12, 230, 16, "#fff", 8)}{_t(26, 24, "chuanchishi-cmyk.github.io/daily-practice", 8, 400, "#6b645c")}{body}{ring}</svg>'
+    pcs = [
+     ('用 Chrome 或 Edge 打開日課', '在電腦上用 Chrome 或 Edge 打開日課網址。', pc(_r(20, 48, 280, 130, '#fffdfa', 10, '#e2ddd4') + _t(36, 76, '今日', 15, 700), box=(16, 12, 230, 16))),
+     ('點網址列右側的「安裝」圖示', '網址列最右邊會出現一個小圖示（螢幕加向下箭頭），點它。', pc(_t(232, 25, '⇩', 12, 700, '#3b6fd6', 'middle') + _r(20, 48, 280, 130, '#fffdfa', 10, '#e2ddd4'), 232, 20)),
+     ('按「安裝」', '跳出視窗後按「安裝」。日課會變成獨立視窗的 App，也會出現在桌面或開始選單。', pc(_r(150, 40, 150, 80, '#fff', 10, '#ddd8cf') + _t(164, 64, '要安裝應用程式嗎？', 11, 700) + _t(164, 82, '日課', 10, 400, '#8a8178') + _r(240, 94, 48, 20, '#3b6fd6', 10) + _t(264, 108, '安裝', 10, 700, '#fff', 'middle'), box=(240, 94, 48, 20))),
+    ]
+    return ios, android, pcs
+
+def install_page(ver):
+    e = H.escape
+    ios, android, pcs = _install_steps()
+    def ol(S): return '<ol class="sts">' + ''.join(f'<li class="st"><div class="stx"><span class="no">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>{svg}</li>' for i, (t, d, svg) in enumerate(S, 1)) + '</ol>'
+    extra = '''
+ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;background:var(--sunk);border-radius:16px;padding:16px}
+.stx h3{font-size:18px;margin:6px 0 4px}.stx p{margin:0}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
+.ph{width:170px;height:auto;display:block}.ph.pc{width:260px}#pc .st{grid-template-columns:minmax(0,1fr) 260px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs a{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+@media (max-width:620px){.st,#pc .st{grid-template-columns:1fr}.ph{width:min(62%,200px);justify-self:center}.ph.pc{width:100%}}
+'''
+    js = '''<script>(function(){var ua=navigator.userAgent,def=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'pc';
+function show(id){document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)});document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+var h=location.hash.slice(1);show(['ios','android','pc'].indexOf(h)>=0?h:def);addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['ios','android','pc'].indexOf(h)>=0)show(h)})})();</script>'''
+    ld = {"@context": "https://schema.org", "@type": "HowTo", "name": "把 Inkday 日課加到手機主畫面，變成 App", "inLanguage": "zh-Hant", "url": BASE + 'install.html',
+          "step": [{"@type": "HowToStep", "position": i, "name": t, "text": d} for i, (t, d, _) in enumerate(ios, 1)]}
+    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in ZH_NAV)
+    return f'''<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把日課加到手機主畫面，變成 App：圖文教學｜Inkday 日課</title>
+<meta name="description" content="三十秒把 Inkday 日課加到 iPhone、Android 手機主畫面或電腦，就像一般 App：免下載、離線也能用、螢幕鎖定照樣響鈴。每一步都有示意圖。">
+<link rel="canonical" href="{BASE}install.html">
+<meta property="og:title" content="把日課加到手機主畫面，變成 App：圖文教學">
+<meta property="og:image" content="{BASE}icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>
+<style>{CSS}{extra}</style>
+{GC}
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links">{nav}</span></nav>
+<div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">把日課加到主畫面，<br>變成一個 App</h1>
+<p style="font-size:17px;margin:0">不用到 App Store 下載，三十秒就好。加到主畫面之後：沒有網路也能用、螢幕鎖定照樣響鈴，資料也比較不會被瀏覽器清掉。</p></div>
+<section>
+<div class="tabs" role="tablist"><a href="#ios">iPhone／iPad</a><a href="#android">Android</a><a href="#pc">電腦</a></div>
+<div class="pane" id="ios">{ol(ios)}</div>
+<div class="pane" id="android">{ol(android)}</div>
+<div class="pane" id="pc">{ol(pcs)}<p class="note">Mac 的 Safari：上方選單「檔案」→「加入 Dock」。不想安裝的話，加入書籤也可以。</p></div>
+</section>
+<section><h2>常見問題</h2>
+<details><summary>為什麼要加到主畫面？</summary><p>從主畫面打開的日課像一般 App：全螢幕、沒有網路也能記錄、螢幕鎖定時番茄鐘照樣響。iPhone 的 Safari 會清掉 7 天沒開的網站資料，主畫面的 App 不會。</p></details>
+<details><summary>加到主畫面後，之前的紀錄不見了？</summary><p>iPhone 會把 Safari 和主畫面 App 的資料分開存放。先在 Safari 打開的日課「設定 → 資料保護」按「下載備份檔」，再到主畫面的日課按「從備份還原」。</p></details>
+<details><summary>從 LINE 或 Instagram 打開，找不到「加入主畫面」？</summary><p>App 裡的瀏覽器不能加到主畫面。先點「⋯」選「用 Safari 開啟」（Android 選「用預設瀏覽器開啟」），再照上面的步驟。</p></details>
+<details><summary>要怎麼刪除？</summary><p>和一般 App 一樣，長按主畫面上的日課圖示，選「移除 App」或「解除安裝」。刪除前記得先下載備份檔。</p></details>
+</section>
+<p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="iphone.html">iPhone 一鍵開始</a>・<a href="privacy.html">隱私權政策</a>・<span>{e(ver)}</span></footer>
+</div>
+{js}
+</body>
+</html>
+'''
+
+_build_orig2 = build
+def build(root, ver):
+    out = _build_orig2(root, ver)
+    io.open(os.path.join(root, 'install.html'), 'w', encoding='utf8').write(install_page(ver))
+    return out + ['install.html']

@@ -1,4 +1,4 @@
-// 功能一覽：設定的使用說明與 guide.html 共用 GUIDE_FEAT，guide.html 不附逐條變動；卡片不再用彩色左邊條、上邊條
+// 功能一覽：guide.html 依 GUIDE_FEAT 產生、不附逐條變動；設定不再重複放功能一覽，改連到完整說明；卡片不再用彩色左邊條、上邊條
 require('./_keep');
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const SP=require('os').tmpdir()+'/';const SRC=path.join(__dirname,'../../src/studydesk.html');
 (async()=>{const b=await chromium.launch();const errs=[];let fail=0;
@@ -13,8 +13,7 @@ await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localSto
   const k=new Date(Date.now()-864e5+8*3600e3).toISOString().slice(0,10);if(!localStorage.getItem('studydesk-v1'))localStorage.setItem('studydesk-v1',JSON.stringify({meta:{main:{}},days:{[k]:{date:k,j:{practice:[{id:'p1',min:10,method:'感受呼吸',next:'把呼吸用得更綿密'}]}}},mocks:{},mistakes:{},projects:{},reviews:{},quiz:{},quotes:{},pnotes:{},pages:{}}))});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+SP+'tgf.html#prefs');await pg.waitForTimeout(700);
-await pg.$eval('.featd',d=>d.open=true);const t=await pg.textContent('.featd');
-ok(/目標準備/.test(t)&&/從 Claude 匯入/.test(t)&&/最近：/.test(t),'設定 → 使用說明：功能一覽（含最近新增）');
+ok(!(await pg.$('.featd'))&&!!(await pg.$('a[href$="guide.html"]')),'設定：不再重複放功能一覽，有「完整說明」連到使用說明頁');
 const stripes=await pg.evaluate(()=>{const bad=[];document.querySelectorAll('*').forEach(e=>{const s=getComputedStyle(e);for(const sd of ['Left','Top']){const w=parseFloat(s['border'+sd+'Width']);if(w>=2&&s['border'+sd+'Style']==='solid'&&e.offsetWidth>60&&parseFloat(s['border'+(sd==='Left'?'Right':'Bottom')+'Width'])<w)bad.push(e.className||e.tagName)}});return bad});
 ok(!stripes.length,'設定頁沒有單邊的彩色邊條（'+stripes.join('、')+'）');
 await pg.goto('file://'+SP+'tgf.html#mind');await pg.waitForTimeout(600);

@@ -10,7 +10,7 @@ head='''<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=25"><\\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=26"><\\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Inkday 日課：免費的番茄鐘、讀書計畫與考試倒數、習慣追蹤，加上作息觀測與靜心計時。免下載、免註冊，加到手機主畫面就是 App，資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -79,5 +79,5 @@ _d=datetime.date.today().isoformat()
 import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import landing
 _lp=landing.build(ROOT,'版本 '+ver)
-_u=[('',1.0,'weekly')]+[(f,0.9,'monthly') for f in _lp]+[('guide.html',0.8,'weekly'),('privacy.html',0.3,'yearly')]
+_u=[('',1.0,'weekly')]+[(f,0.9,'monthly') for f in _lp]+[('guide.html',0.8,'weekly'),('guide-en.html',0.6,'monthly'),('guide-vi.html',0.6,'monthly'),('privacy.html',0.3,'yearly')]
 io.open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{_d}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n' for u,p,f in _u)+'</urlset>\n')

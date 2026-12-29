@@ -1088,3 +1088,10 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - App 內：`tutU(name)` 依 `APPLOC`／`APPLANG` 回傳 `name-vi.html`、`name-en.html` 或 `name.html`；設定的 iPhone 一鍵開始、手機 App 卡、LINE 提示、今日頁的加到主畫面提示都改用它。
 - `en.html`、`vi.html` 頁尾加上同語言教學頁的連結。
 - 修正：`APP_VER` 前幾次發版漏改，這次一併改成 2026.12.29.6。
+
+## 36bl. 使用說明英文、越南文版；離線快取修正（2026-12-29，App 2026.12.29.7）
+- 新增 `guide-en.html`、`guide-vi.html`：`tools/guide_i18n.js` 用 Playwright 打開 guide.html、讓網站本身的翻譯引擎（i18n-en.js／i18n-vi.js）翻好，再存成靜態頁（拿掉執行期翻譯的載入器）。`tools/i18n/build-i18n.py` 產生 i18n 檔後會自動呼叫它，所以發版流程不變。
+- 靜態版另外處理：title、description、og、canonical、JSON-LD 換成該語言；圖文教學連到 `install-en/vi.html`、`iphone-en/vi.html`；「功能介紹」改連同語言的介紹頁並附其他語言的說明；補上粗體與連結前後黏在一起的空格；中文全形標點換成半形。還有沒翻的中文會讓 build 失敗並列出。
+- guide.html 加上 hreflang（中、英、越三版互指）與英、越說明的連結；sitemap 加入兩頁；`en.html`、`vi.html` 與英越教學頁的頁尾改連同語言的說明（不再是 Guide (Chinese)）。
+- App 設定「說明與分享」的「完整說明」改用 `tutU('guide')`，依語言打開對應頁。
+- **sw.js 修正**：原本所有 `.html` 的導覽都存進 `./index.html` 這個快取鍵，打開介紹頁或教學頁後離線開日課，可能看到的是那一頁。改成只有 App 本體（`/`、`index.html`）存成 index.html，其他頁面用各自的網址快取。

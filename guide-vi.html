@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hướng dẫn Inkday | Thêm vào màn hình chính, Phím tắt iPhone và các tính năng</title>
+<meta name="description" content="Cách dùng Inkday: thêm vào màn hình chính trong 30 giây, bắt đầu Pomodoro một chạm bằng Phím tắt iPhone, dữ liệu được lưu ở đâu và từng tính năng làm gì. Miễn phí, không cần tải, không cần đăng ký.">
+<meta property="og:title" content="Inkday · Hướng dẫn">
+<meta property="og:description" content="Miễn phí, không cần tải hay đăng ký — thêm vào màn hình chính là dùng như ứng dụng.">
+<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
+<meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/guide-vi.html">
+<link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/guide-vi.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://chuanchishi-cmyk.github.io/daily-practice/guide.html">
+<link rel="alternate" hreflang="en" href="https://chuanchishi-cmyk.github.io/daily-practice/guide-en.html">
+<link rel="alternate" hreflang="vi" href="https://chuanchishi-cmyk.github.io/daily-practice/guide-vi.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hướng dẫn Inkday","url":"https://chuanchishi-cmyk.github.io/daily-practice/guide-vi.html","description":"Cách dùng Inkday: thêm vào màn hình chính trong 30 giây, bắt đầu Pomodoro một chạm bằng Phím tắt iPhone, dữ liệu được lưu ở đâu và từng tính năng làm gì. Miễn phí, không cần tải, không cần đăng ký.","inLanguage":"vi","isPartOf":{"@type":"WebSite","name":"Inkday 日課","url":"https://chuanchishi-cmyk.github.io/daily-practice/"},"about":{"@type":"WebApplication","name":"Inkday 日課","url":"https://chuanchishi-cmyk.github.io/daily-practice/"}}</script>
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@700&amp;display=swap">
+<style>
+:root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#8a8178;--line:#e6e0d6;--accent:#b8643f;--sage:#5f8a74}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
+:root[data-theme="dark"]{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;padding:12px 0 8px}
+header img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(90,60,30,.15)}
+h1{font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;font-size:32px;letter-spacing:.2em;margin:14px 0 0}
+.sub{color:var(--muted);margin:2px 0 0;letter-spacing:.05em}
+.cta{display:inline-block;margin:18px 0 0;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:999px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:16px 0 6px}
+ul,ol{margin:0;padding-left:22px}
+li{margin:4px 0}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none}
+.feat li{background:var(--sunk);border-radius:12px;padding:10px 12px;margin:0}
+.feat b{display:block}
+.feat span{color:var(--muted);font-size:14px}
+.feat small{display:block;margin-top:4px;color:var(--sage);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane[hidden]{display:none}
+.tip{position:relative;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:14px;padding:12px 14px 12px 40px;margin-top:14px;font-size:15px;line-height:1.75}
+.tip::before{content:"";position:absolute;left:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.8}
+.tip b{display:block;font-size:14px;color:var(--accent);letter-spacing:.04em;margin-bottom:2px}
+.ic{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--sage)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media (max-width:520px){.feat{grid-template-columns:1fr}h1{font-size:28px}}
+code{overflow-wrap:anywhere;font-size:.9em}
+.vcmp{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.vcmp th,.vcmp td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.vcmp thead th{color:var(--muted);font-weight:600}.vcmp tbody th{font-weight:400;width:40%}
+</style>
+<script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="icon-512.png" alt="Biểu tượng app Inkday" width="112" height="112">
+  <h1>Inkday</h1>
+  <p class="sub">Inkday · Pomodoro · kế hoạch học tập · theo dõi thói quen</p>
+  <a class="cta" href="./">Bắt đầu</a>
+</header>
+
+<section>
+  <h2>Inkday là gì?</h2>
+  <p style="margin:0 0 12px">Không gian luyện tập mỗi ngày cho người ôn thi, viết luận văn hay muốn tập trung tốt. Không cần tải, không cần đăng ký, miễn phí — dùng được trên điện thoại và máy tính.</p>
+  <!--AUTO-FEAT-->
+  <ul class="feat">
+    <li><b>Hôm nay</b><span>Ba việc hôm nay và ngày mai, ghi nhanh, lời nhỏ hôm nay, thẻ tiết khí và lễ hội; ba phút khép lại cuối ngày, và nhắc nghỉ tay một giờ trước khi ngủ</span></li>
+    <li><b>Công việc</b><span>Nghỉ mắt, uống nước, đi lại trong giờ nghỉ, bấm giờ cuộc gọi, ghi chú và nhắc việc, lịch trình và cuộc họp hôm nay</span></li>
+    <li><b>Pomodoro &amp; tiếng nền</b><span>Hẹn giờ tập trung với côn trùng đêm hè, chim bên suối, lửa trại, sóng biển — vẫn reo khi khóa màn hình</span></li>
+    <li><b>Bắt đầu một chạm (Phím tắt iPhone)</b><span>Mở #go=pomo, #go=med10, #go=pause từ Phím tắt iPhone để bắt đầu hoặc tạm dừng hẹn giờ từ màn hình chính, tiện ích, Trung tâm điều khiển hoặc Siri; các bước nằm dưới mục Pomodoro trong Cài đặt</span></li>
+    <li><b>Bản đồ kế hoạch</b><span>Chia kế hoạch lớn thành bước nhỏ; theo khóa học từng bài: “xem, làm, kiểm tra”</span></li>
+    <li><b>Chuẩn bị mục tiêu</b><span>Đếm ngược và nhắc đăng ký cho kỳ thi, thi đấu, biểu diễn; bấm giờ luyện từng phần, điểm mục tiêu, sổ lỗi sai và nhìn lại tuần</span></li>
+    <li><b>Thiền &amp; nhật ký tỉnh thức</b><span>Ngồi thiền có hẹn giờ, phản hồi của thiền sư theo phương pháp và tình trạng, ghi cảm xúc và nhìn lại mỗi ngày</span></li>
+    <li><b>Nhịp điệu &amp; theo dõi nếp sinh hoạt</b><span>Tìm đỉnh năng lượng và động lực; nhật ký ngủ, chế độ ngủ, thử nghiệm hai tuần, và mối liên hệ giữa giấc ngủ với ban ngày</span></li>
+    <li><b>Ghi nhanh</b><span>Góc dưới bên phải mỗi trang đều ghi được điều chợt nghĩ, đặt nhắc nhở, thêm vào lịch điện thoại; đời sống và công việc tách riêng</span></li>
+    <li><b>Lịch &amp; thống kê</b><span>Thấy sự tích lũy theo ngày, tuần, tháng; sự kiện đã nhập cũng hiện trên lịch</span></li>
+    <li><b>Vận động</b><span>Chuỗi yoga, chế độ tập liên tục, tốc độ chạy, số bước mỗi ngày</span></li>
+    <li><b>Thư nhạn</b><span>Viết tâm sự thành thư gửi chim nhạn; Claude đọc xong sẽ viết một lá thư dài theo hoàn cảnh của bạn (viết ban ngày thì tối nhận, viết ban đêm thì sáng hôm sau nhận); có thể chọn cách hồi âm, đọc xong còn có thể nhờ viết lại theo cách khác. Chỉ có trên bản claude.ai</span></li>
+    <li><b>Nhập từ Claude</b><span>Đưa lịch trình, ba việc, kế hoạch, ngày mục tiêu, nếp sinh hoạt và ghi chú đã sắp xếp với Claude thẳng vào Inkday, hoàn tác được cả lần nhập</span></li>
+    <li><b>Bốn mùa &amp; giao diện</b><span>Nền và màn hình mở đầu đổi theo tiết khí; sáng, tối, cỡ chữ và thu phóng; bản website chuyển được giữa tiếng Trung, tiếng Anh và tiếng Việt</span></li>
+  </ul>
+  <!--/AUTO-FEAT-->
+</section>
+
+<section>
+  <h2>Tính năng mới thêm</h2>
+  <ul><!--AUTO-NEWS-->
+    <li>Thư nhạn viết ban ngày sẽ có hồi âm ngay tối đó; đọc xong còn có thể đọc lại theo cách khác (ở bên mình, cách làm, góc nhìn).</li>
+    <li>Trong phản hồi thiền có thể chọn Trưởng lão Diệu Cảnh, người dạy Lục Diệu Môn — đếm, theo dõi và dừng tâm — từng bước rõ ràng.</li>
+    <li>Trong phản hồi thiền có thể chọn nhà trị liệu tâm lý Owen O'Kane, với cách làm mười phút mỗi ngày để làm chậm tâm.</li>
+    <li>Thư hồi âm của Thư nhạn nay dựa thêm vào Atomic Habits, Ultralearning và Decoding Greatness, và biết đáp lại cảm giác “cố gắng mà vẫn chững lại”.</li>
+  <!--/AUTO-NEWS--></ul>
+  <p class="muted" style="margin:10px 0 0">Chi tiết từng lần cập nhật xem trong app ở “Cài đặt → Nhật ký cập nhật”.</p>
+</section>
+
+<section>
+  <h2>Thêm vào màn hình chính, dùng như app</h2>
+  <p style="margin:0 0 10px"><a class="cta" href="install-vi.html" style="margin:0">Xem hướng dẫn có hình (mỗi bước một hình minh họa)</a></p>
+  <div class="tabs" role="group" aria-label="Chọn thiết bị">
+    <button data-p="ios" aria-pressed="false">iPhone / iPad</button>
+    <button data-p="and" aria-pressed="false">Android</button>
+    <button data-p="pc" aria-pressed="true">Máy tính</button>
+  </div>
+
+  <div class="pane" id="ios">
+    <ol>
+      <li>Mở <b>Safari</b> và vào <a href="./">địa chỉ Inkday</a>.</li>
+      <li>Chạm nút “Chia sẻ” ở phía dưới <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"></path><path d="M6 11v9h12v-9"></path></svg>(hình vuông có mũi tên lên).</li>
+      <li>Kéo xuống, chọn “<b>Thêm vào MH chính</b>”, rồi chạm “Thêm” ở góc trên bên phải.</li>
+      <li>Biểu tượng Inkday sẽ xuất hiện trên màn hình chính; từ nay mở từ đó, như một app bình thường.</li>
+    </ol>
+    <p class="tip"><b>Nếu mở từ LINE:</b>trước hết chạm “⋯” ở góc dưới bên phải, chọn “Mở bằng Safari”, rồi làm theo các bước trên. Trong LINE không thêm vào màn hình chính được.</p>
+  </div>
+
+  <div class="pane" id="and">
+    <ol>
+      <li>Mở <b>Chrome</b> và vào <a href="./">địa chỉ Inkday</a>.</li>
+      <li>Chạm “⋮” ở góc trên bên phải.</li>
+      <li>Chọn “<b>Cài đặt ứng dụng</b>” hoặc “<b>Thêm vào màn hình chính</b>”, rồi chạm “Cài đặt”.</li>
+      <li>Biểu tượng Inkday sẽ xuất hiện trên màn hình chính; từ nay mở từ đó là được.</li>
+    </ol>
+    <p class="tip"><b>Nếu mở từ LINE:</b>trước hết chạm “⋮” ở góc trên bên phải, chọn “Mở bằng trình duyệt mặc định” (Chrome), rồi làm theo các bước trên.</p>
+  </div>
+
+  <div class="pane" id="pc">
+    <ol>
+      <li>Mở <b>Chrome</b> hoặc <b>Edge</b> và vào <a href="./">địa chỉ Inkday</a>.</li>
+      <li>Bên phải thanh địa chỉ sẽ có biểu tượng “Cài đặt” (màn hình có mũi tên xuống); chạm vào rồi chọn “Cài đặt”.</li>
+      <li>Inkday trở thành app có cửa sổ riêng, xuất hiện trên màn hình nền hoặc menu Start.</li>
+    </ol>
+    <p class="muted" style="margin:10px 0 0">Safari trên Mac: menu “Tệp” → “Thêm vào Dock”. Không muốn cài thì đánh dấu trang cũng được.</p>
+  </div>
+</section>
+
+<section id="topics">
+  <h2>Tìm hiểu thêm về Inkday</h2>
+  <ul>
+    <li><a href="vi.html">Inkday: hẹn giờ Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí</a></li>
+    <li data-nt=""><a href="guide.html" lang="zh-Hant">中文說明</a>・<a href="guide-en.html" lang="en">Guide in English</a></li>
+  </ul>
+</section>
+
+<section id="shortcut">
+  <h2>Bắt đầu một chạm trên iPhone (Phím tắt)</h2>
+  <p>Dùng ứng dụng Phím tắt của iPhone tạo một nút đặt ở màn hình chính, tiện ích, Trung tâm điều khiển hoặc nút Tác vụ — chạm một lần là bắt đầu hẹn giờ, không cần tìm nút trong ứng dụng.</p>
+  <p><a class="cta" href="iphone-vi.html" style="margin:0">Xem hướng dẫn có hình (mỗi bước một hình minh họa)</a></p>
+  <ol>
+    <li>Mở ứng dụng Phím tắt, chạm “+” ở góc trên bên phải để tạo phím tắt mới.</li>
+    <li>Thêm tác vụ “Mở URL” và dán một trong các địa chỉ bên dưới.</li>
+    <li>Đặt tên cho phím tắt, ví dụ “Bắt đầu tập trung”.</li>
+    <li>Đặt ở chỗ dễ chạm: chạm Chia sẻ, chọn “Thêm vào MH chính”; hoặc nhấn giữ màn hình chính, chọn “Sửa” → “Thêm tiện ích” → “Phím tắt”. Cũng có thể thêm vào Trung tâm điều khiển, nút Tác vụ, hoặc nói tên phím tắt với Siri.</li>
+  </ol>
+  <ul>
+    <li>Bắt đầu Pomodoro (tập trung):<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo</code></li>
+    <li>Bắt đầu thiền 10 phút:<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=med10</code>(có thể đổi số phút, ví dụ #go=med20)</li>
+    <li>Tạm dừng hoặc tiếp tục:<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=pause</code></li>
+  </ul>
+  <p class="tip"><b>Lần đầu hãy chạm vào màn hình:</b>Khi mở từ phím tắt, iPhone không cho trang web phát âm thanh ngay. Chạm vào màn hình một lần để chuông reo khi kết thúc và nút phát/tạm dừng trên màn hình khóa hoạt động. Muốn bật Không làm phiền cùng lúc: trong phím tắt, thêm “Đặt chế độ tập trung” trước “Mở URL”.</p>
+</section>
+
+<section>
+  <h2>Ba cách dùng, chọn một là được</h2>
+  <ul>
+    <li><b>App điện thoại</b>: thêm vào màn hình chính, khuyên dùng nhất. Mở Pomodoro hay ghi lại điều chợt nghĩ bất cứ lúc nào; khóa màn hình vẫn reo.</li>
+    <li><b>App máy tính</b>: cài thành cửa sổ riêng, đặt bên cạnh khi làm việc.</li>
+    <li><b>Trang web</b>: mở địa chỉ là dùng được, hợp để dùng thử.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Dữ liệu lưu ở đâu?</h2>
+  <ul>
+    <li>Ghi chép chỉ lưu trên <b>thiết bị của bạn</b> — không tải lên, người khác không xem được.</li>
+    <li>Dữ liệu trên điện thoại và máy tính tách riêng. Muốn chuyển sang thiết bị mới, sao lưu ở “Cài đặt → Bảo vệ dữ liệu” rồi khôi phục trên thiết bị mới.</li>
+    <li>Nên <b>sao lưu mỗi tuần một lần</b> — lưu lên ổ đám mây hoặc gửi cho chính mình. Quá 7 ngày sẽ có nhắc nhở.</li>
+    <li>Muốn điện thoại và máy tính tự đồng bộ: đăng nhập Google ở “Cài đặt → Bảo vệ dữ liệu”. Dữ liệu được lưu vào <b>Google Drive của riêng bạn</b> (thư mục app ẩn); Inkday không có máy chủ và không xem được ghi chép của bạn. Khi phía trên hiện “⟳ Chạm để đồng bộ tiếp”, chạm một lần là đồng bộ tiếp, không cần đăng nhập lại.</li>
+  </ul>
+  <h3 id="versions">Bản web và bản claude.ai</h3>
+  <p style="margin:0 0 8px">Inkday có hai bản: bản web này không cần đăng nhập, có thể thêm vào màn hình chính; bản claude.ai cần đăng nhập claude.ai, có thêm các tính năng do Claude trả lời.</p>
+  <div style="overflow-x:auto"><table class="vcmp"><thead><tr><th></th><th>Bản web (tại đây)</th><th>Bản claude.ai</th></tr></thead><tbody><tr><th scope="row">Tính năng cơ bản: Pomodoro, kế hoạch, nhật ký, hẹn giờ thiền</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Thư nhạn: Claude đọc thư và hồi âm theo hoàn cảnh của bạn</th><td>—</td><td>✓</td></tr><tr><th scope="row">Phản hồi sau khi thiền</th><td>Theo quy tắc</td><td>Claude, dựa trên thư viện thiền</td></tr><tr><th scope="row">Hỏi một câu về thiền</th><td>—</td><td>✓</td></tr><tr><th scope="row">Gợi ý AI trong Nhịp của tôi</th><td>—</td><td>✓</td></tr><tr><th scope="row">Thêm vào màn hình chính, dùng ngoại tuyến, màn hình khóa vẫn reo</th><td>✓</td><td>—</td></tr><tr><th scope="row">Bắt đầu một chạm trên iPhone</th><td>✓</td><td>—</td></tr><tr><th scope="row">Ngôn ngữ giao diện</th><td>Tiếng Trung, English, Tiếng Việt</td><td>Tiếng Trung</td></tr><tr><th scope="row">Dữ liệu lưu ở đâu</th><td>Trình duyệt trên thiết bị này, có thể đồng bộ với Google Drive của bạn</td><td>Tài khoản claude.ai của bạn, đổi thiết bị vẫn xem được</td></tr></tbody></table></div>
+  <p class="muted" style="margin:8px 0 0">Hai bản không liên thông dữ liệu; tải tệp sao lưu rồi khôi phục ở bản kia là chuyển được. <a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">Mở bản claude.ai</a></p>
+</section>
+
+<p style="text-align:center"><a class="cta" href="./">Bắt đầu dùng Inkday</a></p>
+<footer>Inkday・<span class="muted"><!--AUTO-VER-->Phiên bản 2026.12.29.7<!--/AUTO-VER--></span>・<a href="privacy.html">Chính sách quyền riêng tư</a></footer>
+</div>
+<script>
+(function(){var ua=navigator.userAgent,def=/Android/i.test(ua)?'and':/iPhone|iPad|iPod/.test(ua)?'ios':(/Mobi/.test(ua)?'ios':'pc');
+function show(p){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p?'true':'false')});document.querySelectorAll('.pane').forEach(function(x){x.hidden=x.id!==p})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p)})});show(def);})();
+</script>
+
+
+</body></html>

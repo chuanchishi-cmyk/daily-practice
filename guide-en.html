@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inkday guide | Add to your home screen, iPhone Shortcuts and features</title>
+<meta name="description" content="How to use Inkday: add it to your home screen in 30 seconds, start a pomodoro with one tap from an iPhone Shortcut, where your data is kept, and what each feature does. Free, no download, no sign-up.">
+<meta property="og:title" content="Inkday · Guide">
+<meta property="og:description" content="Free, no download or sign-up — add it to your home screen and use it like an app.">
+<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
+<meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/guide-en.html">
+<link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/guide-en.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://chuanchishi-cmyk.github.io/daily-practice/guide.html">
+<link rel="alternate" hreflang="en" href="https://chuanchishi-cmyk.github.io/daily-practice/guide-en.html">
+<link rel="alternate" hreflang="vi" href="https://chuanchishi-cmyk.github.io/daily-practice/guide-vi.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Inkday guide","url":"https://chuanchishi-cmyk.github.io/daily-practice/guide-en.html","description":"How to use Inkday: add it to your home screen in 30 seconds, start a pomodoro with one tap from an iPhone Shortcut, where your data is kept, and what each feature does. Free, no download, no sign-up.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Inkday 日課","url":"https://chuanchishi-cmyk.github.io/daily-practice/"},"about":{"@type":"WebApplication","name":"Inkday 日課","url":"https://chuanchishi-cmyk.github.io/daily-practice/"}}</script>
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@700&amp;display=swap">
+<style>
+:root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#8a8178;--line:#e6e0d6;--accent:#b8643f;--sage:#5f8a74}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
+:root[data-theme="dark"]{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;padding:12px 0 8px}
+header img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(90,60,30,.15)}
+h1{font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;font-size:32px;letter-spacing:.2em;margin:14px 0 0}
+.sub{color:var(--muted);margin:2px 0 0;letter-spacing:.05em}
+.cta{display:inline-block;margin:18px 0 0;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:999px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:16px 0 6px}
+ul,ol{margin:0;padding-left:22px}
+li{margin:4px 0}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none}
+.feat li{background:var(--sunk);border-radius:12px;padding:10px 12px;margin:0}
+.feat b{display:block}
+.feat span{color:var(--muted);font-size:14px}
+.feat small{display:block;margin-top:4px;color:var(--sage);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane[hidden]{display:none}
+.tip{position:relative;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:14px;padding:12px 14px 12px 40px;margin-top:14px;font-size:15px;line-height:1.75}
+.tip::before{content:"";position:absolute;left:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.8}
+.tip b{display:block;font-size:14px;color:var(--accent);letter-spacing:.04em;margin-bottom:2px}
+.ic{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--sage)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media (max-width:520px){.feat{grid-template-columns:1fr}h1{font-size:28px}}
+code{overflow-wrap:anywhere;font-size:.9em}
+.vcmp{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.vcmp th,.vcmp td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.vcmp thead th{color:var(--muted);font-weight:600}.vcmp tbody th{font-weight:400;width:40%}
+</style>
+<script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="icon-512.png" alt="Inkday app icon" width="112" height="112">
+  <h1>Inkday</h1>
+  <p class="sub">Inkday · Pomodoro · study planner · habit tracker</p>
+  <a class="cta" href="./">Get started</a>
+</header>
+
+<section>
+  <h2>What is Inkday?</h2>
+  <p style="margin:0 0 12px">A daily practice space for people preparing for exams, writing a thesis, or wanting to focus well. No download, no sign-up, free — works on phone and computer.</p>
+  <!--AUTO-FEAT-->
+  <ul class="feat">
+    <li><b>Today</b><span>Today's and tomorrow's three things, quick notes, today's note, solar-term and festival cards; a three-minute wrap-up at the end of the day, and a wind-down reminder an hour before bed</span></li>
+    <li><b>Work</b><span>Eye rest, water and walks during breaks, call timer, work notes and reminders, today's schedule and meetings</span></li>
+    <li><b>Pomodoro &amp; white noise</b><span>Focus timer with summer night insects, birds by a stream, campfire, ocean tide — it rings even when locked</span></li>
+    <li><b>One-tap start (iPhone Shortcuts)</b><span>Open #go=pomo, #go=med10 or #go=pause from an iPhone Shortcut to start or pause a timer from the Home Screen, a widget, Control Center or Siri; the steps are under Pomodoro in Settings</span></li>
+    <li><b>Plan map</b><span>Break big plans into small steps; follow a course unit by unit: watch, do, check</span></li>
+    <li><b>Goal prep</b><span>Countdowns and registration reminders for exams, races and performances, segmented practice timers, target scores, an error log and a weekly review</span></li>
+    <li><b>Meditation &amp; reflection journal</b><span>Timed sitting, teacher feedback by method and situation, emotions and daily reviews</span></li>
+    <li><b>My rhythm &amp; routine tracking</b><span>Find your energy peaks and drivers; sleep records, sleep mode, two-week experiments, and how sleep relates to your day</span></li>
+    <li><b>Quick notes</b><span>Note any thought from the bottom-right of every page, with reminders and phone calendar support; life and work kept separate</span></li>
+    <li><b>Calendar &amp; stats</b><span>See your progress build up by day, week and month; imported events show on the calendar too</span></li>
+    <li><b>Exercise</b><span>Yoga sequences, strength continuous mode, running pace, daily steps</span></li>
+    <li><b>Yanshu letters</b><span>Write what’s on your mind as a letter to the geese; Claude reads it and writes a long reply for your situation (written by day, it arrives that evening; written at night, the next morning). You can choose the kind of reply, and ask for it another way after reading. Only in the claude.ai version</span></li>
+    <li><b>Import from Claude</b><span>Put the schedule, three things, plans, goal dates, routines and notes you organized with Claude straight into Inkday; undo a whole import anytime</span></li>
+    <li><b>Seasons &amp; appearance</b><span>The background and opening screen shift with the solar terms; light, dark, font size and zoom; the website version switches between Chinese, English and Vietnamese</span></li>
+  </ul>
+  <!--/AUTO-FEAT-->
+</section>
+
+<section>
+  <h2>Recently added</h2>
+  <ul><!--AUTO-NEWS-->
+    <li>Yanshu letters written during the day get a reply that evening, and after reading you can read the reply another way (company, steps, a new angle).</li>
+    <li>In meditation feedback you can choose Elder Miaojing, who teaches the Six Wondrous Gates — counting, following and stopping — step by step.</li>
+    <li>In meditation feedback you can choose psychotherapist Owen O'Kane, whose approach is ten minutes a day to slow the mind.</li>
+    <li>Yanshu replies now draw on Atomic Habits, Ultralearning and Decoding Greatness, and can respond to feeling stuck on a plateau.</li>
+  <!--/AUTO-NEWS--></ul>
+  <p class="muted" style="margin:10px 0 0">Details of each update are in the app under “Settings → Update log”.</p>
+</section>
+
+<section>
+  <h2>Add it to your home screen as an app</h2>
+  <p style="margin:0 0 10px"><a class="cta" href="install-en.html" style="margin:0">See the illustrated guide (a picture for every step)</a></p>
+  <div class="tabs" role="group" aria-label="Choose your device">
+    <button data-p="ios" aria-pressed="false">iPhone / iPad</button>
+    <button data-p="and" aria-pressed="false">Android</button>
+    <button data-p="pc" aria-pressed="true">Computer</button>
+  </div>
+
+  <div class="pane" id="ios">
+    <ol>
+      <li>Open <b>Safari</b> and go to <a href="./">the Inkday address</a>.</li>
+      <li>Tap the “Share” button at the bottom <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"></path><path d="M6 11v9h12v-9"></path></svg>(a square with an up arrow).</li>
+      <li>Scroll down and choose “<b>Add to Home Screen</b>”, then tap “Add” at the top right.</li>
+      <li>The Inkday icon appears on your home screen; open it from there, just like any app.</li>
+    </ol>
+    <p class="tip"><b>If you opened it from LINE:</b>first tap “⋯” at the bottom right, choose “Open in Safari”, then follow the steps above. You can’t add to the home screen from inside LINE.</p>
+  </div>
+
+  <div class="pane" id="and">
+    <ol>
+      <li>Open <b>Chrome</b> and go to <a href="./">the Inkday address</a>.</li>
+      <li>Tap “⋮” at the top right.</li>
+      <li>Choose “<b>Install app</b>” or “<b>Add to Home screen</b>”, then tap “Install”.</li>
+      <li>The Inkday icon appears on your home screen; just open it from there.</li>
+    </ol>
+    <p class="tip"><b>If you opened it from LINE:</b>first tap “⋮” at the top right, choose “Open in default browser” (Chrome), then follow the steps above.</p>
+  </div>
+
+  <div class="pane" id="pc">
+    <ol>
+      <li>Open <b>Chrome</b> or <b>Edge</b> and go to <a href="./">the Inkday address</a>.</li>
+      <li>An “Install” icon (a screen with a down arrow) appears at the right of the address bar; tap it, then “Install”.</li>
+      <li>Inkday becomes an app in its own window, and appears on your desktop or Start menu.</li>
+    </ol>
+    <p class="muted" style="margin:10px 0 0">Safari on Mac: menu “File” → “Add to Dock”. If you’d rather not install, a bookmark works too.</p>
+  </div>
+</section>
+
+<section id="topics">
+  <h2>More about Inkday</h2>
+  <ul>
+    <li><a href="en.html">Inkday: free pomodoro timer, study planner and habit tracker</a></li>
+    <li data-nt=""><a href="guide.html" lang="zh-Hant">中文說明</a>・<a href="guide-vi.html" lang="vi">Hướng dẫn tiếng Việt</a></li>
+  </ul>
+</section>
+
+<section id="shortcut">
+  <h2>iPhone one-tap start (Shortcuts)</h2>
+  <p>Use the iPhone Shortcuts app to make a button for your Home Screen, a widget, Control Center or the Action button — one tap starts the timer, no hunting for buttons in Inkday.</p>
+  <p><a class="cta" href="iphone-en.html" style="margin:0">See the illustrated guide (a picture for every step)</a></p>
+  <ol>
+    <li>Open the Shortcuts app and tap “+” at the top right to create a shortcut.</li>
+    <li>Add the “Open URLs” action and paste one of the addresses below.</li>
+    <li>Give the shortcut a name, such as “Start focus”.</li>
+    <li>Put it where it’s easy to tap: tap Share and choose “Add to Home Screen”; or long-press the Home Screen, choose “Edit” → “Add Widget” → “Shortcuts”. You can also add it to Control Center or the Action button, or just say the shortcut’s name to Siri.</li>
+  </ol>
+  <ul>
+    <li>Start a pomodoro (focus):<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo</code></li>
+    <li>Start a 10-minute meditation:<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=med10</code>(you can change the minutes, e.g. #go=med20)</li>
+    <li>Pause or resume:<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=pause</code></li>
+  </ul>
+  <p class="tip"><b>Tap the screen the first time:</b>When opened from a shortcut, iPhone won’t let a web page play sound right away. Tap the screen once so the bell rings at the end and the lock-screen play/pause works. To turn on Do Not Disturb at the same time, add “Set Focus” before “Open URLs” in the shortcut.</p>
+</section>
+
+<section>
+  <h2>Three ways to use it — pick one</h2>
+  <ul>
+    <li><b>Phone app</b>: add it to your home screen (recommended). Start a pomodoro or jot down a thought anytime; it rings even when the screen is locked.</li>
+    <li><b>Computer app</b>: install it as its own window and keep it beside your work.</li>
+    <li><b>Web page</b>: just open the address — good for trying it out.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where is my data?</h2>
+  <ul>
+    <li>Your records stay only on <b>your own device</b> — never uploaded, and no one else can see them.</li>
+    <li>Phone and computer data are separate. To move to a new device, back up in “Settings → Data protection”, then restore on the new device.</li>
+    <li>We suggest <b>backing up once a week</b> — save it to a cloud drive or send it to yourself. You’ll get a reminder after 7 days.</li>
+    <li>To sync phone and computer automatically, sign in with Google in “Settings → Data protection”. Your data is saved to <b>your own</b> Google Drive (in a hidden app folder); Inkday has no server and can’t see your records. When “⟳ Tap to resume sync” appears at the top, tap it to keep syncing — no need to sign in again.</li>
+  </ul>
+  <h3 id="versions">Website and claude.ai versions</h3>
+  <p style="margin:0 0 8px">Inkday comes in two versions: this website version needs no sign-in and can be added to your home screen; the claude.ai version needs a claude.ai account and adds features answered by Claude.</p>
+  <div style="overflow-x:auto"><table class="vcmp"><thead><tr><th></th><th>Website (here)</th><th>claude.ai</th></tr></thead><tbody><tr><th scope="row">Core features: Pomodoro, plans, journal, meditation timer</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Letters: Claude reads and replies for your situation</th><td>—</td><td>✓</td></tr><tr><th scope="row">Meditation feedback</th><td>Rule-based</td><td>Claude, from the meditation library</td></tr><tr><th scope="row">Ask a meditation question</th><td>—</td><td>✓</td></tr><tr><th scope="row">AI suggestions in My rhythm</th><td>—</td><td>✓</td></tr><tr><th scope="row">Add to home screen, offline use, rings on the lock screen</th><td>✓</td><td>—</td></tr><tr><th scope="row">iPhone one-tap start</th><td>✓</td><td>—</td></tr><tr><th scope="row">Interface language</th><td>Chinese, English, Tiếng Việt</td><td>Chinese</td></tr><tr><th scope="row">Where data is stored</th><td>This device’s browser, with optional sync to your own Google Drive</td><td>Your claude.ai account, available on any device</td></tr></tbody></table></div>
+  <p class="muted" style="margin:8px 0 0">The two versions don’t share data; download a backup and restore it in the other to move over. <a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">Open the claude.ai version</a></p>
+</section>
+
+<p style="text-align:center"><a class="cta" href="./">Start using Inkday</a></p>
+<footer>Inkday・<span class="muted"><!--AUTO-VER-->Version 2026.12.29.7<!--/AUTO-VER--></span>・<a href="privacy.html">Privacy policy</a></footer>
+</div>
+<script>
+(function(){var ua=navigator.userAgent,def=/Android/i.test(ua)?'and':/iPhone|iPad|iPod/.test(ua)?'ios':(/Mobi/.test(ua)?'ios':'pc');
+function show(p){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p?'true':'false')});document.querySelectorAll('.pane').forEach(function(x){x.hidden=x.id!==p})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p)})});show(def);})();
+</script>
+
+
+</body></html>

@@ -164,7 +164,7 @@ def page(p, ver):
 <section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="300" height="400"></section>
 <section><h2>{t['faq']}</h2>{faq}</section>
 {f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}
-<footer>Inkday 日課・{t['foot']}<br><a href="guide.html">{'使用說明' if p['lang'] == 'zh-Hant' else 'Guide (Chinese)'}</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="{t['otherh']}">{t['other']}</a>・<span>{e(ver)}</span></footer>
+<footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="{t['otherh']}">{t['other']}</a>・<span>{e(ver)}</span></footer>
 </div>
 </body>
 </html>

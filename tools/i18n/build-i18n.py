@@ -54,3 +54,8 @@ open(sys.argv[1], 'w', encoding='utf-8').write(out)
 missing = [p for p in pieces if p.strip() not in D and '\\n' not in p]
 print('entries', len(D), 'missing', len(missing))
 print('\n'.join(missing[:80]))
+
+# 使用說明的靜態翻譯版（guide-en.html / guide-vi.html），用剛產生的 i18n 檔
+import subprocess
+_g = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guide_i18n.js'), LANG])
+if _g.returncode: sys.exit(_g.returncode)

@@ -279,3 +279,12 @@
 
 =iPhone 一鍵開始、加到主畫面兩個圖文教學頁新增英文版與越南文版；日課切換成英文或越南文時，「看圖文教學」會打開同語言的頁面。	The two illustrated guides — iPhone one-tap start and Add to home screen — now come in English and Vietnamese; when Inkday is set to English or Vietnamese, “看圖文教學” opens the page in the same language.
 =使用說明新增英文版與越南文版；日課切換成英文或越南文時，「完整說明」會打開同語言的頁面。也修正離線快取：打開教學頁或介紹頁不會再蓋掉日課本身的離線版本。	The guide now comes in English and Vietnamese; when Inkday is set to English or Vietnamese, “Full guide” opens the page in the same language. Also fixed offline caching: opening a guide or topic page no longer replaces Inkday’s own offline copy.
+=番茄鐘開始了・點一下畫面，結束時才會響鈴，也會續上同步	Pomodoro started · tap the screen so the bell can ring at the end and sync can resume
+=番茄鐘開始了・點一下畫面續上同步	Pomodoro started · tap the screen to resume sync
+=靜心開始了・點一下畫面，結束時才會響鈴，也會續上同步	Meditation started · tap the screen so the bell can ring at the end and sync can resume
+=靜心開始了・點一下畫面續上同步	Meditation started · tap the screen to resume sync
+=番茄鐘繼續・點一下畫面，結束時才會響鈴，也會續上同步	Pomodoro resumed · tap the screen so the bell can ring at the end and sync can resume
+=番茄鐘繼續・點一下畫面續上同步	Pomodoro resumed · tap the screen to resume sync
+=靜心繼續・點一下畫面，結束時才會響鈴，也會續上同步	Meditation resumed · tap the screen so the bell can ring at the end and sync can resume
+=靜心繼續・點一下畫面續上同步	Meditation resumed · tap the screen to resume sync
+=從 iPhone 捷徑打開時，如果 Google 同步已經過期，第一次點畫面（原本就要點一下才會響鈴）會順便續上同步，帶著記住的帳號，不必再選帳號。捷徑教學頁也新增「每次都要重新登入 Google？」的說明。	When you open Inkday from an iPhone Shortcut and Google sync has expired, your first tap on the screen (already needed for the bell) now renews sync too, using your remembered account — no need to pick it again. The Shortcuts guide also explains “Asked to sign in to Google every time?”.

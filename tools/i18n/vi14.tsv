@@ -280,3 +280,12 @@
 
 =iPhone 一鍵開始、加到主畫面兩個圖文教學頁新增英文版與越南文版；日課切換成英文或越南文時，「看圖文教學」會打開同語言的頁面。	Hai trang hướng dẫn có hình — Bắt đầu một chạm trên iPhone và Thêm vào màn hình chính — nay có bản tiếng Anh và tiếng Việt; khi Inkday dùng tiếng Anh hoặc tiếng Việt, nút xem hướng dẫn sẽ mở trang cùng ngôn ngữ.
 =使用說明新增英文版與越南文版；日課切換成英文或越南文時，「完整說明」會打開同語言的頁面。也修正離線快取：打開教學頁或介紹頁不會再蓋掉日課本身的離線版本。	Trang hướng dẫn nay có bản tiếng Anh và tiếng Việt; khi Inkday dùng tiếng Anh hoặc tiếng Việt, “Hướng dẫn đầy đủ” sẽ mở trang cùng ngôn ngữ. Đồng thời sửa bộ nhớ ngoại tuyến: mở trang hướng dẫn hay trang giới thiệu không còn ghi đè bản ngoại tuyến của Inkday.
+=番茄鐘開始了・點一下畫面，結束時才會響鈴，也會續上同步	Đã bắt đầu pomodoro · chạm vào màn hình để chuông có thể reo khi kết thúc và đồng bộ được tiếp tục
+=番茄鐘開始了・點一下畫面續上同步	Đã bắt đầu pomodoro · chạm vào màn hình để đồng bộ tiếp
+=靜心開始了・點一下畫面，結束時才會響鈴，也會續上同步	Đã bắt đầu thiền · chạm vào màn hình để chuông có thể reo khi kết thúc và đồng bộ được tiếp tục
+=靜心開始了・點一下畫面續上同步	Đã bắt đầu thiền · chạm vào màn hình để đồng bộ tiếp
+=番茄鐘繼續・點一下畫面，結束時才會響鈴，也會續上同步	Tiếp tục pomodoro · chạm vào màn hình để chuông có thể reo khi kết thúc và đồng bộ được tiếp tục
+=番茄鐘繼續・點一下畫面續上同步	Tiếp tục pomodoro · chạm vào màn hình để đồng bộ tiếp
+=靜心繼續・點一下畫面，結束時才會響鈴，也會續上同步	Tiếp tục thiền · chạm vào màn hình để chuông có thể reo khi kết thúc và đồng bộ được tiếp tục
+=靜心繼續・點一下畫面續上同步	Tiếp tục thiền · chạm vào màn hình để đồng bộ tiếp
+=從 iPhone 捷徑打開時，如果 Google 同步已經過期，第一次點畫面（原本就要點一下才會響鈴）會順便續上同步，帶著記住的帳號，不必再選帳號。捷徑教學頁也新增「每次都要重新登入 Google？」的說明。	Khi mở Inkday từ Phím tắt iPhone mà đồng bộ Google đã hết hạn, lần chạm đầu tiên vào màn hình (vốn cần để chuông reo) nay cũng gia hạn đồng bộ, dùng tài khoản đã nhớ — không cần chọn lại. Trang hướng dẫn Phím tắt cũng có thêm mục “Lần nào mở cũng phải đăng nhập Google lại?”.

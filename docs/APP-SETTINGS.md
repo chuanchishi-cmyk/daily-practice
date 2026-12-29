@@ -1095,3 +1095,9 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - guide.html 加上 hreflang（中、英、越三版互指）與英、越說明的連結；sitemap 加入兩頁；`en.html`、`vi.html` 與英越教學頁的頁尾改連同語言的說明（不再是 Guide (Chinese)）。
 - App 設定「說明與分享」的「完整說明」改用 `tutU('guide')`，依語言打開對應頁。
 - **sw.js 修正**：原本所有 `.html` 的導覽都存進 `./index.html` 這個快取鍵，打開介紹頁或教學頁後離線開日課，可能看到的是那一頁。改成只有 App 本體（`/`、`index.html`）存成 index.html，其他頁面用各自的網址快取。
+
+## 36bm. 捷徑打開時順便續上 Google 同步（2026-12-29，App 2026.12.29.8）
+- 問題：Google 給網頁的同步通行證（GIS token）只有一小時，沒有伺服器就拿不到 refresh token。從捷徑打開通常已超過一小時，每次都得點同步標籤續約，使用者感覺像「每次都要重新登入」。
+- 做法：`goSyncTap()`（在 `route()` 處理完 `#go=` 後、以及 `goSound()` 裡呼叫）：同步已開但過期時，預載 Google 登入元件，並在第一次 **click** 時呼叫 `gdConnect(false)`（`prompt:''`＋記住的 `login_hint`，通常視窗一閃就關）。用 click 而不是 pointerdown，因為 iPhone 上只有 click／touchend 算能開視窗的使用者操作。提示改成「點一下畫面，結束時才會響鈴，也會續上同步」；聲音已能播放時則是「點一下畫面續上同步」。只在捷徑打開時這樣做，平常打開日課仍是點同步標籤續約，避免點任何按鈕都跳視窗。
+- 每次都要輸入密碼的情況不是日課能處理的：Safari 私密瀏覽（每次清空）、或只在主畫面的日課登入過 Google（主畫面 App 和 Safari 的登入分開）。iphone.html 常見問題新增一題說明（英越版字典同步加上）。
+- 測試：`tools/tests/go-sync.js`（過期→第一次點畫面就續上、不要求同意；通行證有效或沒開同步→不跳登入）。

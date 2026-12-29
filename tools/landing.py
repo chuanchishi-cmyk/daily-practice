@@ -265,6 +265,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <section><h2>常見問題</h2>
 <details><summary>按下去之後沒有聲音？</summary><p>iPhone 不讓網頁在沒有點擊的情況下出聲。打開後先點一下畫面，結束時就會響鈴，鎖定畫面的播放／暫停也能用。</p></details>
 <details><summary>打開的日課沒有我的紀錄？</summary><p>捷徑會用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，iPhone 會把兩邊的資料分開存放。可以改成在 Safari 使用日課；或在原本的日課「設定 → 資料保護」下載備份檔，再到 Safari 打開的日課「從備份還原」。</p></details>
+<details><summary>每次打開都要重新登入 Google？</summary><p>為了保護帳號，Google 給網頁的同步通行證只有一小時，過期後要續一次。從捷徑打開後，第一次點畫面時日課會順便續上，通常視窗一閃就好，不必再選帳號。如果每次都要輸入密碼：先確認 Safari 不是在私密瀏覽（私密分頁每次都會清空）；另外，主畫面的日課和 Safari 的登入是分開的，捷徑用的是 Safari，所以要在 Safari 裡登入一次 Google。</p></details>
 <details><summary>想同時開勿擾模式？</summary><p>在第 3 步多加一個動作「設定專注模式」，選「勿擾」→「開啟」，把它拖到「打開 URL」上面。</p></details>
 <details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
 </section>

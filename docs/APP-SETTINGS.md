@@ -1111,3 +1111,10 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
   - 其他季節檢查過：春（嫩綠）、夏（淡青，降溫感合季節）、秋（蜜黃）都和時節相符，沒有同樣的問題。
 - **捷徑打開空白日課**：使用者回報從捷徑打開會像第一次使用（沒有紀錄、跳新手教學）。原因是捷徑用 Safari 打開網站版，和主畫面 App、claude.ai 版、私密瀏覽或其他 Safari 設定檔的資料都是分開的。`#go=` 打開時若這份日課是全新的（沒看過教學、沒有任何紀錄），設 `GO_FRESH`：不跳新手教學，今日頁上方顯示 `goFreshBanner()`（說明原因＋「連上 Google 同步，帶入紀錄」＋「怎麼解決」連到 `iphone.html#faq`，可關掉）。iphone.html 的常見問題「打開的日課沒有我的紀錄？」改寫成涵蓋這幾種情況，並建議兩邊都連同一個 Google 帳號。
 - 測試：`go-fresh.js`；`season-theme.js` 更新冬天的期望色。
+
+## 36bo. 主畫面 App 使用者的捷徑提醒（2026-12-29，App 2026.12.29.10）
+- 使用者確認：平常從主畫面的日課圖示使用。iPhone 的主畫面網頁 App 和 Safari 是兩份獨立的儲存空間，而「捷徑 → 打開 URL」只能打開 Safari，網站沒辦法讓捷徑直接打開主畫面 App，所以捷徑看到的一定是另一份日課。
+- 解法是讓兩份資料一致：兩邊都連同一個 Google 帳號同步（`gdMerge` 依每筆修改時間合併）。
+- `ishortHomeNote()`：在 iPhone 主畫面 App（`display-mode: standalone` 或 `navigator.standalone`）裡，「iPhone 一鍵開始」最上方說明這件事；還沒開同步就附「這裡先連上 Google 同步」。Safari 裡不顯示。
+- iphone.html（含英越版）開頭加上「開始之前」提醒。
+- 測試：`ishort-home.js`。

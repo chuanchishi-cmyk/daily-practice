@@ -294,3 +294,8 @@
 =怎麼解決	How to fix this
 =冬天的配色改得溫暖一些：初冬是帶暖的雪白配松綠，冬末轉為淡淡的梅紅；開場畫面的圓環跟著換色，紙紋也調淡，不再灰冷。	Winter colours are warmer now: early winter is a warm snow-white with pine green, and late winter turns a soft plum; the ring on the opening screen changes colour with it, and the paper texture is lighter — no longer grey and cold.
 =從 iPhone 捷徑打開的日課如果沒有紀錄，不再跳出新手教學，改在今日頁上方說明原因（Safari 和主畫面的日課、claude.ai 版資料是分開的），可以直接連上 Google 同步帶入紀錄。	If Inkday opened from an iPhone Shortcut has none of your records, it no longer shows the welcome tour; instead the Today page explains why (Safari, the home-screen Inkday and the claude.ai version keep separate data) and lets you connect Google sync to bring your records in.
+=你現在用的是主畫面上的日課。	You’re using Inkday from your home screen.
+=捷徑會用 Safari 打開另一份日課，兩邊的紀錄不互通。想讓兩邊一樣：這裡和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號。	The shortcut opens a separate copy of Inkday in Safari, and the two don’t share records. To keep them the same, connect the same Google account in “Settings → Data protection & sync” both here and in the Inkday Safari opens.
+=這裡已經連上 Google 同步，Safari 那一份也連上同一個帳號就好。	Google sync is already on here — just connect the same account in the Safari copy.
+=這裡先連上 Google 同步	Turn on Google sync here first
+=在主畫面的日課打開「iPhone 一鍵開始」時，會先說明捷徑打開的是 Safari 裡的另一份日課，並可以直接連上 Google 同步，讓兩邊紀錄一樣；捷徑教學頁開頭也加上「開始之前」的提醒。	In the home-screen Inkday, “iPhone one-tap start” now first explains that the shortcut opens a separate copy of Inkday in Safari, and lets you turn on Google sync right there so both have the same records; the Shortcuts guide also starts with a “Before you start” note.

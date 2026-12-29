@@ -295,3 +295,8 @@
 =怎麼解決	Cách khắc phục
 =冬天的配色改得溫暖一些：初冬是帶暖的雪白配松綠，冬末轉為淡淡的梅紅；開場畫面的圓環跟著換色，紙紋也調淡，不再灰冷。	Màu mùa đông ấm hơn: đầu đông là trắng tuyết ấm với xanh tùng, cuối đông chuyển sang hồng mai nhạt; vòng tròn ở màn hình mở đầu đổi màu theo, vân giấy cũng nhạt hơn — không còn xám lạnh.
 =從 iPhone 捷徑打開的日課如果沒有紀錄，不再跳出新手教學，改在今日頁上方說明原因（Safari 和主畫面的日課、claude.ai 版資料是分開的），可以直接連上 Google 同步帶入紀錄。	Nếu Inkday mở từ Phím tắt iPhone không có dữ liệu của bạn, ứng dụng không hiện phần giới thiệu nữa mà giải thích ở đầu trang Hôm nay (Safari, Inkday trên màn hình chính và bản claude.ai lưu dữ liệu riêng), và cho phép kết nối đồng bộ Google để mang dữ liệu sang.
+=你現在用的是主畫面上的日課。	Bạn đang dùng Inkday từ màn hình chính.
+=捷徑會用 Safari 打開另一份日課，兩邊的紀錄不互通。想讓兩邊一樣：這裡和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號。	Phím tắt mở một bản Inkday khác trong Safari, hai bên không chung dữ liệu. Muốn hai bên giống nhau: ở đây và ở Inkday mà Safari mở, đều vào “Cài đặt → Bảo vệ dữ liệu & đồng bộ” rồi kết nối cùng một tài khoản Google.
+=這裡已經連上 Google 同步，Safari 那一份也連上同一個帳號就好。	Ở đây đã bật đồng bộ Google — chỉ cần kết nối cùng tài khoản ở bản Safari.
+=這裡先連上 Google 同步	Bật đồng bộ Google ở đây trước
+=在主畫面的日課打開「iPhone 一鍵開始」時，會先說明捷徑打開的是 Safari 裡的另一份日課，並可以直接連上 Google 同步，讓兩邊紀錄一樣；捷徑教學頁開頭也加上「開始之前」的提醒。	Trong Inkday trên màn hình chính, mục “Bắt đầu một chạm trên iPhone” nay giải thích trước rằng phím tắt mở một bản Inkday khác trong Safari, và cho bật đồng bộ Google ngay tại đó để hai bên có cùng dữ liệu; trang hướng dẫn Phím tắt cũng có thêm lời nhắc “Trước khi bắt đầu”.

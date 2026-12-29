@@ -254,6 +254,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links">{nav}</span></nav>
 <div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">iPhone 一鍵開始：<br>做一個主畫面按鈕</h1>
 <p class="lead" style="font-size:17px;margin:0">用 iPhone 內建的「捷徑」App，做一個像 App 一樣的按鈕。之後不用打開日課找按鈕，一按就開始計時。大約 2 分鐘。</p></div>
+<p class="note" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><b>開始之前</b>：捷徑一定是用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，那是另一份資料，捷徑打開時會看不到你的紀錄。先在主畫面的日課和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號，兩邊的紀錄就會一樣。</p>
 <section><h2>先複製要用的網址</h2><p style="margin:0" class="note">一個按鈕對應一個網址。第一次建議先做「開始番茄鐘」。</p>{rows}</section>
 <section><h2>六個步驟</h2><ol class="sts">{steps}</ol></section>
 <section><h2>也可以放在這些地方</h2><ul style="margin:0;padding-left:20px">

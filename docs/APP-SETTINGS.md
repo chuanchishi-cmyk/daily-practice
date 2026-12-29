@@ -1069,3 +1069,4 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
   - claude.ai 版提示詞加上「用日常語境說話，必要時依調五事加一句飲食、睡眠、運動或作息的建議」，紀錄另附近況（`mzDaily`：昨晚睡眠與自評、今天專注分鐘、今天有沒有運動）。
 - **開場動畫**：卡頓主因是開場一開始就同時解析、執行約 1 MB 的 App 程式，圓環（SVG stroke）與模糊淡入都要用主執行緒。改成：插圖只用透明度＋縮放（GPU 合成，不受載入影響）；圓環、文字、飄落效果先暫停（`#splash:not(.play)`），等 `init()` 畫完（`window.__spReady`，兩個 animation frame 後）且標題字型載好（最多等 0.5 秒）才加 `.play`，播放約 3 秒後收起；最慢 3 秒一定開始。CPU 核心 ≤4、記憶體 ≤2 GB 或省流量模式，飄落效果減半；在背景分頁打開時直接略過。測試：`tools/tests/splash.js`（含 CPU 6 倍慢）。
 - **兩個版本對照**：設定的兩個摺疊合併成「網站版與 claude.ai 版」（`VCMP`／`versionsHTML`，標出目前用的版本，附搬資料的方法與另一版的連結）；使用說明頁同樣的對照表；網站版靜心頁加一行「claude.ai 版由 Claude 依禪修資料庫回覆、可以問禪修問題」；介紹頁常見問題補上版本差異（靜心、讀書計畫、英文、越南文）。
+- **名稱決定（2026-12-29）**：App Store 已有同名的「Inkday: Chinese Characters」（學中文字的閃卡 App）。日課是網頁 App、類別不同，決定保留，但一律寫成「Inkday 日課」不單用 Inkday；日後若要上架 App Store 或註冊商標，需重新評估名稱。

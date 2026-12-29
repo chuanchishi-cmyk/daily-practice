@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=21"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=22"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>日課使用說明｜加到手機主畫面、iPhone 捷徑與功能介紹</title>
 <meta name="description" content="日課使用說明：30 秒加到手機主畫面、iPhone 捷徑一鍵開始番茄鐘、資料存在哪裡，以及番茄鐘、計畫地圖、覺察日記與靜心等功能介紹。免下載、免註冊。">
@@ -51,6 +51,7 @@ a{color:var(--sage)}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 @media (max-width:520px){.feat{grid-template-columns:1fr}h1{font-size:28px}}
 code{overflow-wrap:anywhere;font-size:.9em}
+.vcmp{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.vcmp th,.vcmp td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.vcmp thead th{color:var(--muted);font-weight:600}.vcmp tbody th{font-weight:400;width:40%}
 </style>
 <script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
 </head>
@@ -180,8 +181,10 @@ code{overflow-wrap:anywhere;font-size:.9em}
     <li>建議<b>每週備份一次</b>，可以直接存到雲端硬碟或用 LINE 傳給自己。超過 7 天會提醒你。</li>
     <li>想讓手機和電腦自動同步：到「設定 → 資料保護與同步」用 Google 帳號登入。資料會存到<b>你自己的</b> Google 雲端硬碟（隱藏的 App 資料夾），日課沒有伺服器，看不到你的紀錄。上方出現「⟳ 點一下續上同步」時，點一下就會接著同步，不用重新登入。</li>
   </ul>
-  <h3>claude.ai 版</h3>
-  <p style="margin:0">日課也有放在 claude.ai 上的版本，功能相同，另外有雁書（Claude 讀完你的信，依你的情況回信，只在這個版本）、AI 建議、直接加入 Google 日曆。兩個版本的資料不互通，用「下載備份檔」再匯入就能搬過去。<a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">打開 claude.ai 版</a></p>
+  <h3 id="versions">網站版與 claude.ai 版</h3>
+  <p style="margin:0 0 8px">日課有兩個版本：這個網站版免登入、能加到手機主畫面；claude.ai 版需要登入 claude.ai，多了由 Claude 回覆的功能。</p>
+  <div style="overflow-x:auto"><table class="vcmp"><thead><tr><th></th><th>網站版（這裡）</th><th>claude.ai 版</th></tr></thead><tbody><tr><th scope="row">番茄鐘、計畫、日記、靜心計時等基本功能</th><td>✓</td><td>✓</td></tr><tr><th scope="row">雁書：Claude 讀信、依你的情況回信</th><td>—</td><td>✓</td></tr><tr><th scope="row">靜心回饋</th><td>依規則整理</td><td>Claude 依禪修資料庫回覆</td></tr><tr><th scope="row">問一個禪修問題</th><td>—</td><td>✓</td></tr><tr><th scope="row">我的節奏的 AI 建議</th><td>—</td><td>✓</td></tr><tr><th scope="row">加到手機主畫面、離線使用、鎖定畫面照樣響</th><td>✓</td><td>—</td></tr><tr><th scope="row">iPhone 捷徑一鍵開始</th><td>✓</td><td>—</td></tr><tr><th scope="row">介面語言</th><td>中文、English、Tiếng Việt</td><td>中文</td></tr><tr><th scope="row">資料存在哪裡</th><td>這台裝置的瀏覽器，可同步到自己的 Google 雲端硬碟</td><td>你的 claude.ai 帳號，換裝置也看得到</td></tr></tbody></table></div>
+  <p class="muted" style="margin:8px 0 0">兩個版本的資料不互通，用「下載備份檔」再到另一邊「從備份還原」就能搬過去。<a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">打開 claude.ai 版</a></p>
 </section>
 
 <p style="text-align:center"><a class="cta" href="./">開始使用日課</a></p>

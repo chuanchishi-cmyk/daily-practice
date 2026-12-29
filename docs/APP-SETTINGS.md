@@ -1080,3 +1080,11 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 日課裡三個「看圖文說明」（設定的手機 App 卡、LINE 內建瀏覽器提示、今日頁的加到主畫面提示）改連 `install.html`，文字改成「看圖文教學」；使用說明頁的安裝一節也加上連結。
 - **功能一覽評估**：設定「說明與分享」裡的「功能一覽」和使用說明頁、六個介紹頁的內容重複，放在設定裡多半是收合著沒被打開；各頁面的用途在「要顯示哪些頁面」也都有一句說明。決定從設定移除（連同 `featListHTML`、`featSum`、`featRecent` 與 `.featlist` 樣式），`GUIDE_FEAT` 仍保留給 build.py 產生使用說明頁的功能列表。「完整說明」按鈕兩個版本都顯示（claude.ai 版連到網站版的使用說明）。
 - 設定的「iPhone 一鍵開始」再簡化：一句說明＋「看圖文教學」按鈕＋三個可複製的網址＋一句「先點一下畫面」；六個文字步驟與 Safari 資料說明都只放在 `iphone.html`。
+
+## 36bk. 教學頁英文、越南文版（2026-12-29，App 2026.12.29.6）
+- 新增 `iphone-en.html`、`iphone-vi.html`、`install-en.html`、`install-vi.html`：由 `tools/landing_i18n.py` 從中文頁自動產生（`build.py` 執行時一起輸出，也列入 sitemap）。字典 `EN`／`VI` 涵蓋頁面文字與示意圖裡的 iOS、Chrome 介面字（用各系統實際的英文、越南文名稱，例如 Open URLs、Add to Home Screen、Thêm vào MH chính）；產生後若還有中文字殘留，build 會直接失敗並列出，改中文頁時記得補字典。
+- 頁首連結換成同語言的介紹頁與教學頁；canonical、`lang`、JSON-LD 的 inLanguage 都改成對應語言。
+- 示意圖為了較長的英、越文字調整版面：捷徑第 4 步 URL 框右移、第 6 步捷徑方塊加寬；Safari「加入主畫面」視窗的標題移到「取消／加入」下一行；Android 安裝視窗的按鈕靠右排。
+- App 內：`tutU(name)` 依 `APPLOC`／`APPLANG` 回傳 `name-vi.html`、`name-en.html` 或 `name.html`；設定的 iPhone 一鍵開始、手機 App 卡、LINE 提示、今日頁的加到主畫面提示都改用它。
+- `en.html`、`vi.html` 頁尾加上同語言教學頁的連結。
+- 修正：`APP_VER` 前幾次發版漏改，這次一併改成 2026.12.29.6。

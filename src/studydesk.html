@@ -1393,7 +1393,7 @@ function openWelcome(){const W=WELCOME(),w=W[WSTEP],last=WSTEP===W.length-1;
     ${lg?`<img class="wlogo" src="${lg}" alt="" width="56" height="56">`:''}
     <p class="wstep">${WSTEP+1} / ${W.length}</p>
     <h2 id="wT">${w[0]}</h2><p class="wbody">${w[1]}</p>${w[2]==='purpose'?purposeChips():''}
-    ${last&&STANDALONE?'<a class="wlink" href="install.html" target="_blank" rel="noopener">怎麼加到主畫面？看圖文教學 →</a>':''}${last?'<p class="muted" style="margin:2px 0 0">之後想再看一次，在「設定 → 使用說明」。</p>':''}
+    ${last&&STANDALONE?'<a class="wlink" href="'+tutU('install')+'" target="_blank" rel="noopener">怎麼加到主畫面？看圖文教學 →</a>':''}${last?'<p class="muted" style="margin:2px 0 0">之後想再看一次，在「設定 → 使用說明」。</p>':''}
     <div class="wdots" aria-hidden="true">${W.map((_,i)=>`<i class="${i===WSTEP?'on':''}"></i>`).join('')}</div>
     <div class="wact">${last?'':'<button class="ghost" data-act="wSkip">略過</button>'}<button class="pri" data-act="wNext">${last?'開始今天':'下一步'}</button></div></div></div>`}
 function maybeWelcome(){if(lsGet('sd-welcome',false))return;if(Object.keys(S.days).length||Object.keys(S.projects).length){lsSet('sd-welcome',true);return}setTimeout(()=>{if(!$('#modal').innerHTML&&!document.getElementById('splash')){WSTEP=0;openWelcome()}else setTimeout(maybeWelcome,800)},300)}
@@ -1401,7 +1401,7 @@ function mobileCardHTML(){
   if(!STANDALONE)return '';
   const phone=matchMedia('(max-width:820px), (orientation:landscape) and (max-height:500px) and (pointer:coarse)').matches||/iPhone|Android.+Mobile/i.test(navigator.userAgent);
   const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(phone)return inst?'':`<section class="card" style="margin-bottom:16px"><h2>把日課變成手機 App</h2><p class="muted" style="margin:0 0 10px">${/iPhone|iPad/.test(navigator.userAgent)?'點 Safari 下方的「分享」，選「加入主畫面」。':'點 Chrome 右上角「⋮」，選「安裝應用程式」或「加到主畫面」。'}之後從主畫面打開，就像一般 App，資料也比較不會被瀏覽器清除。</p><a class="btn sm" href="install.html" target="_blank" rel="noopener">看圖文教學</a></section>`;
+  if(phone)return inst?'':`<section class="card" style="margin-bottom:16px"><h2>把日課變成手機 App</h2><p class="muted" style="margin:0 0 10px">${/iPhone|iPad/.test(navigator.userAgent)?'點 Safari 下方的「分享」，選「加入主畫面」。':'點 Chrome 右上角「⋮」，選「安裝應用程式」或「加到主畫面」。'}之後從主畫面打開，就像一般 App，資料也比較不會被瀏覽器清除。</p><a class="btn sm" href="${tutU('install')}" target="_blank" rel="noopener">看圖文教學</a></section>`;
   return `<section class="card" style="margin-bottom:16px"><div class="mobcard"><img src="qr.png" alt="日課手機版 QR code" width="132" height="132"><div><h2 style="margin:0 0 6px">在手機上使用</h2><p class="muted" style="margin:0 0 10px">用手機相機掃描左邊的 QR code，打開後加到主畫面，就是一個 App。想讓電腦和手機的紀錄一致，在兩邊都用同一個 Google 帳號開啟同步。</p><div class="row"><button class="sm" data-act="qrBig">放大 QR code</button><a class="btn sm" href="guide.html" target="_blank" rel="noopener">安裝說明</a></div></div></div></section>`;
 }
 const COLN=['青瓷','琥珀','紫藤','天青','赤陶','苔綠','藕荷','橄欖','栗棕','松綠','海棠','黛藍'];
@@ -1478,7 +1478,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.25.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.29.6'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -1525,7 +1525,7 @@ async function init(){
   }else goLocal('nologin');
 }
 function inAppHint(){if(!STANDALONE||!/\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent))return '';const ios=/iPhone|iPad/.test(navigator.userAgent);
-  return `<div class="banner" style="border-color:var(--accent)"><b>你正在 LINE 裡面開啟。</b>想把日課加到主畫面、讓資料穩定保存，請先點右下角（或右上角）的「⋯」，選「${ios?'用 Safari 開啟':'用預設瀏覽器開啟'}」。<a href="install.html">看圖文教學</a></div>`}
+  return `<div class="banner" style="border-color:var(--accent)"><b>你正在 LINE 裡面開啟。</b>想把日課加到主畫面、讓資料穩定保存，請先點右下角（或右上角）的「⋯」，選「${ios?'用 Safari 開啟':'用預設瀏覽器開啟'}」。<a href="${tutU('install')}">看圖文教學</a></div>`}
 function localBanner(){
   if(backend!=='local')return inAppHint();
   if(gdAvail()&&GD.on){if(gdHealthy())return inAppHint();const a=gdAgeDays();return inAppHint()+`<div class="banner row sb"><span>Google 同步暫停了（${a!==null?'上次同步是 '+a+' 天前':'還沒同步成功'}），新的紀錄目前只在這台裝置。點一下就續上，不用重新選帳號。</span><button class="sm sec" data-act="gdNow">續上同步</button></div>`}
@@ -1640,10 +1640,11 @@ const savP=()=>lsSet('sd-pomo',P);
 function modeSec(m){const p=cfg().pomo;return Math.round((m==='work'?p.work:m==='short'?p.short:p.long)*60)}
 function pLeft(){return P.running?Math.max(0,(P.endAt-Date.now())/1000):(P.left??modeSec(P.mode))}
 // iPhone 捷徑（一鍵開始）：網址都指向網站版（claude.ai 版的網址不能帶 #go=）
+const tutU=n=>n+(window.APPLOC==='vi'?'-vi':window.APPLANG==='en'?'-en':'')+'.html';
 const GO_BASE=/\.github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://chuanchishi-cmyk.github.io/daily-practice/';
 const GO_LINKS=[['pomo','開始番茄鐘（專注）'],['med10','開始 10 分鐘靜心'],['pause','暫停或繼續']];
 function ishortHTML(){return `<p style="margin-top:0">用 iPhone 內建的「捷徑」App 做一個主畫面按鈕，一按就開始計時。照圖文教學做，大約 2 分鐘。</p>
-  <a class="btn pri" href="${GO_BASE}iphone.html" target="_blank" rel="noopener">看圖文教學</a>
+  <a class="btn pri" href="${GO_BASE}${tutU('iphone')}" target="_blank" rel="noopener">看圖文教學</a>
   <h3 style="margin:16px 0 4px">教學中會用到的網址</h3>
   <div class="list">${GO_LINKS.map(([g,n])=>`<div class="li goln"><span class="grow"><b>${n}</b><span class="muted num" data-nt>${esc(GO_BASE)}#go=${g}</span></span><button class="sm" data-act="goCopy" data-v="${g}">複製</button></div>`).join('')}</div>
   <p class="muted" style="margin:10px 0 0">打開後先點一下畫面，結束時才會響鈴。</p>${STANDALONE?'':'<p class="muted" style="margin:6px 0 0">捷徑會打開網站版的日課，資料和這裡不互通。</p>'}`}
@@ -2158,6 +2159,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-29',lv:'minor',t:'iPhone 一鍵開始、加到主畫面兩個圖文教學頁新增英文版與越南文版；日課切換成英文或越南文時，「看圖文教學」會打開同語言的頁面。'},
  {d:'2026-12-29',lv:'minor',t:'新增「加到手機主畫面」圖文教學頁：iPhone、Android、電腦三種裝置，每一步都有示意圖，自動選好你的裝置；設定與使用說明的「看圖文說明」都連到這裡。設定的「說明與分享」拿掉重複的功能一覽（使用說明頁與介紹頁已有），claude.ai 版也能打開完整說明'},
  {d:'2026-12-29',lv:'minor',t:'iPhone 一鍵開始改成圖文教學：新增教學頁，六個步驟每一步都有示意圖、標出要點的位置，網址可以直接複製；設定裡的說明改成一步一個動作，並提醒捷徑用 Safari 打開時資料和主畫面圖示分開'},
  {d:'2026-12-29',lv:'minor',t:'靜心回饋加入日常語境：依《小止觀》調飲食、睡眠、身體、呼吸與心，新增「吃太飽或太餓」「沒睡好」「久坐沒運動」「剛下班很忙」四種情況與九段新教導；claude.ai 版回覆也會參考你昨晚的睡眠、今天的專注與運動。開場動畫改成等 App 載入好才播放圓環與文字，慢的手機也不卡；設定與使用說明新增「網站版與 claude.ai 版」對照表'},

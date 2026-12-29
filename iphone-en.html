@@ -73,15 +73,15 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <li><b>Control Center</b> (iOS 18 and later): swipe down from the top right → “+” at the top left → “Add a Control” → search “Shortcuts” → choose your shortcut.</li>
 <li><b>Action button</b> (iPhone 15 Pro and later): Settings → Action Button → swipe to “Shortcut” → choose your shortcut.</li>
 </ul></section>
-<section><h2>FAQ</h2>
+<section id="faq"><h2>FAQ</h2>
 <details><summary>No sound after tapping it?</summary><p>iPhone won’t let a web page play sound until you tap it. After it opens, tap the screen once; the bell will ring at the end and the lock-screen play/pause will work.</p></details>
-<details><summary>My records aren’t there when it opens?</summary><p>The shortcut opens Inkday in Safari. If you usually use the home-screen icon, iPhone keeps the two sets of data separate. Either use Inkday in Safari, or download a backup under “Settings → Data protection” in your usual Inkday and “Restore from backup” in the one Safari opens.</p></details>
+<details><summary>My records aren’t there when it opens?</summary><p>The shortcut opens the website version of Inkday in Safari. In these cases your records aren’t in Safari’s copy: you normally use the Inkday icon on your home screen (home-screen apps and Safari store data separately); you normally use the claude.ai version; or Safari is in Private Browsing or using a different Safari profile. The easiest fix: in both your usual Inkday and the one Safari opens, go to “Settings → Data protection & sync” and connect the same Google account — your records will then sync automatically. The claude.ai version can’t use Google sync; download a backup there, then use “Restore from backup” in the Inkday Safari opens.</p></details>
 <details><summary>Asked to sign in to Google every time?</summary><p>To protect your account, Google gives web pages a sync pass that lasts only one hour, so it needs renewing after that. When you open Inkday from the shortcut, your first tap on the screen renews it as well — usually a window just flashes and you don’t have to pick your account again. If you have to type your password every time: make sure Safari isn’t in Private Browsing (private tabs are wiped each time). Also, the Inkday icon on your home screen and Safari keep separate sign-ins; the shortcut uses Safari, so sign in to Google once in Safari.</p></details>
 <details><summary>Turn on Do Not Disturb at the same time?</summary><p>In step 3, add another action, “Set Focus”, choose “Do Not Disturb” → “On”, and drag it above “Open URLs”.</p></details>
 <details><summary>Can it start a 20-minute pomodoro?</summary><p>The pomodoro length follows your Inkday settings; change it to 20 minutes under “Settings → Pomodoro” and the shortcut will start 20-minute sessions.</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">Open Inkday →</a></p>
-<footer>Inkday · <a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<span>v2026.12.29.8</span></footer>
+<footer>Inkday · <a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<span>v2026.12.29.9</span></footer>
 </div>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('Long-press to select and copy:',u)})}else{prompt('Long-press to select and copy:',u)}});</script>
 </body>

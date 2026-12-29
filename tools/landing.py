@@ -262,9 +262,9 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <li><b>控制中心</b>（iOS 18 以上）：從右上角往下滑 → 左上角「＋」→「加入控制項目」→ 搜尋「捷徑」→ 選你的捷徑。</li>
 <li><b>動作按鈕</b>（iPhone 15 Pro 以上）：「設定」→「動作按鈕」→ 滑到「捷徑」→ 選你的捷徑。</li>
 </ul></section>
-<section><h2>常見問題</h2>
+<section id="faq"><h2>常見問題</h2>
 <details><summary>按下去之後沒有聲音？</summary><p>iPhone 不讓網頁在沒有點擊的情況下出聲。打開後先點一下畫面，結束時就會響鈴，鎖定畫面的播放／暫停也能用。</p></details>
-<details><summary>打開的日課沒有我的紀錄？</summary><p>捷徑會用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，iPhone 會把兩邊的資料分開存放。可以改成在 Safari 使用日課；或在原本的日課「設定 → 資料保護」下載備份檔，再到 Safari 打開的日課「從備份還原」。</p></details>
+<details><summary>打開的日課沒有我的紀錄？</summary><p>捷徑會用 Safari 打開網站版日課。下面幾種情況，你的紀錄都不在 Safari 這一份：平常從主畫面的日課圖示使用（主畫面 App 和 Safari 的資料分開存放）；平常用 claude.ai 版；Safari 開著私密瀏覽，或用了另一個 Safari 設定檔。最省事的做法：在原本的日課和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號，紀錄就會自動同步。claude.ai 版不能用 Google 同步，可以在 claude.ai 版下載備份檔，再到 Safari 打開的日課「從備份還原」。</p></details>
 <details><summary>每次打開都要重新登入 Google？</summary><p>為了保護帳號，Google 給網頁的同步通行證只有一小時，過期後要續一次。從捷徑打開後，第一次點畫面時日課會順便續上，通常視窗一閃就好，不必再選帳號。如果每次都要輸入密碼：先確認 Safari 不是在私密瀏覽（私密分頁每次都會清空）；另外，主畫面的日課和 Safari 的登入是分開的，捷徑用的是 Safari，所以要在 Safari 裡登入一次 Google。</p></details>
 <details><summary>想同時開勿擾模式？</summary><p>在第 3 步多加一個動作「設定專注模式」，選「勿擾」→「開啟」，把它拖到「打開 URL」上面。</p></details>
 <details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
@@ -369,7 +369,7 @@ var h=location.hash.slice(1);show(['ios','android','pc'].indexOf(h)>=0?h:def);ad
 <div class="pane" id="android">{ol(android)}</div>
 <div class="pane" id="pc">{ol(pcs)}<p class="note">Mac 的 Safari：上方選單「檔案」→「加入 Dock」。不想安裝的話，加入書籤也可以。</p></div>
 </section>
-<section><h2>常見問題</h2>
+<section id="faq"><h2>常見問題</h2>
 <details><summary>為什麼要加到主畫面？</summary><p>從主畫面打開的日課像一般 App：全螢幕、沒有網路也能記錄、螢幕鎖定時番茄鐘照樣響。iPhone 的 Safari 會清掉 7 天沒開的網站資料，主畫面的 App 不會。</p></details>
 <details><summary>加到主畫面後，之前的紀錄不見了？</summary><p>iPhone 會把 Safari 和主畫面 App 的資料分開存放。先在 Safari 打開的日課「設定 → 資料保護」按「下載備份檔」，再到主畫面的日課按「從備份還原」。</p></details>
 <details><summary>從 LINE 或 Instagram 打開，找不到「加入主畫面」？</summary><p>App 裡的瀏覽器不能加到主畫面。先點「⋯」選「用 Safari 開啟」（Android 選「用預設瀏覽器開啟」），再照上面的步驟。</p></details>

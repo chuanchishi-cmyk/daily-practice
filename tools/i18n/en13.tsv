@@ -288,3 +288,9 @@
 =靜心繼續・點一下畫面，結束時才會響鈴，也會續上同步	Meditation resumed · tap the screen so the bell can ring at the end and sync can resume
 =靜心繼續・點一下畫面續上同步	Meditation resumed · tap the screen to resume sync
 =從 iPhone 捷徑打開時，如果 Google 同步已經過期，第一次點畫面（原本就要點一下才會響鈴）會順便續上同步，帶著記住的帳號，不必再選帳號。捷徑教學頁也新增「每次都要重新登入 Google？」的說明。	When you open Inkday from an iPhone Shortcut and Google sync has expired, your first tap on the screen (already needed for the bell) now renews sync too, using your remembered account — no need to pick it again. The Shortcuts guide also explains “Asked to sign in to Google every time?”.
+=這裡沒有你的紀錄。	Your records aren’t here.
+=捷徑會用 Safari 打開日課；如果你平常是從主畫面的日課圖示或 claude.ai 版使用，兩邊的資料是分開的。	The shortcut opens Inkday in Safari; if you usually use the Inkday icon on your home screen or the claude.ai version, their data is kept separately.
+=連上 Google 同步，帶入紀錄	Connect Google sync to bring in your records
+=怎麼解決	How to fix this
+=冬天的配色改得溫暖一些：初冬是帶暖的雪白配松綠，冬末轉為淡淡的梅紅；開場畫面的圓環跟著換色，紙紋也調淡，不再灰冷。	Winter colours are warmer now: early winter is a warm snow-white with pine green, and late winter turns a soft plum; the ring on the opening screen changes colour with it, and the paper texture is lighter — no longer grey and cold.
+=從 iPhone 捷徑打開的日課如果沒有紀錄，不再跳出新手教學，改在今日頁上方說明原因（Safari 和主畫面的日課、claude.ai 版資料是分開的），可以直接連上 Google 同步帶入紀錄。	If Inkday opened from an iPhone Shortcut has none of your records, it no longer shows the welcome tour; instead the Today page explains why (Safari, the home-screen Inkday and the claude.ai version keep separate data) and lets you connect Google sync to bring your records in.

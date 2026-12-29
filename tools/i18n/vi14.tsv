@@ -185,3 +185,17 @@
 =手機版修正：目標準備頁上方的目標倒數不再被撐得很高；統計的科目分配在手機上改成名稱一行、長條在下，長名稱不會壓到長條，電腦版名稱欄加寬；找不到名稱的標籤（例如計畫的舊紀錄）顯示計畫名稱或「未分類」，不再出現一串代碼	Sửa trên điện thoại: đếm ngược mục tiêu ở đầu trang Chuẩn bị mục tiêu không còn bị kéo cao; phân bổ môn trong Thống kê trên điện thoại để tên một dòng, thanh ở dưới, tên dài không đè lên thanh, trên máy tính cột tên rộng hơn; nhãn không tìm thấy tên (như bản ghi cũ của kế hoạch) hiện tên kế hoạch hoặc “Chưa phân loại” thay vì một chuỗi mã
 =四季換紙：春是雲龍紙（輕、長而柔的纖維）、夏是蟬翼宣（最薄、清涼）、秋是竹紙（短纖維、溫暖）、冬是厚棉紙（雲紋厚、顆粒粗）；深色模式改成夜紙，只留細顆粒與淡雲紋，不再像石紋	Mỗi mùa một loại giấy: mùa xuân là giấy vân rồng (nhẹ, sợi dài mềm), mùa hạ là giấy cánh ve (mỏng nhất, mát), mùa thu là giấy tre (sợi ngắn, ấm), mùa đông là giấy bông dày (vân mây đậm, hạt thô). Chế độ tối đổi sang giấy đêm, chỉ giữ hạt mịn và vân mây nhạt, không còn giống vân đá
 =英文名改為 Inkday（副標：番茄鐘・讀書計畫・習慣追蹤）；新增番茄鐘、讀書計畫與考試倒數、習慣追蹤、靜心計時，以及英文、越南文的介紹頁，讓第一次來的人更快知道日課能做什麼	Tên tiếng Anh nay là Inkday (Pomodoro, kế hoạch học tập, theo dõi thói quen); thêm các trang giới thiệu Pomodoro, kế hoạch học tập và đếm ngược kỳ thi, theo dõi thói quen, hẹn giờ thiền, cùng trang tổng quan tiếng Anh và tiếng Việt, giúp người mới nhanh chóng biết ứng dụng làm được gì
+=問一個禪修問題	Hỏi một câu về thiền
+=Claude 依禪修資料庫回答	Claude trả lời dựa trên thư viện thiền
+=例：數息時一直數錯，要從頭數嗎？坐久了腿麻怎麼辦？	Ví dụ: Đếm hơi thở cứ đếm sai, có nên đếm lại từ đầu? Ngồi lâu bị tê chân thì sao?
+=回答會依妙境長老、智者大師、聖嚴法師等老師的教導，不取代老師的指導。	Câu trả lời dựa trên lời dạy của các vị thầy như Trưởng lão Diệu Cảnh, Đại sư Trí Giả, Pháp sư Thánh Nghiêm, không thay thế sự hướng dẫn của thầy.
+=請教	Hỏi
+=正在翻閱資料庫…	Đang tra thư viện…
+=現在連不上 Claude，或還沒允許日課使用 Claude。重新整理頁面後再試一次。	Hiện không kết nối được Claude, hoặc ứng dụng chưa được phép dùng Claude. Hãy tải lại trang rồi thử lại.
+=由 Claude 依禪修資料庫回覆	Claude trả lời dựa trên thư viện thiền
+=由 Claude 依禪修資料庫回覆・參考：	Claude trả lời dựa trên thư viện thiền · tham khảo: 
+=Claude 正在讀你的紀錄，翻閱禪修資料庫…	Claude đang đọc ghi chép của bạn và tra thư viện thiền…
+=現在連不上 Claude，先看依規則整理的回饋	Hiện không kết nối được Claude, tạm xem phản hồi tiêu chuẩn
+=多寫幾個字吧	Viết thêm vài chữ nhé
+=請先照顧自己：可以撥打安心專線 1925、生命線 1995（24 小時）	Hãy chăm sóc bản thân trước: ở Đài Loan có thể gọi 1925 hoặc đường dây 1995 (24 giờ), hoặc số khẩn cấp tại nơi bạn ở
+=claude.ai 版的靜心：回饋改由 Claude 依禪修資料庫（妙境長老、智者大師、聖嚴法師等老師的教導）回覆，先挑出和你這次紀錄最相關的幾段再回答；新增「問一個禪修問題」，可以直接請教練習上的疑問。網站版維持原本的回饋	Thiền trên bản claude.ai: phản hồi nay do Claude viết dựa trên thư viện thiền (lời dạy của Trưởng lão Diệu Cảnh, Đại sư Trí Giả, Pháp sư Thánh Nghiêm và các vị khác), trước hết chọn những đoạn sát nhất với ghi chép của bạn; thêm ô “Hỏi một câu về thiền” để hỏi về việc thực hành. Bản web giữ phản hồi như cũ

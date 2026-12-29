@@ -184,3 +184,17 @@
 =手機版修正：目標準備頁上方的目標倒數不再被撐得很高；統計的科目分配在手機上改成名稱一行、長條在下，長名稱不會壓到長條，電腦版名稱欄加寬；找不到名稱的標籤（例如計畫的舊紀錄）顯示計畫名稱或「未分類」，不再出現一串代碼	Phone fixes: goal countdowns at the top of Goal prep no longer stretch tall; on phones the subject breakdown in Stats puts the name on one line with the bar below, so long names no longer overlap the bar, and the name column is wider on computers; tags whose name can’t be found (such as older plan records) show the plan name or “Uncategorised” instead of a code
 =四季換紙：春是雲龍紙（輕、長而柔的纖維）、夏是蟬翼宣（最薄、清涼）、秋是竹紙（短纖維、溫暖）、冬是厚棉紙（雲紋厚、顆粒粗）；深色模式改成夜紙，只留細顆粒與淡雲紋，不再像石紋	A different paper for each season: unryu paper in spring (light, long soft fibres), cicada-wing xuan paper in summer (thinnest, cool), bamboo paper in autumn (short fibres, warm) and thick cotton paper in winter (heavy mottling, coarse grain). Dark mode now uses a night paper with only fine grain and soft mottling, so it no longer looks like stone
 =英文名改為 Inkday（副標：番茄鐘・讀書計畫・習慣追蹤）；新增番茄鐘、讀書計畫與考試倒數、習慣追蹤、靜心計時，以及英文、越南文的介紹頁，讓第一次來的人更快知道日課能做什麼	The English name is now Inkday (Pomodoro, study planner, habit tracker); new introduction pages for the Pomodoro timer, study planner and exam countdowns, habit tracking and the meditation timer, plus English and Vietnamese overviews, so newcomers can quickly see what the app does
+=問一個禪修問題	Ask a meditation question
+=Claude 依禪修資料庫回答	Claude answers from the meditation library
+=例：數息時一直數錯，要從頭數嗎？坐久了腿麻怎麼辦？	e.g. I keep losing count of my breaths — should I start over? My legs go numb after sitting a while.
+=回答會依妙境長老、智者大師、聖嚴法師等老師的教導，不取代老師的指導。	Answers draw on teachers such as Venerable Miaojing, Master Zhiyi and Master Sheng Yen, and don’t replace guidance from a teacher.
+=請教	Ask
+=正在翻閱資料庫…	Looking through the library…
+=現在連不上 Claude，或還沒允許日課使用 Claude。重新整理頁面後再試一次。	Can’t reach Claude right now, or the app hasn’t been allowed to use Claude yet. Reload the page and try again.
+=由 Claude 依禪修資料庫回覆	Written by Claude from the meditation library
+=由 Claude 依禪修資料庫回覆・參考：	Written by Claude from the meditation library · drawing on: 
+=Claude 正在讀你的紀錄，翻閱禪修資料庫…	Claude is reading your notes and the meditation library…
+=現在連不上 Claude，先看依規則整理的回饋	Can’t reach Claude right now — here is the standard feedback for now
+=多寫幾個字吧	Write a few more words
+=請先照顧自己：可以撥打安心專線 1925、生命線 1995（24 小時）	Please take care of yourself first: in Taiwan you can call 1925 or Lifeline 1995 (24 hours), or your local emergency number
+=claude.ai 版的靜心：回饋改由 Claude 依禪修資料庫（妙境長老、智者大師、聖嚴法師等老師的教導）回覆，先挑出和你這次紀錄最相關的幾段再回答；新增「問一個禪修問題」，可以直接請教練習上的疑問。網站版維持原本的回饋	Meditation in the claude.ai version: feedback is now written by Claude from a meditation library (teachings of Venerable Miaojing, Master Zhiyi, Master Sheng Yen and others), first picking the passages most relevant to your notes; new “Ask a meditation question” box for questions about your practice. The website version keeps its existing feedback

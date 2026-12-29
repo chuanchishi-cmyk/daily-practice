@@ -10,18 +10,18 @@ head='''<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=20"><\\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=21"><\\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="日課：番茄鐘、月曆、統計、論文地圖、覺察日記與靜心，每天一點，日積月累。資料只存在你的瀏覽器。">
+<meta name="description" content="Inkday 日課：免費的番茄鐘、讀書計畫與考試倒數、習慣追蹤，加上作息觀測與靜心計時。免下載、免註冊，加到手機主畫面就是 App，資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="日課 Daily Practice｜番茄鐘、讀書計時、靜心與習慣追蹤">
+<meta property="og:title" content="Inkday 日課｜番茄鐘・讀書計畫・習慣追蹤">
 <meta property="og:description" content="番茄鐘、論文地圖、覺察日記與靜心。免下載、免註冊，加到手機主畫面就是 App。">
 <meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
 <meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/">
 <meta name="google-site-verification" content="-Bll2sHb96rgkMB_by2s3tlGC8hrQsXs97dnOnlehzA">
 <link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"日課 Daily Practice","alternateName":["日課","Daily Practice"],"url":"https://chuanchishi-cmyk.github.io/daily-practice/","description":"免下載、免註冊的每日練習工作台：番茄鐘與讀書計時、月曆與統計、計畫地圖、覺察日記、靜心計時與每日小語。加到手機主畫面就是 App，資料只存在你的瀏覽器。","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, Android, Windows, macOS, Linux（網頁瀏覽器）","browserRequirements":"需要支援 JavaScript 的現代瀏覽器","inLanguage":["zh-Hant","en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"image":"https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png","featureList":["番茄鐘與白噪音","讀書與工作計時","月曆與統計","計畫地圖","覺察日記","靜心計時","今日收尾","iPhone 捷徑一鍵開始"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Inkday 日課","alternateName":["Inkday","日課","Daily Practice"],"url":"https://chuanchishi-cmyk.github.io/daily-practice/","description":"免下載、免註冊的每日練習工作台：番茄鐘與讀書計時、月曆與統計、計畫地圖、覺察日記、靜心計時與每日小語。加到手機主畫面就是 App，資料只存在你的瀏覽器。","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, Android, Windows, macOS, Linux（網頁瀏覽器）","browserRequirements":"需要支援 JavaScript 的現代瀏覽器","inLanguage":["zh-Hant","en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"image":"https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png","featureList":["番茄鐘與白噪音","讀書與工作計時","月曆與統計","計畫地圖","覺察日記","靜心計時","今日收尾","iPhone 捷徑一鍵開始"]}</script>
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -36,7 +36,7 @@ head='''<!doctype html>
 <script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
 '''
 te=body.index('</title>')+len('</title>')
-body=body.replace('<title>日課</title>','<title>日課 Daily Practice｜番茄鐘、讀書計時、靜心與習慣追蹤</title>',1)
+body=body.replace('<title>日課</title>','<title>Inkday 日課｜番茄鐘・讀書計畫・習慣追蹤</title>',1)
 te=body.index('</title>')+len('</title>')
 out=head+body[:te]+'\n</head>\n<body>\n'+body[te:]+'\n</body>\n</html>\n'
 io.open(os.path.join(ROOT,'index.html'),'w',encoding='utf8').write(out)
@@ -75,5 +75,9 @@ print('built')
 # sitemap.xml：三個公開頁面，lastmod 用今天（每次發版都會更新）
 import datetime
 _d=datetime.date.today().isoformat()
-_u=[('',1.0,'weekly'),('guide.html',0.8,'weekly'),('privacy.html',0.3,'yearly')]
+# 主題介紹頁（tools/landing.py）
+import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import landing
+_lp=landing.build(ROOT,'版本 '+ver)
+_u=[('',1.0,'weekly')]+[(f,0.9,'monthly') for f in _lp]+[('guide.html',0.8,'weekly'),('privacy.html',0.3,'yearly')]
 io.open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{_d}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n' for u,p,f in _u)+'</urlset>\n')

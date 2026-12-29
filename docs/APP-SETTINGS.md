@@ -1041,3 +1041,13 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
   - 四季關閉（沒有 `data-season`）用原本的通用紙紋。
 - 深色模式（系統深色或手動深色）一律用「夜紙」：只留細顆粒與很淡的雲紋，纖維幾乎去掉（淺色纖維在暗底上像刮痕、石紋），整體 .13。深色規則寫在四季規則之後，同樣的權重下深色優先。
 - 測試：`paper-bg.js` 另檢查四季紋路互不相同、深色用夜紙。
+
+## 36bf. Inkday 品牌、主題介紹頁、外部連結（2026-12-29，App 2026.12.29.1）
+- **名稱**：英文名 Inkday，副標「番茄鐘・讀書計畫・習慣追蹤」。中文名仍是「日課」；寫在一起時是「Inkday 日課」。
+  - 網站版首頁標題 `Inkday 日課｜番茄鐘・讀書計畫・習慣追蹤`、描述、og:title、JSON-LD（name「Inkday 日課」，alternateName 含 Inkday、日課、Daily Practice）都在 `tools/build.py`。
+  - 側邊欄品牌字樣下方改成 Inkday；manifest 的 name 改成「Inkday 日課」，short_name 維持「日課」（已加到主畫面的人圖示名稱不變）。
+  - 英文翻譯裡的 Daily Practice、Rike，越南文的 Nhật Khóa，全部改成 Inkday。
+- **主題介紹頁**（`tools/landing.py`，build.py 每次產生，並加入 sitemap）：`pomodoro.html`、`study-planner.html`、`habit-tracker.html`、`meditation-timer.html`、`en.html`、`vi.html`。每頁：關鍵字標題與描述、canonical、WebPage＋FAQPage JSON-LD、hreflang（英越頁與番茄鐘頁）、手機截圖（`img/*.webp`）、功能格、使用步驟、常見問題、互相連結、開始使用按鈕。要改內容就改 `PAGES` 再跑 build.py。截圖用 `playwright` 依假資料重拍，存成 720px 寬的 webp。
+- 使用說明頁新增「功能介紹」一節連到各主題頁；README 改寫成產品介紹並列出主題頁。
+- **外部連結**：`docs/推廣文案.md` 有 Dcard、PTT、Threads、方格子、Reddit 的分享文案與注意事項（先看版規、別灌水）。
+- **Search Console**：約兩週後看「成效」報表（查詢字詞、曝光、點擊、平均排名），再依實際的搜尋字詞調整主題頁的標題與描述。

@@ -7,7 +7,7 @@ J=lambda x: json.dumps(x, ensure_ascii=False)
 BAN=re.compile('卦|卜|占卜|易學|易經|玄學|吉凶|凶|吉|算命|命理|運勢|爻|乾坤')
 TR=[]  # (zh,en,vi)
 def tr(t):
-    zh,en,vi=t; TR.append((zh,en.replace('日課','Daily Practice'),vi.replace('日課','Nhật Khóa'))); return zh
+    zh,en,vi=t; TR.append((zh,en.replace('日課','Inkday'),vi.replace('日課','Inkday'))); return zh
 def load(n):
     sp=importlib.util.spec_from_file_location(n, R+'tools/content/'+n+'.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 mods=[load(os.path.basename(f)[:-3]) for f in sorted(glob.glob(R+'tools/content/batch*.py'))]

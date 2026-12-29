@@ -1,12 +1,12 @@
-0	Daily Practice: Pomodoro timer, calendar, stats, thesis map, awareness journal and meditation. A little every day adds up. Your data stays in your browser.
-1	Daily Practice
+0	Inkday: Pomodoro timer, calendar, stats, thesis map, awareness journal and meditation. A little every day adds up. Your data stays in your browser.
+1	Inkday
 2	Pomodoro, thesis map, awareness journal and meditation. No download, no sign-up — add it to your home screen and it works like an app.
-3	Daily Practice
+3	Inkday
 4	Not like me
 5	Very like me
 6	Foggy
 7	Sharp
-8	Daily Practice splash screen
+8	Inkday splash screen
 9	A little every day adds up
 10	Tap anywhere to enter
 11	Every day is a good day
@@ -104,16 +104,16 @@
 107	Never synced
 108	Sync now
 109	Stop syncing
-110	Turn on sync with the same Google account on each device and your records merge automatically. Data lives in a hidden app folder in your own Google Drive — only Daily Practice can read it, and it doesn't use the file space you see.
+110	Turn on sync with the same Google account on each device and your records merge automatically. Data lives in a hidden app folder in your own Google Drive — only Inkday can read it, and it doesn't use the file space you see.
 111	Sign in with Google and your phone and computer stay in sync automatically — you'll always have a cloud backup, too.
 112	Start syncing with Google
-113	Data is saved only to your own Google Drive (a hidden app folder). Daily Practice has no server and can't see your records.
-114	Welcome to Daily Practice
+113	Data is saved only to your own Google Drive (a hidden app folder). Inkday has no server and can't see your records.
+114	Welcome to Inkday
 115	A little every day adds up. You'll find a Pomodoro timer, a thesis map, exam prep, meditation and an awareness journal. Pages you don't need can be hidden in Settings.
 116	Start with “Today”
 117	Write down today's three most important tasks, then start a Pomodoro. Afterwards, take ten seconds to note what you did — the calendar and stats build up on their own.
-118	Make Daily Practice your app
-119	Add Daily Practice to your home screen and it works like a regular app — you're also less likely to miss the timer alert.
+118	Make Inkday your app
+119	Add Inkday to your home screen and it works like a regular app — you're also less likely to miss the timer alert.
 120	Go to “Settings → Data protection & sync” and turn on Google sync, so switching phones is no worry.
 121	Records are stored on this device — remember to back up weekly in “Settings → Data protection”.
 122	Your records are safe
@@ -150,7 +150,7 @@
 153	Browser asked to keep your data
 154	The browser may clear data automatically
 155	The browser won't delete your records to free up space.
-156	Add Daily Practice to your home screen and use it from there — that's the best protection (iPhone Safari clears data for sites not opened in 7 days, but home-screen apps are exempt).
+156	Add Inkday to your home screen and use it from there — that's the best protection (iPhone Safari clears data for sites not opened in 7 days, but home-screen apps are exempt).
 157	This environment can't guarantee it — please back up regularly.
 158	Last backup:
 159	Today
@@ -181,7 +181,7 @@
 184	Can't reach the cloud right now — what you see may not be the latest.
 185	Can't read cloud data right now. Please reload the page.
 186	You're opening this inside LINE.
-187	To add Daily Practice to your home screen and keep your data safe, tap “⋯” at the bottom right (or top right) and choose “
+187	To add Inkday to your home screen and keep your data safe, tap “⋯” at the bottom right (or top right) and choose “
 188	Open in Safari
 189	Open in default browser
 190	See the illustrated guide

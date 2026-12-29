@@ -51,7 +51,7 @@
 =先離開，之後繼續	Rời đi, làm tiếp sau
 =其他	Khác
 =出處	Nguồn
-=分享日課	Chia sẻ Nhật Khóa
+=分享日課	Chia sẻ Inkday
 =分數單位	Mức điểm
 =列 3 點這段要說的事	Liệt kê 3 ý phần này cần nêu
 =列大綱	Dàn ý
@@ -76,7 +76,7 @@
 =問題描述	Mô tả
 =回到今天	Về hôm nay
 =回想最近兩到四週的實際情況，不是理想中的作息。	Nghĩ về hai đến bốn tuần qua như thực tế đã diễn ra, không phải nếp sinh hoạt lý tưởng.
-=在 Claude 的對話裡貼上這段說明，請它整理成日課的格式。	Dán hướng dẫn này vào cuộc trò chuyện với Claude và nhờ sắp xếp theo định dạng của Nhật Khóa.
+=在 Claude 的對話裡貼上這段說明，請它整理成日課的格式。	Dán hướng dẫn này vào cuộc trò chuyện với Claude và nhờ sắp xếp theo định dạng của Inkday.
 =在覺察日記記錄 5 天以上的心境和精力，這裡會顯示它們和專注時間的關係。	Ghi tâm trạng và năng lượng trong nhật ký tỉnh thức từ 5 ngày trở lên, phần này sẽ cho thấy chúng liên quan thế nào đến thời gian tập trung.
 =大致規律，假日會晚睡晚起	Phần lớn đều đặn; cuối tuần ngủ muộn dậy muộn hơn
 =天青	Xanh da trời
@@ -103,7 +103,7 @@
 =專案設定	Cài đặt dự án
 =專案追蹤	Theo dõi dự án
 =專注紀錄	Nhật ký tập trung
-=小建議、回顧與備份提醒改成日課風格的卡片	Gợi ý, nhìn lại và nhắc sao lưu dùng thẻ theo phong cách Nhật Khóa
+=小建議、回顧與備份提醒改成日課風格的卡片	Gợi ý, nhìn lại và nhắc sao lưu dùng thẻ theo phong cách Inkday
 =小成果	Thắng
 =小雪	Tiểu Tuyết
 =展開	Mở rộng
@@ -136,7 +136,7 @@
 =找資料	Tìm nguồn
 =抄一則書摘，寫一句想法	Chép một ghi chú và viết một suy nghĩ
 =把 Claude 的回覆整段貼到下面	Dán toàn bộ câu trả lời của Claude vào dưới đây
-=把在 Claude 對話裡整理好的規劃，直接放進日課：行程、每天的三件事、計畫、目標日、作息設定、睡眠紀錄和筆記。	Đưa kế hoạch đã sắp xếp trong cuộc trò chuyện với Claude thẳng vào Nhật Khóa: sự kiện, ba việc mỗi ngày, kế hoạch, ngày mục tiêu, nếp sinh hoạt, nhật ký ngủ và ghi chú.
+=把在 Claude 對話裡整理好的規劃，直接放進日課：行程、每天的三件事、計畫、目標日、作息設定、睡眠紀錄和筆記。	Đưa kế hoạch đã sắp xếp trong cuộc trò chuyện với Claude thẳng vào Inkday: sự kiện, ba việc mỗi ngày, kế hoạch, ngày mục tiêu, nếp sinh hoạt, nhật ký ngủ và ghi chú.
 =把網址傳給朋友，對方打開就有一份	Gửi liên kết cho bạn bè — khi mở ra họ sẽ có
 =按 Enter 加入，Shift＋Enter 換行	Enter để thêm, Shift+Enter để xuống dòng
 =按 × 刪除不用的項目，至少保留 1 個；按「＋ 新增」加入自己的計時。	Chạm × để bỏ mục (giữ ít nhất một); chạm “+ Thêm” để tạo bộ hẹn giờ riêng.

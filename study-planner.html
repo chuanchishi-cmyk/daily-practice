@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讀書計畫表與考試倒數｜Inkday 日課</title>
+<meta name="description" content="用 Inkday 日課排讀書計畫：考試、申請截止的倒數天數，依離考試的時間給練習重點；把大目標拆成每天的小步驟，月曆與統計看見每天讀了多少。免費、免註冊。">
+<link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/study-planner.html">
+
+<meta property="og:title" content="讀書計畫表與考試倒數｜Inkday 日課">
+<meta property="og:description" content="用 Inkday 日課排讀書計畫：考試、申請截止的倒數天數，依離考試的時間給練習重點；把大目標拆成每天的小步驟，月曆與統計看見每天讀了多少。免費、免註冊。">
+<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
+<meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/study-planner.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "讀書計畫表與考試倒數｜Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/study-planner.html", "description": "用 Inkday 日課排讀書計畫：考試、申請截止的倒數天數，依離考試的時間給練習重點；把大目標拆成每天的小步驟，月曆與統計看見每天讀了多少。免費、免註冊。", "inLanguage": "zh-Hant", "isPartOf": {"@type": "WebSite", "name": "Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/"}, "about": {"@type": "WebApplication", "name": "Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/", "applicationCategory": "ProductivityApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可以同時準備好幾個考試嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，每個目標都會各自倒數，今日頁會顯示最近的幾個。"}}, {"@type": "Question", "name": "不是考試也能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，比賽、演出、發表、申請截止都能設定，用語會跟著情境換。"}}, {"@type": "Question", "name": "需要下載 App 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不用，打開網頁就能用，也可以加到手機主畫面。"}}]}]</script>
+<style>
+:root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#7d746b;--line:#e6e0d6;--accent:#b8643f;--sage:#4f7a64}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei","Segoe UI",sans-serif}
+a{color:var(--sage)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 18px 56px}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+nav.top .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700}
+nav.top .brand img{width:30px;height:30px;border-radius:8px}
+nav.top .links{display:flex;gap:14px;flex-wrap:wrap}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:36px 0 12px}
+.hero h1{font-family:"Noto Serif TC","Songti TC","Noto Serif",Georgia,serif;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px}
+.hero .lead{font-size:17px;margin:0 0 20px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
+.note{color:var(--muted);font-size:14px;margin:10px 0 0}
+.shot{justify-self:center;width:min(100%,340px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
+.grid p{margin:0;color:var(--muted);font-size:15px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
+.duo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.more a{display:block;background:var(--sunk);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.more a span{display:block;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
+</style>
+<script>if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="pomodoro.html">番茄鐘</a><a href="study-planner.html" aria-current="page">讀書計畫</a><a href="habit-tracker.html">習慣追蹤</a><a href="meditation-timer.html">靜心計時</a><a href="guide.html">使用說明</a></span></nav>
+<div class="hero">
+  <div><h1>讀書計畫與考試倒數，<br>每天知道下一步</h1><p class="lead">設定考試或截止日，日課會倒數，並依離考試多遠，提醒這段時間該把力氣放在哪裡。大目標拆成小步驟，每天做最小的一步就好。</p><a class="cta" href="./#exam">設定我的考試 →</a><p class="note">考試、比賽、演出、發表都適用；多個目標也能一起倒數。</p></div>
+  <img class="shot" src="img/exam.webp" alt="Inkday 日課的考試倒數與準備階段" width="360" height="700" loading="eager">
+</div>
+<section><h2>能做什麼</h2><div class="grid"><div><h3>多個目標一起倒數</h3><p>托福、申請截止、期末考，最近的排在最前面。</p></div><div><h3>依階段給重點</h3><p>離考試越近，提醒從打底、解決問題到模擬考與調整作息。</p></div><div><h3>計畫地圖</h3><p>把論文或長期計畫拆成階段與小步驟，今天只做下一步。</p></div><div><h3>測驗計時</h3><p>單科練習、限時小考、整場模擬考的分段計時。</p></div><div><h3>錯題與複習</h3><p>記下錯題與原因，依間隔提醒複習。</p></div><div><h3>看見累積</h3><p>月曆和統計顯示每天、每週讀了多少，哪一科花最多時間。</p></div></div></section>
+<section class="duo"><div><h2>怎麼開始排計畫？</h2><ol class="steps"><li>在「目標準備」寫下考試名稱與日期。</li><li>在「計畫地圖」把要準備的內容拆成幾個階段。</li><li>每天早上在「今日」寫下最重要的三件事。</li><li>用番茄鐘專注，晚上看看今天推進了多少。</li></ol><p style="margin:16px 0 0"><a class="cta" href="./#exam">設定我的考試 →</a></p></div><img src="img/calendar.webp" alt="月曆上每天的專注量" loading="lazy" width="300" height="400"></section>
+<section><h2>常見問題</h2><details><summary>可以同時準備好幾個考試嗎？</summary><p>可以，每個目標都會各自倒數，今日頁會顯示最近的幾個。</p></details><details><summary>不是考試也能用嗎？</summary><p>可以，比賽、演出、發表、申請截止都能設定，用語會跟著情境換。</p></details><details><summary>需要下載 App 嗎？</summary><p>不用，打開網頁就能用，也可以加到手機主畫面。</p></details></section>
+<section><h2>其他功能</h2><div class="more"><a href="pomodoro.html">免費番茄鐘・讀書計時器<span>Inkday 日課是免費的線上番茄鐘與讀書計時器：25 分鐘專注、5 分鐘休息，可改…</span></a><a href="habit-tracker.html">習慣追蹤與每日三件事<span>Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與…</span></a><a href="meditation-timer.html">靜心計時器・線上冥想計時<span>Inkday 日課的靜心計時器：3、5、10、15 分鐘或自訂，三聲木魚開始、拍板與…</span></a></div></section>
+<footer>Inkday 日課・免費・免註冊・資料只存在你的瀏覽器<br><a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="en.html">English・Tiếng Việt</a>・<span>版本 2026.12.25.1</span></footer>
+</div>
+</body>
+</html>

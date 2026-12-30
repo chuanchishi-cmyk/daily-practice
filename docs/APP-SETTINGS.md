@@ -1118,3 +1118,8 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - `ishortHomeNote()`：在 iPhone 主畫面 App（`display-mode: standalone` 或 `navigator.standalone`）裡，「iPhone 一鍵開始」最上方說明這件事；還沒開同步就附「這裡先連上 Google 同步」。Safari 裡不顯示。
 - iphone.html（含英越版）開頭加上「開始之前」提醒。
 - 測試：`ishort-home.js`。
+
+## 36bp. 元旦小卡換圖（2026-12-30，App 2026.12.30.1）
+- 原圖《清俗紀聞》「新禧拜年帖」只有「新禧」「某姓某名」幾個字，在卡片上像沒填完的範本。換成「歲朝清供」：膽瓶插梅、蕉葉紋、雕花木座。
+- Wikimedia 在這次的雲端環境被擋，拿不到書中其他頁，所以這張**由 Claude 用 SVG 程式碼繪製**（原稿 `art/holidays/tools/yuandan-plum.svg`），仿照這組的暖褐線描與紙底；`CREDITS.md` 已註明它不是古書原圖、也不是公有領域木刻。日後能連到 Wikimedia 時，可再從《清俗紀聞》挑一個元旦物件換回原圖。
+- 卡片文字改為「一元復始，萬象更新。案頭插一枝梅迎接新的一年，再寫下一件想慢慢做的事就好。」（英越翻譯已加）。

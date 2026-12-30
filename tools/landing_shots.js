@@ -1,0 +1,96 @@
+// 主題介紹頁的 App 截圖（img/*.webp）：同一套手機尺寸、2 倍解析度、同樣的示範資料，換版時重拍就一致。
+// 用法：node tools/landing_shots.js   （先跑過 tools/build.py，會用 index.html；輸出 PNG 後用 Python/Pillow 轉 WebP）
+const {chromium} = require('playwright');
+const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
+const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'img'), TMP = fs.mkdtempSync(require('os').tmpdir() + '/shots-');
+const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const W = 390, H = 700; // 手機畫面（CSS px）；輸出 780×1400
+
+// 示範資料：固定日期，讓畫面每次都一樣
+const TODAY = '2026-12-22';
+function seed(lang) {
+  const days = {}, base = new Date(TODAY + 'T12:00:00+08:00');
+  const subs = ['T', 'B', 'P', 'T', 'B', 'M'];
+  for (let i = 1; i <= 21; i++) {
+    if ([9, 16].includes(i)) continue; // 有幾天休息，月曆才自然
+    const d = new Date(base - i * 864e5), k = d.toISOString().slice(0, 10), n = 1 + ((i * 7) % 4);
+    days[k] = {date: k, j: i <= 8 ? {practice: [{id: 'p' + i, t: k + 'T07:00:00+08:00', min: 10, method: '呼吸覺察', q: 3}]} : {}, counts: {}, sessions: Array.from({length: n}, (_, j) => ({t: k + 'T' + String(9 + j * 2).padStart(2, '0') + ':00:00+08:00', min: 25, sub: subs[(i + j) % subs.length]}))};
+  }
+  const t3 = lang === 'en' ? ['Finish chapter 3 and write notes', 'Speaking practice, 30 min', 'List people for reference letters']
+    : lang === 'vi' ? ['Đọc xong chương 3 và ghi ý chính', 'Luyện nói 30 phút', 'Lập danh sách người viết thư giới thiệu']
+    : ['讀完第三章並寫重點', '口說練習 30 分鐘', '整理推薦信名單'];
+  days[TODAY] = {date: TODAY, counts: {}, sessions: [{t: TODAY + 'T09:00:00+08:00', min: 25, sub: 'T'}], j: {top3: [{t: t3[0], done: true}, {t: t3[1]}, {t: t3[2]}]}};
+  const exams = lang === 'zh' ? [{id: 'e1', name: '托福考試', date: '2027-01-29'}, {id: 'e2', name: '申請截止', date: '2027-03-28'}] : [{id: 'g1', name: '', date: ''}];
+  const subjects = lang === 'en' ? [{id: 'T', name: 'Thesis', c: 4, unit: 'pages'}, {id: 'P', name: 'Project', c: 5, unit: ''}, {id: 'B', name: 'Reading', c: 10, unit: 'pages'}, {id: 'M', name: 'Meditation', c: 9, unit: 'min'}, {id: 'E', name: 'Exercise', c: 8, unit: 'min'}]
+    : lang === 'vi' ? [{id: 'T', name: 'Luận văn', c: 4, unit: 'trang'}, {id: 'P', name: 'Dự án', c: 5, unit: ''}, {id: 'B', name: 'Đọc sách', c: 10, unit: 'trang'}, {id: 'M', name: 'Thiền', c: 9, unit: 'phút'}, {id: 'E', name: 'Vận động', c: 8, unit: 'phút'}] : null;
+  const main = {hidden: [], optIn: {}, exams, exScene: 'exam'};
+  if (subjects) main.subjects = subjects;
+  return {meta: {main}, days, projects: {}, reviews: {}, quiz: {}, quotes: {}, pnotes: {}, pages: {}, mistakes: {}, mocks: {}};
+}
+
+// 每張圖：檔名、語言、路由、要對齊到畫面上方的區塊、拍之前要做的事
+const SHOTS = [
+  {f: 'today-top3', lang: 'zh', route: 'today', pick: 'top3'},
+  {f: 'pomodoro', lang: 'zh', route: 'today', pick: 'pomo', run: true},
+  {f: 'exam', lang: 'zh', route: 'exam', pick: 'top'},
+  {f: 'meditation', lang: 'zh', route: 'mind', pick: 'top'},
+  {f: 'calendar', lang: 'zh', route: 'calendar', pick: 'top'},
+  {f: 'en-pomodoro', lang: 'en', route: 'today', pick: 'pomo', run: true},
+  {f: 'vi-pomodoro', lang: 'vi', route: 'today', pick: 'pomo', run: true},
+  {f: 'en-top3', lang: 'en', route: 'today', pick: 'top3'},
+  {f: 'vi-top3', lang: 'vi', route: 'today', pick: 'top3'},
+];
+
+(async () => {
+  const b = await chromium.launch();
+  for (const s of SHOTS) {
+    const c = await b.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 2, timezoneId: 'Asia/Taipei', locale: 'zh-TW', colorScheme: 'light'});
+    await c.route('https://rike.test/**', r => {
+      const u = new URL(r.request().url()), f = path.join(ROOT, decodeURIComponent(u.pathname).replace(/^\/+/, ''));
+      if (/\.html$|\/$/.test(u.pathname)) return r.fulfill({contentType: 'text/html', body: HTML});
+      if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({path: f});
+      r.fulfill({status: 404, body: ''});
+    });
+    await c.route(/^https:\/\/(?!rike\.test)/, r => r.abort());
+    await c.addInitScript(([data, lang, iso]) => {
+      sessionStorage.setItem('sd-splash-seen', '1');
+      localStorage.setItem('sd-welcome', 'true');
+      localStorage.setItem('sd-lang', JSON.stringify(lang));
+      localStorage.setItem('sd-season', '"off"'); // 介紹頁用中性底色，不隨季節
+      localStorage.setItem('studydesk-v1', JSON.stringify(data));
+      const D = Date, off = new D(iso) - D.now();
+      class FD extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off) } static now() { return D.now() + off } }
+      window.Date = FD;
+    }, [seed(s.lang), s.lang, TODAY + 'T09:30:00+08:00']);
+    const p = await c.newPage();
+    await p.goto('https://rike.test/index.html#' + s.route);
+    await p.waitForTimeout(1500);
+    await p.addStyleTag({content: '.qnfab,.banner,.toast,.wn,.coach,.bknudge,.gcbar{display:none!important}#main{padding-bottom:900px!important}'});
+    if (s.run) { await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /開始|Start|Bắt đầu/.test(b.textContent) && b.closest('.card') && b.closest('.card').querySelector('.clock')); x && x.click() }); await p.waitForTimeout(2300); }
+    const y = await p.evaluate(pick => {
+      const cards = [...document.querySelectorAll('#main section.card, #main .card')];
+      let el = null;
+      if (pick === 'top3') el = cards.find(c => c.querySelector('.t3'));
+      else if (pick === 'pomo') el = cards.find(c => c.querySelector('.clock'));
+      if (!el) return 0;
+      const bar = [...document.querySelectorAll('nav,header')].filter(n => getComputedStyle(n).position.match(/sticky|fixed/)).reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), 0);
+      return el.getBoundingClientRect().top + scrollY - bar - (pick === 'top3' ? 330 : 10);
+    }, s.pick);
+    await p.evaluate(y => scrollTo(0, y), y);
+    await p.waitForTimeout(300);
+    const png = path.join(TMP, s.f + '.png');
+    await p.screenshot({path: png});
+    await c.close();
+    console.log(s.f);
+  }
+  await b.close();
+  // PNG → WebP（品質 88；轉檔用 Pillow）
+  execFileSync('python3', ['-I', '-c', `
+import sys,glob,os
+from PIL import Image
+src,dst=sys.argv[1],sys.argv[2]
+for f in glob.glob(os.path.join(src,'*.png')):
+    Image.open(f).convert('RGB').save(os.path.join(dst,os.path.basename(f)[:-4]+'.webp'),quality=88,method=6)
+`, TMP, OUT]);
+  fs.rmSync(TMP, {recursive: true});
+})();

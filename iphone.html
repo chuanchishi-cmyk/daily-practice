@@ -6,6 +6,10 @@
 <title>iPhone 一鍵開始番茄鐘：捷徑設定圖文教學｜Inkday 日課</title>
 <meta name="description" content="用 iPhone 內建的「捷徑」做一個主畫面按鈕，一按就開始 Inkday 日課的番茄鐘或靜心。六個步驟，每一步都有示意圖，網址可以直接複製。">
 <link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/iphone.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://chuanchishi-cmyk.github.io/daily-practice/iphone.html">
+<link rel="alternate" hreflang="en" href="https://chuanchishi-cmyk.github.io/daily-practice/iphone-en.html">
+<link rel="alternate" hreflang="vi" href="https://chuanchishi-cmyk.github.io/daily-practice/iphone-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanchishi-cmyk.github.io/daily-practice/iphone.html">
 <meta property="og:title" content="iPhone 一鍵開始番茄鐘：捷徑設定圖文教學">
 <meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -29,7 +33,7 @@ nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
 .hero .lead{font-size:17px;margin:0 0 20px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
 .note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
+.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
 section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
 h2{font-size:21px;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 4px}
@@ -37,7 +41,7 @@ h3{font-size:16px;margin:0 0 4px}
 .grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
 .grid p{margin:0;color:var(--muted);font-size:15px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
 ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:600}
@@ -82,7 +86,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
-<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<span>版本 2026.12.30.3</span></footer>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<span>版本 2026.12.30.4</span></footer>
 </div>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('長按選取並複製：',u)})}else{prompt('長按選取並複製：',u)}});</script>
 </body>

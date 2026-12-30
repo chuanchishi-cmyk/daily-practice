@@ -23,7 +23,7 @@ nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
 .hero .lead{font-size:17px;margin:0 0 20px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
 .note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
+.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
 section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
 h2{font-size:21px;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 4px}
@@ -31,7 +31,7 @@ h3{font-size:16px;margin:0 0 4px}
 .grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
 .grid p{margin:0;color:var(--muted);font-size:15px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
 ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:600}
@@ -98,7 +98,7 @@ PAGES = [
   shot=('img/en-pomodoro.webp', 'Inkday Pomodoro timer in English'),
   feats=[('Pomodoro timer', '25+5 or 20+5, long breaks, white noise, and it rings even with the screen off.'), ('Study planner', 'Countdowns to several exams or deadlines, with tips for each stage.'), ('Three things a day', 'Plan tonight, start tomorrow; a three-minute wrap-up before you stop.'),
          ('Habit-friendly streaks', 'A one-day rest doesn’t break your streak.'), ('Sleep and rhythm', 'Log last night’s sleep and get a weekly report.'), ('Meditation timer', 'Wooden fish to start, clappers and a bell to end.')],
-  duo=('How it works', ['Write down today’s three most important things.', 'Start a Pomodoro and park stray thoughts in quick notes.', 'Take real breaks: water, a stretch, look far away.', 'Wrap up in three minutes and write tomorrow’s first step.'], ('img/en-pomodoro.webp', 'Pomodoro timer')),
+  duo=('How it works', ['Write down today’s three most important things.', 'Start a Pomodoro and park stray thoughts in quick notes.', 'Take real breaks: water, a stretch, look far away.', 'Wrap up in three minutes and write tomorrow’s first step.'], ('img/en-top3.webp', 'Today’s three most important things')),
   faq=[('Is it free?', 'Yes. No sign-up and no ads.'), ('Where is my data stored?', 'Only in your browser. You can optionally sync through your own Google Drive.'), ('What languages are available?', 'Traditional Chinese, English and Vietnamese.'), ('Is there another version?', 'There is also a claude.ai version (Chinese interface) with Claude-written letter replies, meditation Q&A and AI suggestions; it requires a claude.ai account. The two versions don’t share data, but you can move it with a backup file.')],
   more=[]),
  dict(file='vi.html', lang='vi', nav=[('vi.html', 'Giới thiệu'), ('./', 'Mở ứng dụng')],
@@ -109,7 +109,7 @@ PAGES = [
   shot=('img/vi-pomodoro.webp', 'Đồng hồ Pomodoro của Inkday bằng tiếng Việt'),
   feats=[('Pomodoro', '25+5 hoặc 20+5, nghỉ dài, tiếng ồn trắng, tắt màn hình vẫn reo.'), ('Kế hoạch học tập', 'Đếm ngược nhiều kỳ thi, gợi ý trọng tâm theo từng giai đoạn.'), ('Ba việc mỗi ngày', 'Tối lên kế hoạch, sáng bắt đầu; ba phút khép lại trước khi nghỉ.'),
          ('Chuỗi ngày dễ chịu', 'Nghỉ một ngày không làm đứt chuỗi.'), ('Giấc ngủ và nhịp sống', 'Ghi giấc ngủ đêm qua, nhận báo cáo hằng tuần.'), ('Hẹn giờ thiền', 'Mõ gỗ bắt đầu, phách và khánh kết thúc.')],
-  duo=('Cách dùng', ['Viết ba việc quan trọng nhất hôm nay.', 'Bắt đầu một Pomodoro, ý nghĩ lạc đề ghi vào ghi nhanh.', 'Nghỉ thật sự: uống nước, vươn vai, nhìn ra xa.', 'Ba phút khép lại, viết bước đầu tiên của ngày mai.'], ('img/vi-pomodoro.webp', 'Pomodoro')),
+  duo=('Cách dùng', ['Viết ba việc quan trọng nhất hôm nay.', 'Bắt đầu một Pomodoro, ý nghĩ lạc đề ghi vào ghi nhanh.', 'Nghỉ thật sự: uống nước, vươn vai, nhìn ra xa.', 'Ba phút khép lại, viết bước đầu tiên của ngày mai.'], ('img/vi-top3.webp', 'Ba việc quan trọng nhất hôm nay')),
   faq=[('Có miễn phí không?', 'Có. Không cần đăng ký, không quảng cáo.'), ('Dữ liệu lưu ở đâu?', 'Chỉ trong trình duyệt của bạn; có thể đồng bộ qua Google Drive của riêng bạn.'), ('Có những ngôn ngữ nào?', 'Tiếng Trung phồn thể, tiếng Anh và tiếng Việt.'), ('Có phiên bản khác không?', 'Còn có bản claude.ai (giao diện tiếng Trung) với thư hồi âm do Claude viết, hỏi đáp về thiền và gợi ý AI; cần tài khoản claude.ai. Hai bản không liên thông dữ liệu, nhưng có thể chuyển bằng tệp sao lưu.')],
   more=[]),
 ]
@@ -140,7 +140,7 @@ def page(p, ver):
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url}">
-{ALT if p['lang'] != 'zh-Hant' or p['file'] == 'pomodoro.html' else ''}
+{ALT if p['lang'] != 'zh-Hant' else ''}
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['desc'])}">
 <meta property="og:image" content="{BASE}icon-512.png">
@@ -158,10 +158,10 @@ def page(p, ver):
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links">{nav}</span></nav>
 <div class="hero">
   <div><h1>{p['h1']}</h1><p class="lead">{e(p['lead'])}</p><a class="cta" href="{cta_h}">{e(cta_t)} →</a><p class="note">{e(p['note'])}</p></div>
-  <img class="shot" src="{shot}" alt="{e(shot_alt)}" width="360" height="700" loading="eager">
+  <img class="shot" src="{shot}" alt="{e(shot_alt)}" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section><h2>{t['feat']}</h2><div class="grid">{feats}</div></section>
-<section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="300" height="400"></section>
+<section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="390" height="700"></section>
 <section><h2>{t['faq']}</h2>{faq}</section>
 {f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}
 <footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="{t['otherh']}">{t['other']}</a>・<span>{e(ver)}</span></footer>
@@ -408,4 +408,14 @@ def build(root, ver):
         if f'install-{lang}.html' not in h:
             h = h.replace('<a href="privacy.html">', f'<a href="install-{lang}.html">{a}</a>・<a href="iphone-{lang}.html">{b}</a>・<a href="privacy.html">', 1)
             io.open(fp, 'w', encoding='utf8').write(h)
+
+    # 教學頁（中英越）互相宣告 hreflang，讓 Google 依語言顯示對的那一頁
+    import re as _re
+    for f in ['iphone', 'install']:
+        alt = ''.join(f'<link rel="alternate" hreflang="{hl}" href="{BASE}{f}{suf}.html">\n' for hl, suf in [('zh-Hant', ''), ('en', '-en'), ('vi', '-vi')]) + f'<link rel="alternate" hreflang="x-default" href="{BASE}{f}.html">'
+        for suf in ['', '-en', '-vi']:
+            fp = os.path.join(root, f + suf + '.html'); h = io.open(fp, encoding='utf8').read()
+            if 'hreflang' not in h:
+                h = _re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + '\n' + alt, h, count=1)
+                io.open(fp, 'w', encoding='utf8').write(h)
     return out

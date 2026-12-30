@@ -1134,3 +1134,8 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 ## 36br. 元旦瓶梅重畫成木刻線描（2026-12-30，App 2026.12.30.3）
 - 使用者覺得第一版不好看，請仿古書重畫。新版由 `art/holidays/tools/yuandan-plum.py` 產生：枝幹雙線輪廓＋樹皮排線與節瘤、五瓣梅（扇形花瓣、花蕊）、側面花與花苞；膽瓶較瘦、線較細，暗面平行排線，瓶身回紋帶與蓮瓣紋裁在瓶身輪廓內；雕花木座。仍註明為 Claude 繪製（`CREDITS.md`）。
 - 古書原圖：`upload.wikimedia.org` 已加進 Default 環境，但這次 Wikimedia 對這台機器限流（429），只抓到序與目錄頁；之後在新工作階段可再試。
+
+## 36bs. 介紹頁截圖與搜尋入口（2026-12-30，App 2026.12.30.4）
+- **變形原因**：`<img>` 寫死 `width="360" height="700"`（第二張 300×400），CSS 只設寬度，瀏覽器就把高度固定在屬性值，實際比例 0.51～1.18 的圖都被拉扯。改成實際尺寸 390×700，CSS 加 `height:auto; aspect-ratio:390/700; object-fit:cover`。
+- **重拍**：新增 `tools/landing_shots.js`，用 index.html＋固定示範資料（固定日期 2026-12-22、三週專注紀錄、靜心 8 天、兩個考試倒數、今天的三件事；英越版科目名稱也翻譯）拍 390×700 手機畫面、2 倍解析度，輸出 780×1400 WebP。隱藏備份提醒、Google 日曆提示、隨手記浮鈕等干擾；季節底色關掉。新增 `en-top3`、`vi-top3`，英越介紹頁第二張不再重複番茄鐘。改 App 介面後重跑：`python3 tools/build.py && node tools/landing_shots.js && python3 tools/build.py`。
+- **搜尋入口**：首頁加上 hreflang（中＝/、英＝en.html、越＝vi.html，互相對應）；pomodoro.html 原本錯誤宣告「中文版是首頁」，拿掉；iphone／install 三語版互相宣告 hreflang；guide.html 標題加上 Inkday。

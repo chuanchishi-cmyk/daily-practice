@@ -10,7 +10,7 @@ head='''<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=32"><\\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=33"><\\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Inkday 日課：免費的番茄鐘、讀書計畫與考試倒數、習慣追蹤，加上作息觀測與靜心計時。免下載、免註冊，加到手機主畫面就是 App，資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -21,6 +21,10 @@ head='''<!doctype html>
 <meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/">
 <meta name="google-site-verification" content="-Bll2sHb96rgkMB_by2s3tlGC8hrQsXs97dnOnlehzA">
 <link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chuanchishi-cmyk.github.io/daily-practice/">
+<link rel="alternate" hreflang="en" href="https://chuanchishi-cmyk.github.io/daily-practice/en.html">
+<link rel="alternate" hreflang="vi" href="https://chuanchishi-cmyk.github.io/daily-practice/vi.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanchishi-cmyk.github.io/daily-practice/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Inkday 日課","alternateName":["Inkday","日課","Daily Practice"],"url":"https://chuanchishi-cmyk.github.io/daily-practice/","description":"免下載、免註冊的每日練習工作台：番茄鐘與讀書計時、月曆與統計、計畫地圖、覺察日記、靜心計時與每日小語。加到手機主畫面就是 App，資料只存在你的瀏覽器。","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, Android, Windows, macOS, Linux（網頁瀏覽器）","browserRequirements":"需要支援 JavaScript 的現代瀏覽器","inLanguage":["zh-Hant","en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"image":"https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png","featureList":["番茄鐘與白噪音","讀書與工作計時","月曆與統計","計畫地圖","覺察日記","靜心計時","今日收尾","iPhone 捷徑一鍵開始"]}</script>
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">

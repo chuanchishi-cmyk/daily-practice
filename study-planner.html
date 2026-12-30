@@ -34,7 +34,7 @@ nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
 .hero .lead{font-size:17px;margin:0 0 20px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
 .note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
+.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
 section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
 h2{font-size:21px;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 4px}
@@ -42,7 +42,7 @@ h3{font-size:16px;margin:0 0 4px}
 .grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
 .grid p{margin:0;color:var(--muted);font-size:15px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
 ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:600}
@@ -60,13 +60,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="pomodoro.html">番茄鐘</a><a href="study-planner.html" aria-current="page">讀書計畫</a><a href="habit-tracker.html">習慣追蹤</a><a href="meditation-timer.html">靜心計時</a><a href="guide.html">使用說明</a></span></nav>
 <div class="hero">
   <div><h1>讀書計畫與考試倒數，<br>每天知道下一步</h1><p class="lead">設定考試或截止日，日課會倒數，並依離考試多遠，提醒這段時間該把力氣放在哪裡。大目標拆成小步驟，每天做最小的一步就好。</p><a class="cta" href="./#exam">設定我的考試 →</a><p class="note">考試、比賽、演出、發表都適用；多個目標也能一起倒數。</p></div>
-  <img class="shot" src="img/exam.webp" alt="Inkday 日課的考試倒數與準備階段" width="360" height="700" loading="eager">
+  <img class="shot" src="img/exam.webp" alt="Inkday 日課的考試倒數與準備階段" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section><h2>能做什麼</h2><div class="grid"><div><h3>多個目標一起倒數</h3><p>托福、申請截止、期末考，最近的排在最前面。</p></div><div><h3>依階段給重點</h3><p>離考試越近，提醒從打底、解決問題到模擬考與調整作息。</p></div><div><h3>計畫地圖</h3><p>把論文或長期計畫拆成階段與小步驟，今天只做下一步。</p></div><div><h3>測驗計時</h3><p>單科練習、限時小考、整場模擬考的分段計時。</p></div><div><h3>錯題與複習</h3><p>記下錯題與原因，依間隔提醒複習。</p></div><div><h3>看見累積</h3><p>月曆和統計顯示每天、每週讀了多少，哪一科花最多時間。</p></div></div></section>
-<section class="duo"><div><h2>怎麼開始排計畫？</h2><ol class="steps"><li>在「目標準備」寫下考試名稱與日期。</li><li>在「計畫地圖」把要準備的內容拆成幾個階段。</li><li>每天早上在「今日」寫下最重要的三件事。</li><li>用番茄鐘專注，晚上看看今天推進了多少。</li></ol><p style="margin:16px 0 0"><a class="cta" href="./#exam">設定我的考試 →</a></p></div><img src="img/calendar.webp" alt="月曆上每天的專注量" loading="lazy" width="300" height="400"></section>
+<section class="duo"><div><h2>怎麼開始排計畫？</h2><ol class="steps"><li>在「目標準備」寫下考試名稱與日期。</li><li>在「計畫地圖」把要準備的內容拆成幾個階段。</li><li>每天早上在「今日」寫下最重要的三件事。</li><li>用番茄鐘專注，晚上看看今天推進了多少。</li></ol><p style="margin:16px 0 0"><a class="cta" href="./#exam">設定我的考試 →</a></p></div><img src="img/calendar.webp" alt="月曆上每天的專注量" loading="lazy" width="390" height="700"></section>
 <section><h2>常見問題</h2><details><summary>可以同時準備好幾個考試嗎？</summary><p>可以，每個目標都會各自倒數，今日頁會顯示最近的幾個。</p></details><details><summary>不是考試也能用嗎？</summary><p>可以，比賽、演出、發表、申請截止都能設定，用語會跟著情境換。</p></details><details><summary>需要下載 App 嗎？</summary><p>不用，打開網頁就能用，也可以加到手機主畫面。</p></details><details><summary>還有其他版本嗎？</summary><p>還有 claude.ai 版：多了雁書（Claude 讀信回信）、靜心問答與 AI 建議，但需要登入 claude.ai。兩個版本的資料不互通，可以用備份檔搬移。</p></details></section>
 <section><h2>其他功能</h2><div class="more"><a href="pomodoro.html">免費番茄鐘・讀書計時器<span>Inkday 日課是免費的線上番茄鐘與讀書計時器：25 分鐘專注、5 分鐘休息，可改…</span></a><a href="habit-tracker.html">習慣追蹤與每日三件事<span>Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與…</span></a><a href="meditation-timer.html">靜心計時器・線上冥想計時<span>Inkday 日課的靜心計時器：3、5、10、15 分鐘或自訂，三聲木魚開始、拍板與…</span></a></div></section>
-<footer>Inkday 日課・免費・免註冊・資料只存在你的瀏覽器<br><a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="en.html">English・Tiếng Việt</a>・<span>版本 2026.12.30.3</span></footer>
+<footer>Inkday 日課・免費・免註冊・資料只存在你的瀏覽器<br><a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="en.html">English・Tiếng Việt</a>・<span>版本 2026.12.30.4</span></footer>
 </div>
 </body>
 </html>

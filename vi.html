@@ -37,7 +37,7 @@ nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
 .hero .lead{font-size:17px;margin:0 0 20px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
 .note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
+.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
 section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
 h2{font-size:21px;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 4px}
@@ -45,7 +45,7 @@ h3{font-size:16px;margin:0 0 4px}
 .grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
 .grid p{margin:0;color:var(--muted);font-size:15px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
 ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:600}
@@ -63,13 +63,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="vi.html" aria-current="page">Giới thiệu</a><a href="./">Mở ứng dụng</a></span></nav>
 <div class="hero">
   <div><h1>Mỗi ngày<br>tập trung một chút</h1><p class="lead">Một góc làm việc yên tĩnh cho việc học và công việc: Pomodoro tự ghi lại thời gian, đếm ngược kỳ thi và hạn nộp, ba việc quan trọng mỗi ngày, ba phút khép lại cuối ngày và hẹn giờ thiền.</p><a class="cta" href="./">Bắt đầu miễn phí →</a><p class="note">Dùng được trên điện thoại và máy tính; thêm vào màn hình chính là dùng như ứng dụng. Đổi sang tiếng Việt trong phần Cài đặt.</p></div>
-  <img class="shot" src="img/vi-pomodoro.webp" alt="Đồng hồ Pomodoro của Inkday bằng tiếng Việt" width="360" height="700" loading="eager">
+  <img class="shot" src="img/vi-pomodoro.webp" alt="Đồng hồ Pomodoro của Inkday bằng tiếng Việt" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section><h2>Bạn có thể làm gì</h2><div class="grid"><div><h3>Pomodoro</h3><p>25+5 hoặc 20+5, nghỉ dài, tiếng ồn trắng, tắt màn hình vẫn reo.</p></div><div><h3>Kế hoạch học tập</h3><p>Đếm ngược nhiều kỳ thi, gợi ý trọng tâm theo từng giai đoạn.</p></div><div><h3>Ba việc mỗi ngày</h3><p>Tối lên kế hoạch, sáng bắt đầu; ba phút khép lại trước khi nghỉ.</p></div><div><h3>Chuỗi ngày dễ chịu</h3><p>Nghỉ một ngày không làm đứt chuỗi.</p></div><div><h3>Giấc ngủ và nhịp sống</h3><p>Ghi giấc ngủ đêm qua, nhận báo cáo hằng tuần.</p></div><div><h3>Hẹn giờ thiền</h3><p>Mõ gỗ bắt đầu, phách và khánh kết thúc.</p></div></div></section>
-<section class="duo"><div><h2>Cách dùng</h2><ol class="steps"><li>Viết ba việc quan trọng nhất hôm nay.</li><li>Bắt đầu một Pomodoro, ý nghĩ lạc đề ghi vào ghi nhanh.</li><li>Nghỉ thật sự: uống nước, vươn vai, nhìn ra xa.</li><li>Ba phút khép lại, viết bước đầu tiên của ngày mai.</li></ol><p style="margin:16px 0 0"><a class="cta" href="./">Bắt đầu miễn phí →</a></p></div><img src="img/vi-pomodoro.webp" alt="Pomodoro" loading="lazy" width="300" height="400"></section>
+<section class="duo"><div><h2>Cách dùng</h2><ol class="steps"><li>Viết ba việc quan trọng nhất hôm nay.</li><li>Bắt đầu một Pomodoro, ý nghĩ lạc đề ghi vào ghi nhanh.</li><li>Nghỉ thật sự: uống nước, vươn vai, nhìn ra xa.</li><li>Ba phút khép lại, viết bước đầu tiên của ngày mai.</li></ol><p style="margin:16px 0 0"><a class="cta" href="./">Bắt đầu miễn phí →</a></p></div><img src="img/vi-top3.webp" alt="Ba việc quan trọng nhất hôm nay" loading="lazy" width="390" height="700"></section>
 <section><h2>Câu hỏi thường gặp</h2><details><summary>Có miễn phí không?</summary><p>Có. Không cần đăng ký, không quảng cáo.</p></details><details><summary>Dữ liệu lưu ở đâu?</summary><p>Chỉ trong trình duyệt của bạn; có thể đồng bộ qua Google Drive của riêng bạn.</p></details><details><summary>Có những ngôn ngữ nào?</summary><p>Tiếng Trung phồn thể, tiếng Anh và tiếng Việt.</p></details><details><summary>Có phiên bản khác không?</summary><p>Còn có bản claude.ai (giao diện tiếng Trung) với thư hồi âm do Claude viết, hỏi đáp về thiền và gợi ý AI; cần tài khoản claude.ai. Hai bản không liên thông dữ liệu, nhưng có thể chuyển bằng tệp sao lưu.</p></details></section>
 
-<footer>Inkday 日課・Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt<br><a href="guide-vi.html">Hướng dẫn</a>・<a href="install-vi.html">Thêm vào màn hình chính</a>・<a href="iphone-vi.html">Bắt đầu một chạm trên iPhone</a>・<a href="privacy.html">Chính sách riêng tư (tiếng Trung)</a>・<a href="pomodoro.html">中文・English</a>・<span>版本 2026.12.30.3</span></footer>
+<footer>Inkday 日課・Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt<br><a href="guide-vi.html">Hướng dẫn</a>・<a href="install-vi.html">Thêm vào màn hình chính</a>・<a href="iphone-vi.html">Bắt đầu một chạm trên iPhone</a>・<a href="privacy.html">Chính sách riêng tư (tiếng Trung)</a>・<a href="pomodoro.html">中文・English</a>・<span>版本 2026.12.30.4</span></footer>
 </div>
 </body>
 </html>

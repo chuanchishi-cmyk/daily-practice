@@ -37,7 +37,7 @@ nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
 .hero .lead{font-size:17px;margin:0 0 20px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
 .note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
+.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
 section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
 h2{font-size:21px;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 4px}
@@ -45,7 +45,7 @@ h3{font-size:16px;margin:0 0 4px}
 .grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
 .grid p{margin:0;color:var(--muted);font-size:15px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
 ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:600}
@@ -63,13 +63,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="en.html" aria-current="page">Overview</a><a href="./">Open the app</a></span></nav>
 <div class="hero">
   <div><h1>Focus a little,<br>every day</h1><p class="lead">A quiet desk for studying and work: a Pomodoro timer that logs your sessions, countdowns to exams and deadlines, three most important things a day, a short wrap-up at the end of the day, and a meditation timer.</p><a class="cta" href="./">Start for free →</a><p class="note">Works on phones and computers. Add it to your home screen and it behaves like an app. Switch the language to English in Settings.</p></div>
-  <img class="shot" src="img/en-pomodoro.webp" alt="Inkday Pomodoro timer in English" width="360" height="700" loading="eager">
+  <img class="shot" src="img/en-pomodoro.webp" alt="Inkday Pomodoro timer in English" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section><h2>What you can do</h2><div class="grid"><div><h3>Pomodoro timer</h3><p>25+5 or 20+5, long breaks, white noise, and it rings even with the screen off.</p></div><div><h3>Study planner</h3><p>Countdowns to several exams or deadlines, with tips for each stage.</p></div><div><h3>Three things a day</h3><p>Plan tonight, start tomorrow; a three-minute wrap-up before you stop.</p></div><div><h3>Habit-friendly streaks</h3><p>A one-day rest doesn’t break your streak.</p></div><div><h3>Sleep and rhythm</h3><p>Log last night’s sleep and get a weekly report.</p></div><div><h3>Meditation timer</h3><p>Wooden fish to start, clappers and a bell to end.</p></div></div></section>
-<section class="duo"><div><h2>How it works</h2><ol class="steps"><li>Write down today’s three most important things.</li><li>Start a Pomodoro and park stray thoughts in quick notes.</li><li>Take real breaks: water, a stretch, look far away.</li><li>Wrap up in three minutes and write tomorrow’s first step.</li></ol><p style="margin:16px 0 0"><a class="cta" href="./">Start for free →</a></p></div><img src="img/en-pomodoro.webp" alt="Pomodoro timer" loading="lazy" width="300" height="400"></section>
+<section class="duo"><div><h2>How it works</h2><ol class="steps"><li>Write down today’s three most important things.</li><li>Start a Pomodoro and park stray thoughts in quick notes.</li><li>Take real breaks: water, a stretch, look far away.</li><li>Wrap up in three minutes and write tomorrow’s first step.</li></ol><p style="margin:16px 0 0"><a class="cta" href="./">Start for free →</a></p></div><img src="img/en-top3.webp" alt="Today’s three most important things" loading="lazy" width="390" height="700"></section>
 <section><h2>FAQ</h2><details><summary>Is it free?</summary><p>Yes. No sign-up and no ads.</p></details><details><summary>Where is my data stored?</summary><p>Only in your browser. You can optionally sync through your own Google Drive.</p></details><details><summary>What languages are available?</summary><p>Traditional Chinese, English and Vietnamese.</p></details><details><summary>Is there another version?</summary><p>There is also a claude.ai version (Chinese interface) with Claude-written letter replies, meditation Q&amp;A and AI suggestions; it requires a claude.ai account. The two versions don’t share data, but you can move it with a backup file.</p></details></section>
 
-<footer>Inkday 日課・Free · no sign-up · your data stays in your browser<br><a href="guide-en.html">Guide</a>・<a href="install-en.html">Add to home screen</a>・<a href="iphone-en.html">iPhone one-tap start</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="pomodoro.html">中文・Tiếng Việt</a>・<span>版本 2026.12.30.3</span></footer>
+<footer>Inkday 日課・Free · no sign-up · your data stays in your browser<br><a href="guide-en.html">Guide</a>・<a href="install-en.html">Add to home screen</a>・<a href="iphone-en.html">iPhone one-tap start</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="pomodoro.html">中文・Tiếng Việt</a>・<span>版本 2026.12.30.4</span></footer>
 </div>
 </body>
 </html>

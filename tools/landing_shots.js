@@ -37,8 +37,8 @@ const SHOTS = [
   {f: 'calendar', lang: 'zh', route: 'calendar', pick: 'top'},
   {f: 'en-pomodoro', lang: 'en', route: 'today', pick: 'pomo', run: true},
   {f: 'vi-pomodoro', lang: 'vi', route: 'today', pick: 'pomo', run: true},
-  {f: 'season-today', lang: 'zh', route: 'today', pick: 'top', date: '2027-03-21', season: true},
-  {f: 'season-splash', lang: 'zh', route: 'today', pick: 'top', date: '2027-03-21', season: true, splash: true},
+  {f: 'season-today', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true},
+  {f: 'season-splash', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
   {f: 'en-top3', lang: 'en', route: 'today', pick: 'top3'},
   {f: 'vi-top3', lang: 'vi', route: 'today', pick: 'top3'},
 ];
@@ -66,7 +66,7 @@ const SHOTS = [
     }, [seed(s.lang, s.date), s.lang, (s.date || TODAY) + 'T09:30:00+08:00', !!s.season, !!s.splash]);
     const p = await c.newPage();
     await p.goto('https://rike.test/index.html#' + s.route);
-    await p.waitForTimeout(s.splash ? 1700 : 1500);
+    await p.waitForTimeout(s.splash ? 2000 : 1500);
     if (s.splash) { const png = path.join(TMP, s.f + '.png'); await p.screenshot({path: png}); await c.close(); console.log(s.f); continue; }
     await p.addStyleTag({content: '.qnfab,.banner,.toast,.wn,.coach,.bknudge,.gcbar{display:none!important}#main{padding-bottom:900px!important}'});
     if (s.run) { await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /開始|Start|Bắt đầu/.test(b.textContent) && b.closest('.card') && b.closest('.card').querySelector('.clock')); x && x.click() }); await p.waitForTimeout(2300); }
@@ -81,9 +81,14 @@ const SHOTS = [
       if (pick !== 'top3') return top - bar - 10;
       // 卡片底部留 16px 完整露出；上緣往上找最近的元素邊界，避免切過按鈕或標籤
       let y0 = r.bottom + scrollY + 16 - innerHeight;
-      const edges = [...document.querySelectorAll('#main section, #main .card, #main h2, #main h3, #main label, #main p, #main hr, #main .row')]
-        .map(n => n.getBoundingClientRect().top + scrollY).filter(t => t <= y0 + bar + 2).sort((a, b) => b - a);
-      return edges.length ? Math.min(y0, edges[0] - bar - 8) : y0;
+      const els = [...document.querySelectorAll('#main section, #main .card, #main h2, #main h3, #main label, #main p, #main hr, #main .row, #main button, #main input, #main .chip')]
+        .map(n => { const q = n.getBoundingClientRect(); return {t: q.top + scrollY, b: q.bottom + scrollY} });
+      const edge = els.map(o => o.t).filter(t => t <= y0 + bar + 2).sort((a, b) => b - a)[0];
+      if (edge == null) return y0;
+      // 上方最靠近的元素底部；留白只用兩者之間真正的空隙，不讓上一排的邊露出來
+      const above = Math.max(-1e9, ...els.filter(o => o.b <= edge + 1 && o.t < edge - 1).map(o => o.b));
+      const gap = Math.max(0, Math.min(10, edge - above - 3));
+      return Math.min(y0, edge - bar - gap);
     }, s.pick);
     await p.evaluate(y => scrollTo(0, y), y);
     await p.waitForTimeout(300);

@@ -5,7 +5,8 @@ const {chromium,devices}=require('playwright');const fs=require('fs');const SP=r
 fs.writeFileSync(SP+'ttl.html','<!doctype html><meta charset=utf-8><body>'+fs.readFileSync(SRC,'utf8'));
 const ok=(cond,msg)=>{console.log((cond?'ok   ':'FAIL ')+msg);if(!cond)fail++};
 const c=await b.newContext(Object.assign({},devices['iPhone 13'],{timezoneId:'Asia/Taipei'}));
-await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');window.__off=0;const D=Date;class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
+await c.addInitScript(()=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');const D=Date;{const t=new D();t.setHours(10,0,0,0);window.__off=t-D.now()} // 固定從當天 10:00 開始，深夜跑測試也不會跨日
+class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD});
 const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+SP+'ttl.html#exam');await pg.waitForTimeout(800);
 const day=()=>pg.evaluate(()=>{const S=JSON.parse(localStorage.getItem('studydesk-v1')||'{}');const d=new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return (S.days||{})[k]||{}});

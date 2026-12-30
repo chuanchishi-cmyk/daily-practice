@@ -1172,3 +1172,9 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - 新增 `seasons-en.html`、`seasons-vi.html`（landing.py 的 PAGES）。節氣插畫區改由 `art_html()` 依語言產生（季名、短句、節氣名、出處）；英越版截圖 `inkday-solar-terms-autumn-en/vi.webp`、`inkday-seasons-opening-screen-en/vi.webp`（App 的節氣卡、開場畫面本身就有英越翻譯）；分享圖 `og-seasons-en/vi.jpg`。
 - 三語四季頁用 `SEASON_ALT` 互相宣告 hreflang；頁尾語言連結指向彼此（`other`／`otherh` 可逐頁覆寫）。英越導覽列加「Seasons／Bốn mùa」（`EN_NAV`、`VI_NAV`），英越使用說明的功能介紹也連過去。
 - 英越版的節氣與季名標題不加中文的寬字距。
+
+## 36by. 「我的最佳狀態」介紹頁與功能檢查（2026-12-31，App 2026.12.31.1）
+- **功能檢查**：使用者描述的功能都已存在，不需補做：精力曲線（`energyChart`，累積 8 筆、3 天精力打卡後納入真實數據）、驅動力測驗（Bailey《Intentional》12 個基本價值，`drvScanHTML`）、兩週睡眠小實驗（`SLP_EXP`／`slpExpHTML`）、睡眠與白天的關聯；自適應層 `myRhythm()` 已用在番茄鐘長度（`_pomoAuto`）、每日提醒時間（`rmList`）、收工與「明天的三件事」時間（`dayClock`）、今日小語與時段提醒（`todayCoach`／`coachRhythm`／`blkCoach`，依驅動力換說法）、覺察日記回饋（`jFeedback`）、每兩週校準（`rhCalib`）。
+- **補上的**：開始畫面加免責說明（自我探索，不是心理測驗或醫療評估；長期失眠或情緒低落請找專業人員）。報告原本就有「不是診斷，也不是標籤」。
+- **修正**：價值輪廓總結句改由 `drvSummary()` 依語言組句（英越原本會留下中文「和」「、」與「」）；精力曲線說明改成兩個完整句子，英文不再少空格。
+- **介紹頁**：`best-state.html`、`best-state-en.html`、`best-state-vi.html`，導覽列加「最佳狀態／Best state／Trạng thái tốt nhất」，三語 hreflang 互指（`BEST_ALT`），分享圖 `og-best-state*.jpg`。截圖用 `tools/tests/fixtures/quiz-v3.json` 的示範結果（`landing_shots.js` 的 `best: true`），精力報告與價值輪廓各一張。新增「方法與出處」區塊（`src_html()`）：Roenneberg《Internal Time》（休假日睡眠中點）、Pink《When》（高峰、低谷、回升）、Bailey《Intentional》（12 個基本價值），以及「不是心理測驗、人格測驗或醫療評估」的說明；FAQ 第一題「這是心理測驗嗎？」。

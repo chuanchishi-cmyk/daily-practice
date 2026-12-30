@@ -8,7 +8,8 @@ const W = 390, H = 700; // 手機畫面（CSS px）；輸出 780×1400
 
 // 示範資料：固定日期，讓畫面每次都一樣
 const TODAY = '2026-12-22';
-function seed(lang, date) {
+const QUIZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tests/fixtures/quiz-v3.json'), 'utf8'));
+function seed(lang, date, best) {
   const T = date || TODAY, days = {}, base = new Date(T + 'T12:00:00+08:00');
   const subs = ['T', 'B', 'P', 'T', 'B', 'M'];
   for (let i = 1; i <= 21; i++) {
@@ -24,8 +25,17 @@ function seed(lang, date) {
   const subjects = lang === 'en' ? [{id: 'T', name: 'Thesis', c: 4, unit: 'pages'}, {id: 'P', name: 'Project', c: 5, unit: ''}, {id: 'B', name: 'Reading', c: 10, unit: 'pages'}, {id: 'M', name: 'Meditation', c: 9, unit: 'min'}, {id: 'E', name: 'Exercise', c: 8, unit: 'min'}]
     : lang === 'vi' ? [{id: 'T', name: 'Luận văn', c: 4, unit: 'trang'}, {id: 'P', name: 'Dự án', c: 5, unit: ''}, {id: 'B', name: 'Đọc sách', c: 10, unit: 'trang'}, {id: 'M', name: 'Thiền', c: 9, unit: 'phút'}, {id: 'E', name: 'Vận động', c: 8, unit: 'phút'}] : null;
   const main = {hidden: [], optIn: {}, exams, exScene: 'exam'};
+  if (best) {
+    // 我的最佳狀態：完成的報告（測試用的示範結果）、進行中的兩週小實驗、近 12 天的睡眠與精力打卡
+    main.slpExp = {k: 'wake', start: new Date(base - 5 * 864e5).toISOString().slice(0, 10)};
+    for (let i = 0; i <= 12; i++) {
+      const k = new Date(base - i * 864e5).toISOString().slice(0, 10), d = days[k] || (days[k] = {date: k, j: {}, counts: {}, sessions: []});
+      d.slp = {bed: ['23:30', '23:10', '00:20', '23:40', '23:05', '23:50', '23:20'][i % 7], wake: ['07:30', '07:15', '08:00', '07:30', '07:10', '07:40', '07:20'][i % 7], q: [4, 4, 3, 4, 5, 3, 4][i % 7]};
+      d.en = [{t: '09:30', e: 4}, {t: '14:30', e: 2}, {t: '17:30', e: 3}];
+    }
+  }
   if (subjects) main.subjects = subjects;
-  return {meta: {main}, days, projects: {}, reviews: {}, quiz: {}, quotes: {}, pnotes: {}, pages: {}, mistakes: {}, mocks: {}};
+  return {meta: {main}, days, projects: {}, reviews: {}, quiz: best ? {r1: QUIZ} : {}, quotes: {}, pnotes: {}, pages: {}, mistakes: {}, mocks: {}};
 }
 
 // 每張圖：檔名、語言、路由、要對齊到畫面上方的區塊、拍之前要做的事
@@ -43,6 +53,12 @@ const SHOTS = [
   {f: 'inkday-seasons-opening-screen-en', lang: 'en', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
   {f: 'inkday-solar-terms-autumn-vi', lang: 'vi', route: 'today', pick: 'top', date: '2026-09-23', season: true},
   {f: 'inkday-seasons-opening-screen-vi', lang: 'vi', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
+  {f: 'inkday-best-state-energy', lang: 'zh', route: 'quiz', pick: {text: '精力曲線'}, best: true},
+  {f: 'inkday-best-state-values', lang: 'zh', route: 'quiz', pick: {text: '價值輪廓'}, best: true},
+  {f: 'inkday-best-state-energy-en', lang: 'en', route: 'quiz', pick: {text: 'energy curve'}, best: true},
+  {f: 'inkday-best-state-values-en', lang: 'en', route: 'quiz', pick: {text: 'Values profile'}, best: true},
+  {f: 'inkday-best-state-energy-vi', lang: 'vi', route: 'quiz', pick: {text: 'Đường năng lượng'}, best: true},
+  {f: 'inkday-best-state-values-vi', lang: 'vi', route: 'quiz', pick: {text: 'Hồ sơ giá trị'}, best: true},
   {f: 'inkday-three-things-en', lang: 'en', route: 'today', pick: 'top3'},
   {f: 'inkday-three-things-vi', lang: 'vi', route: 'today', pick: 'top3'},
 ];
@@ -67,7 +83,7 @@ const SHOTS = [
       const D = Date, off = new D(iso) - D.now();
       class FD extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off) } static now() { return D.now() + off } }
       window.Date = FD;
-    }, [seed(s.lang, s.date), s.lang, (s.date || TODAY) + 'T09:30:00+08:00', !!s.season, !!s.splash]);
+    }, [seed(s.lang, s.date, s.best), s.lang, (s.date || TODAY) + 'T09:30:00+08:00', !!s.season, !!s.splash]);
     const p = await c.newPage();
     await p.goto('https://rike.test/index.html#' + s.route);
     await p.waitForTimeout(s.splash ? 2000 : 1500);
@@ -78,11 +94,12 @@ const SHOTS = [
       const cards = [...document.querySelectorAll('#main section.card, #main .card')];
       let el = null;
       if (pick === 'top3') el = cards.find(c => c.querySelector('.t3'));
+      else if (pick && pick.text) { const h = [...document.querySelectorAll('#main h2, #main h3')].find(x => x.textContent.includes(pick.text)); el = h && (h.closest('section, .card') || h); }
       else if (pick === 'pomo') el = cards.find(c => c.querySelector('.clock'));
       if (!el) return 0;
       const bar = [...document.querySelectorAll('nav,header')].filter(n => getComputedStyle(n).position.match(/sticky|fixed/)).reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), 0);
       const r = el.getBoundingClientRect(), top = r.top + scrollY;
-      if (pick !== 'top3') return top - bar - 10;
+      if (pick !== 'top3') return top - bar - 10 + (pick && pick.dy || 0);
       // 卡片底部留 16px 完整露出；上緣往上找最近的元素邊界，避免切過按鈕或標籤
       let y0 = r.bottom + scrollY + 16 - innerHeight;
       const els = [...document.querySelectorAll('#main section, #main .card, #main h2, #main h3, #main label, #main p, #main hr, #main .row, #main button, #main input, #main .chip')]

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=38"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=39"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Inkday 日課（Daily practice）：免費的生產力工具，番茄鐘、備考計畫與考試倒數、習慣追蹤，加上日常覺察、禪修計時與隨二十四節氣變換的四季底色。免下載、免註冊，加到手機主畫面就是 App，資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -1517,7 +1517,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.30.9'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.31.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2214,6 +2214,8 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-31',lv:'minor',t:'新增「我的最佳狀態」介紹頁（中、英、越）：精力曲線、驅動力測驗、兩週小實驗，以及做完之後日課怎麼依你的節奏調整；附上方法出處與「不是心理測驗」的說明。'},
+ {d:'2026-12-31',lv:'fix',t:'「我的最佳狀態」開始畫面加上說明：這是自我探索，不是心理測驗或醫療評估；英越文版的價值輪廓總結句與精力曲線說明不再夾雜中文或少空格。'},
  {d:'2026-12-30',lv:'minor',t:'四季與二十四節氣介紹頁新增英文版與越南文版（截圖、節氣插畫說明、分享預覽圖都是該語言）。'},
  {d:'2026-12-30',lv:'fix',t:'介紹頁的截圖換成新檔名的高解析版本（Google 圖片搜尋會重新收錄），每頁有自己的分享預覽圖，並加上圖片 sitemap。'},
  {d:'2026-12-30',lv:'minor',t:'四季配色更淡雅：春天從偏黃的嫩綠改成淡淡的青瓷綠，夏天的薄荷青改成月白青，深秋的暖光收斂一些；開場畫面的圓環也跟著換成較沉靜的顏色。'},
@@ -3847,7 +3849,7 @@ function valueReport(r){
   const fuNote=k=>V.fu.includes(k)?({A:'追問：抽象題較準',S:'追問：情境題較準',hi:'追問：確認在乎',lo:'追問：確認不太在乎',base:'追問：重新定義為前提',want:'追問：想要但有顧慮',ctx:'追問：看情況'}[V.ans[k]]||''):'';
   const qx=V.ox>=0?'偏向改變':'偏向維持',qy=V.oy>=0?'偏向關注他人':'偏向關注自己';
   return `<section class="card" style="margin-bottom:16px"><h2>價值輪廓 <span class="muted">Bailey《Intentional》的 12 個基本價值</span></h2>
-    <p>${core.map(k=>'「'+DRV[k].n+'」').join('和')}是你的引擎${byL('base').length?'，'+byL('base').map(k=>'「'+DRV[k].n+'」').join('、')+'是你敢行動的地基':''}${byL('want').length?'，'+byL('want').map(k=>'「'+DRV[k].n+'」').join('、')+'是被顧慮擋住的渴望':''}。</p>
+    <p>${drvSummary(core,byL('base'),byL('want'))}</p>
     <div class="vgrid"><div class="tablewrap"><table class="vtable"><thead><tr><th>層級</th><th>價值</th><th>對你的意義</th><th class="num" title="前：「這句話像不像我」的排名；後：「生活情境裡會怎麼選」的排名">排名 <span class="muted">像我／情境</span></th></tr></thead><tbody>
     ${LAYERS.flatMap(([L,ln])=>byL(L).map(k=>`<tr><td><span class="pill ${L==='core'?'bad':L==='support'?'warn':L==='low'||L==='mid'?'mut':'good'}">${ln}</span></td><td><b>${DRV[k].n}</b></td><td style="white-space:normal">${esc(DRV[k].def)}${V.why[k]?`<div class="muted">你說：${esc(V.why[k])}</div>`:''}</td><td class="num">${V.rA[k]} / ${V.rS[k]}${fuNote(k)?`<div class="muted" style="font-size:calc(11px * var(--fs,1))">${fuNote(k)}</div>`:''}</td></tr>`)).join('')}
     </tbody></table><p class="muted" style="margin:6px 0 0">排名欄：前面的數字來自「這句話有多像我」的題目，後面的數字來自「生活情境裡你會怎麼選」的題目。兩者差很多的價值，就是追問過的那幾個。</p></div>
@@ -3898,6 +3900,12 @@ function interimHTML(cp){
   const nx=CP_NEXT[cp];
   return `<section class="card quiz">${h}<div class="row sb" style="margin-top:18px"><button class="ghost" data-act="qzCpBack">回去修改答案</button><div class="row"><button data-act="qzPause">先到這裡，之後再繼續</button><button class="pri" data-act="qzCont">繼續：${nx[0]}（${nx[1]}）</button></div></div></section>`;
 }
+// 價值輪廓的一句總結：英越文要自己組句（名稱另包一層，讓翻譯引擎照樣翻名稱，連接詞不會留下中文的「和」「、」）
+function drvSummary(core,base,want){const L=window.APPLOC==='vi'?'vi':window.APPLANG==='en'?'en':'zh';
+  if(L==='zh'){const q=a=>a.map(k=>'「'+DRV[k].n+'」');return q(core).join('和')+'是你的引擎'+(base.length?'，'+q(base).join('、')+'是你敢行動的地基':'')+(want.length?'，'+q(want).join('、')+'是被顧慮擋住的渴望':'')+'。'}
+  const and=L==='vi'?' và ':' and ',J=a=>{const n=a.map(k=>'“<span>'+DRV[k].n+'</span>”');return n.length<2?n.join(''):n.slice(0,-1).join(', ')+and+n[n.length-1]};
+  if(L==='vi')return J(core)+' là động cơ của bạn'+(base.length?'; '+J(base)+' là nền móng để bạn dám hành động':'')+(want.length?'; '+J(want)+' là mong muốn đang bị nỗi lo cản lại':'')+'.';
+  const v=a=>a.length>1;return J(core)+(v(core)?' are':' is')+' your engine'+(base.length?'; '+J(base)+(v(base)?' are':' is')+' the ground that lets you act':'')+(want.length?'; '+J(want)+(v(want)?' are wishes':' is a wish')+' held back by worries':'')+'.'}
 function quizScreen(){
   const st=QZ.step;
   if(QZ.cp&&QZ.cp===st)return interimHTML(st);
@@ -3909,6 +3917,7 @@ function quizScreen(){
     <p>你什麼時候頭腦最清楚？什麼最能讓你動起來？回答一些關於日常生活的問題，你會得到一份個人報告：</p>
     <ul style="padding-left:20px;margin:0 0 12px"><li>你的生理時鐘類型，以及一天中的高峰和低潮時段</li><li>依照你的節奏排好的一天：什麼時段適合做什麼事</li><li>你的價值輪廓：最能推動你的力量、敢行動的前提、彼此拉扯的地方，以及怎麼用它們學習、完成目標</li></ul>
     <p>大約需要 12 分鐘，以選擇題為主，最後有幾題簡答。照實際情況回答就好，沒有標準答案。中途離開也沒關係，回來可以接著做。</p>
+    <p class="muted" style="font-size:calc(13px * var(--fs,1))">這不是心理測驗或醫療評估，而是幫你整理作息與動力的自我探索；結果只供參考，答案只存在你的裝置。如果長期睡不好或心情低落，請找專業人員聊聊。</p>
     <p class="muted">${enN>=8?`你已經記錄了 ${enN} 次精力，報告會一起參考這些紀錄。`:'小提醒：先在「今日」記錄幾天精力（大約 3 天、8 次以上），報告會更準確。現在就做也可以，之後報告會自動更新。'}</p>`;
     nav=`<button class="pri" data-act="qzNext">開始測驗</button>`;
   }else if(st===1){
@@ -4042,7 +4051,7 @@ function energyChart(M){
     s+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${col[r]||col['一般']}"${r==='睡眠'?' stroke="var(--line)" stroke-dasharray="3 3"':''}><title>${esc(b.n)} ${b.r}：清醒度 ${fmtN(v)} / 5・${r}</title></rect>`;
     if(r&&r!=='一般'&&r!=='次高')s+=`<text class="ax" x="${x+w/2}" y="${y-5}" text-anchor="middle" style="font-weight:${r==='高峰'?700:500};fill:${r==='高峰'?'var(--accent)':r==='回升'?'var(--focus)':'var(--muted)'}">${r}</text>`;
     s+=`<text class="ax" x="${pl+i*bw+bw/2}" y="${h-8}" text-anchor="middle">${esc(b.n)}</text>`});
-  return `<div class="chartwrap">${s}</svg></div><p class="muted" style="margin:4px 0 0">縱軸是清醒度（1 很昏沉，5 非常清醒），綜合你的自評、三個情境${M.ed.ok?'和精力打卡':''}。</p>`;
+  return `<div class="chartwrap">${s}</svg></div><p class="muted" style="margin:4px 0 0">${M.ed.ok?'縱軸是清醒度（1 很昏沉，5 非常清醒），綜合你的自評、三個情境和精力打卡。':'縱軸是清醒度（1 很昏沉，5 非常清醒），綜合你的自評和三個情境。'}</p>`;
 }
 function rhythmHTML(M){
   const seq=(M.late?[M.rec,M.trough,M.peak]:[M.peak,M.trough,M.rec]).filter(Boolean),nm={[M.peak]:'高峰',[M.trough]:'低谷',[M.rec]:'回升'};

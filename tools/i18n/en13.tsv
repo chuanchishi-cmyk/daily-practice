@@ -313,3 +313,9 @@
 =設定「說明與分享」與各介紹頁、使用說明頁尾加上「聯絡作者」。	“Contact the author” added to Settings → Help and sharing and to the footers of the intro pages and the guide.
 =介紹頁的截圖換成新檔名的高解析版本（Google 圖片搜尋會重新收錄），每頁有自己的分享預覽圖，並加上圖片 sitemap。	Intro-page screenshots now use high-resolution files under new names (so Google Images re-indexes them), each page has its own share preview image, and an image sitemap was added.
 =四季與二十四節氣介紹頁新增英文版與越南文版（截圖、節氣插畫說明、分享預覽圖都是該語言）。	The “Seasons and the 24 solar terms” intro page now comes in English and Vietnamese (screenshots, painting captions and share image all in that language).
+=這不是心理測驗或醫療評估，而是幫你整理作息與動力的自我探索；結果只供參考，答案只存在你的裝置。如果長期睡不好或心情低落，請找專業人員聊聊。	This isn’t a psychological test or a medical assessment — it’s a self-exploration exercise to sort out your rhythm and motivation. Results are for reference only, and your answers stay on your device. If you’ve been sleeping badly or feeling low for a long time, please talk to a professional.
+=縱軸是清醒度（1 很昏沉，5 非常清醒），綜合你的自評、三個情境和精力打卡。	The vertical axis is alertness (1 very groggy, 5 very alert), combining your self-rating, the three scenarios and your energy check-ins.
+=縱軸是清醒度（1 很昏沉，5 非常清醒），綜合你的自評和三個情境。	The vertical axis is alertness (1 very groggy, 5 very alert), combining your self-rating and the three scenarios.
+=我的最佳狀態：精力曲線與驅動力	My best state: energy curve and motivation
+=新增「我的最佳狀態」介紹頁（中、英、越）：精力曲線、驅動力測驗、兩週小實驗，以及做完之後日課怎麼依你的節奏調整；附上方法出處與「不是心理測驗」的說明。	New “My best state” intro page (Chinese, English, Vietnamese): energy curve, motivation test, two-week experiments, and how Inkday adapts to your rhythm afterwards; with methods, sources and a note that it is not a psychological test.
+=「我的最佳狀態」開始畫面加上說明：這是自我探索，不是心理測驗或醫療評估；英越文版的價值輪廓總結句與精力曲線說明不再夾雜中文或少空格。	The “My best state” start screen now explains it is self-exploration, not a psychological or medical assessment; in English and Vietnamese, the values summary and the energy-curve note no longer mix in Chinese or miss a space.

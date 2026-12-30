@@ -30,17 +30,17 @@ function seed(lang, date) {
 
 // 每張圖：檔名、語言、路由、要對齊到畫面上方的區塊、拍之前要做的事
 const SHOTS = [
-  {f: 'today-top3', lang: 'zh', route: 'today', pick: 'top3'},
-  {f: 'pomodoro', lang: 'zh', route: 'today', pick: 'pomo', run: true},
-  {f: 'exam', lang: 'zh', route: 'exam', pick: 'top'},
-  {f: 'meditation', lang: 'zh', route: 'mind', pick: 'top'},
-  {f: 'calendar', lang: 'zh', route: 'calendar', pick: 'top'},
-  {f: 'en-pomodoro', lang: 'en', route: 'today', pick: 'pomo', run: true},
-  {f: 'vi-pomodoro', lang: 'vi', route: 'today', pick: 'pomo', run: true},
-  {f: 'season-today', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true},
-  {f: 'season-splash', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
-  {f: 'en-top3', lang: 'en', route: 'today', pick: 'top3'},
-  {f: 'vi-top3', lang: 'vi', route: 'today', pick: 'top3'},
+  {f: 'inkday-three-things-habit-tracker', lang: 'zh', route: 'today', pick: 'top3'},
+  {f: 'inkday-pomodoro-timer', lang: 'zh', route: 'today', pick: 'pomo', run: true},
+  {f: 'inkday-study-planner-exam-countdown', lang: 'zh', route: 'exam', pick: 'top'},
+  {f: 'inkday-meditation-timer', lang: 'zh', route: 'mind', pick: 'top'},
+  {f: 'inkday-calendar-focus-log', lang: 'zh', route: 'calendar', pick: 'top'},
+  {f: 'inkday-pomodoro-timer-en', lang: 'en', route: 'today', pick: 'pomo', run: true},
+  {f: 'inkday-pomodoro-timer-vi', lang: 'vi', route: 'today', pick: 'pomo', run: true},
+  {f: 'inkday-solar-terms-autumn', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true},
+  {f: 'inkday-seasons-opening-screen', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
+  {f: 'inkday-three-things-en', lang: 'en', route: 'today', pick: 'top3'},
+  {f: 'inkday-three-things-vi', lang: 'vi', route: 'today', pick: 'top3'},
 ];
 
 (async () => {

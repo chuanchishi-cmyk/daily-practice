@@ -6,7 +6,8 @@ const {chromium,devices}=require('playwright');const fs=require('fs');const SP=r
 const ok=(cond,msg)=>{console.log((cond?'ok   ':'FAIL ')+msg);if(!cond)fail++};
 const mk=async(pre)=>{const c=await b.newContext(Object.assign({},devices['iPhone 13'],{timezoneId:'Asia/Taipei'}));
   await c.addInitScript(p=>{sessionStorage.setItem('sd-splash-seen','1');localStorage.setItem('sd-welcome','true');Object.entries(p||{}).forEach(([k,v])=>localStorage.setItem(k,v));
-    window.__off=0;const D=Date;class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
+    const D=Date;{const t=new D();t.setHours(10,0,0,0);window.__off=t-D.now()} // 固定從當天 10:00 開始，深夜跑測試也不會跨日
+class FD extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+window.__off)}static now(){return D.now()+window.__off}};window.Date=FD;
     // capture lock-screen handlers and what the page reports to the OS
     window.__ms={};if(navigator.mediaSession){const o=navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);navigator.mediaSession.setActionHandler=(a,f)=>{window.__ms[a]=f;try{o(a,f)}catch{}}}
     // which white-noise buffers start (stereo, looping) = noise playing

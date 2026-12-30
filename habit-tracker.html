@@ -9,13 +9,17 @@
 
 <meta property="og:title" content="習慣追蹤・每日三件事與日常覺察｜Inkday 日課">
 <meta property="og:description" content="Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與睡眠紀錄、用覺察日記做日常覺察，一天結束前三分鐘收尾。用小步驟養成讀書與生活的好習慣，免費、免註冊。">
-<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/img/og-habit-tracker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/habit-tracker.html">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ee">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "習慣追蹤・每日三件事與日常覺察｜Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/habit-tracker.html", "description": "Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與睡眠紀錄、用覺察日記做日常覺察，一天結束前三分鐘收尾。用小步驟養成讀書與生活的好習慣，免費、免註冊。", "inLanguage": "zh-Hant", "isPartOf": {"@type": "WebSite", "name": "Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/"}, "about": {"@type": "WebApplication", "name": "Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/", "applicationCategory": "ProductivityApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "漏了一天，連續天數會歸零嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。休一天不算中斷，日課會提醒你隔天接回來。"}}, {"@type": "Question", "name": "可以自訂要追蹤的習慣嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，在「新增頁面」用每日打卡、計數器、紀錄表組合自己的習慣頁。"}}, {"@type": "Question", "name": "要不要登入？", "acceptedAnswer": {"@type": "Answer", "text": "不用，資料存在你的瀏覽器；也可以同步到自己的 Google 雲端硬碟。"}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "習慣追蹤・每日三件事與日常覺察｜Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/habit-tracker.html", "description": "Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與睡眠紀錄、用覺察日記做日常覺察，一天結束前三分鐘收尾。用小步驟養成讀書與生活的好習慣，免費、免註冊。", "inLanguage": "zh-Hant", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://chuanchishi-cmyk.github.io/daily-practice/img/inkday-three-things-habit-tracker.webp", "width": 780, "height": 1400, "caption": "Inkday 日課的今天最重要的三件事"}, "isPartOf": {"@type": "WebSite", "name": "Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/"}, "about": {"@type": "WebApplication", "name": "Inkday 日課", "url": "https://chuanchishi-cmyk.github.io/daily-practice/", "applicationCategory": "ProductivityApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "漏了一天，連續天數會歸零嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。休一天不算中斷，日課會提醒你隔天接回來。"}}, {"@type": "Question", "name": "可以自訂要追蹤的習慣嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，在「新增頁面」用每日打卡、計數器、紀錄表組合自己的習慣頁。"}}, {"@type": "Question", "name": "要不要登入？", "acceptedAnswer": {"@type": "Answer", "text": "不用，資料存在你的瀏覽器；也可以同步到自己的 Google 雲端硬碟。"}}]}]</script>
 <style>
 :root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#7d746b;--line:#e6e0d6;--accent:#b8643f;--sage:#4f7a64}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
@@ -72,13 +76,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="pomodoro.html">番茄鐘</a><a href="study-planner.html">讀書計畫</a><a href="habit-tracker.html" aria-current="page">習慣追蹤</a><a href="meditation-timer.html">靜心計時</a><a href="seasons.html">四季節氣</a><a href="guide.html">使用說明</a></span></nav>
 <div class="hero">
   <div><h1>每天三件事，<br>習慣慢慢長出來</h1><p class="lead">早上寫下今天最重要的三件事，晚上花三分鐘收尾：清空雜事、寫下明天的第一步。連續天數休一天不算中斷，累了就做兩分鐘的最小版本。</p><a class="cta" href="./#today">寫下今天的三件事 →</a><p class="note">依《原子習慣》的做法設計：讓好習慣容易開始、看得見進度。</p></div>
-  <img class="shot" src="img/today-top3.webp" alt="Inkday 日課的今天最重要的三件事" width="390" height="700" loading="eager" fetchpriority="high">
+  <img class="shot" src="img/inkday-three-things-habit-tracker.webp" alt="Inkday 日課的今天最重要的三件事" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section><h2>能做什麼</h2><div class="grid"><div><h3>今天與明天的三件事</h3><p>睡前先排好明天，早上一打開就能開始。</p></div><div><h3>今日收尾</h3><p>收工前三分鐘：隨手記清空、明天第一步、關視窗、收桌面。</p></div><div><h3>連續天數不苛刻</h3><p>休一天不算中斷，隔幾天就從兩分鐘重新開始。</p></div><div><h3>作息觀測</h3><p>記下昨晚幾點睡、睡得如何，每週給你一份作息報告。</p></div><div><h3>覺察日記</h3><p>記下心情與晚上的回顧，看見自己的節奏。</p></div><div><h3>每日小語</h3><p>依你最近的狀況，給一兩句安靜的提醒。</p></div></div></section>
-<section class="duo"><div><h2>一天怎麼用？</h2><ol class="steps"><li>早上：寫下三件事，選一件先做。</li><li>白天：用番茄鐘專注，雜事記在隨手記。</li><li>收工前：三分鐘收尾，寫下明天的第一步。</li><li>睡前一小時：收工提醒，手機放遠一點。</li></ol><p style="margin:16px 0 0"><a class="cta" href="./#today">寫下今天的三件事 →</a></p></div><img src="img/calendar.webp" alt="月曆上的累積" loading="lazy" width="390" height="700"></section>
+<section class="duo"><div><h2>一天怎麼用？</h2><ol class="steps"><li>早上：寫下三件事，選一件先做。</li><li>白天：用番茄鐘專注，雜事記在隨手記。</li><li>收工前：三分鐘收尾，寫下明天的第一步。</li><li>睡前一小時：收工提醒，手機放遠一點。</li></ol><p style="margin:16px 0 0"><a class="cta" href="./#today">寫下今天的三件事 →</a></p></div><img src="img/inkday-calendar-focus-log.webp" alt="月曆上的累積" loading="lazy" width="390" height="700"></section>
 <section><h2>常見問題</h2><details><summary>漏了一天，連續天數會歸零嗎？</summary><p>不會。休一天不算中斷，日課會提醒你隔天接回來。</p></details><details><summary>可以自訂要追蹤的習慣嗎？</summary><p>可以，在「新增頁面」用每日打卡、計數器、紀錄表組合自己的習慣頁。</p></details><details><summary>要不要登入？</summary><p>不用，資料存在你的瀏覽器；也可以同步到自己的 Google 雲端硬碟。</p></details></section>
 <section><h2>其他功能</h2><div class="more"><a href="pomodoro.html">免費番茄鐘・讀書計時器<span>Inkday 日課是免費的線上番茄鐘與讀書計時器：25 分鐘專注、5 分鐘休息，可改…</span></a><a href="study-planner.html">讀書計畫・備考計畫與考試倒數<span>用 Inkday 日課排讀書與備考計畫：考試、申請截止的倒數天數，依離考試的時間給練…</span></a><a href="meditation-timer.html">靜心計時器・禪修計時・線上冥想<span>Inkday 日課的靜心計時器，也是禪修計時器：3、5、10、15 分鐘或自訂，三聲…</span></a></div></section>
-<footer>Inkday 日課・免費・免註冊・資料只存在你的瀏覽器<br><a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<a href="en.html">English・Tiếng Việt</a>・<span>版本 2026.12.30.7</span></footer>
+<footer>Inkday 日課・免費・免註冊・資料只存在你的瀏覽器<br><a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<a href="en.html">English・Tiếng Việt</a>・<span>版本 2026.12.30.8</span></footer>
 </div>
 </body>
 </html>

@@ -1157,3 +1157,13 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
   - 冬：上一版已調整（雪白松綠、冬末梅紅），沒有再動。
   - `season-theme.js` 更新初夏的期望色。介紹頁截圖重拍。
 - **聯絡作者**：設定「說明與分享」卡片底部一行 `聯絡作者：chuanchi.shi@dila.edu.tw`（mailto）；六個介紹頁、四季頁、教學頁（中英越）、使用說明（中英越）頁尾都加上「聯絡作者／Contact the author／Liên hệ tác giả」。隱私權政策原本就有聯絡信箱。
+
+## 36bw. 搜尋圖片畫質（2026-12-30，App 2026.12.30.8）
+- Google 圖片搜尋顯示的是舊截圖（712px、被拉扯變形、舊的裁切），而且 Google 重新抓圖很慢。處理：
+  - **新檔名**：截圖改成有描述的檔名（`img/inkday-pomodoro-timer.webp`、`inkday-three-things-habit-tracker.webp`、`inkday-study-planner-exam-countdown.webp`、`inkday-meditation-timer.webp`、`inkday-calendar-focus-log.webp`、`inkday-solar-terms-autumn.webp`、`inkday-seasons-opening-screen.webp`，英越版加 `-en`／`-vi`），舊檔刪除；Google 會把新網址當新圖收錄，舊網址 404 後下架。
+  - **允許大圖預覽**：首頁、介紹頁、使用說明加 `<meta name="robots" content="max-image-preview:large">`。
+  - **分享預覽圖**：新增 `tools/landing_og.js`，每頁一張 1200×630 JPG（`img/og-*.jpg`：品牌、標題、副標與該頁手機截圖），設為 og:image（加 twitter:card summary_large_image）；使用說明用 og-home。
+  - **結構化資料**：介紹頁 JSON-LD 加 `primaryImageOfPage`（780×1400）。
+  - **圖片 sitemap**：sitemap.xml 加 image 擴充，每頁列出主圖與第二張圖與說明文字。
+- 重拍順序：`python3 tools/build.py && node tools/landing_shots.js && node tools/landing_og.js && python3 tools/build.py`。
+- 加快更新：到 Search Console 重新提交 sitemap，並對各介紹頁用「網址檢查 → 要求建立索引」。

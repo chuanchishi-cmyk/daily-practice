@@ -10,14 +10,18 @@ head='''<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=36"><\\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=37"><\\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Inkday 日課（Daily practice）：免費的生產力工具，番茄鐘、備考計畫與考試倒數、習慣追蹤，加上日常覺察、禪修計時與隨二十四節氣變換的四季底色。免下載、免註冊，加到手機主畫面就是 App，資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Inkday 日課｜番茄鐘・讀書計畫・習慣追蹤">
 <meta property="og:description" content="番茄鐘、論文地圖、覺察日記與靜心。免下載、免註冊，加到手機主畫面就是 App。">
-<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/icon-512.png">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://chuanchishi-cmyk.github.io/daily-practice/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://chuanchishi-cmyk.github.io/daily-practice/">
 <meta name="google-site-verification" content="-Bll2sHb96rgkMB_by2s3tlGC8hrQsXs97dnOnlehzA">
 <link rel="canonical" href="https://chuanchishi-cmyk.github.io/daily-practice/">
@@ -84,4 +88,11 @@ import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import landing
 _lp=landing.build(ROOT,'版本 '+ver)
 _u=[('',1.0,'weekly')]+[(f,0.9,'monthly') for f in _lp]+[('guide.html',0.8,'weekly'),('guide-en.html',0.6,'monthly'),('guide-vi.html',0.6,'monthly'),('privacy.html',0.3,'yearly')]
-io.open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{_d}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n' for u,p,f in _u)+'</urlset>\n')
+# 圖片也列進 sitemap（image 擴充），讓 Google 圖片搜尋找到各頁的高解析截圖
+_img={'':[('img/inkday-pomodoro-timer.webp','Inkday 日課的番茄鐘')]}
+for _p in landing.PAGES:
+  _l=[_p['shot']]+([_p['duo'][2]] if _p['duo'][2][0]!=_p['shot'][0] else [])
+  _img[_p['file']]=[(a,c) for a,c in _l]
+def _imgx(u):
+  return ''.join(f'<image:image><image:loc>{BASE}{a}</image:loc><image:caption>{H.escape(c)}</image:caption></image:image>' for a,c in _img.get(u,[]))
+io.open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{_d}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority>{_imgx(u)}</url>\n' for u,p,f in _u)+'</urlset>\n')

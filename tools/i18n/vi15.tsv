@@ -44,14 +44,23 @@
 ~再過 1 天是	Ngày mai là 
 ~再過 (\d+) 天是	Còn $1 ngày nữa là 
 ~今天進入一九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 1. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入一九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 1. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入二九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 2. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入二九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 2. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入三九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 3. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入三九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 3. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入四九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 4. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入四九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 4. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入五九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 5. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入五九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 5. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入六九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 6. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入六九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 6. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入七九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 7. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入七九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 7. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入八九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 8. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入八九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 8. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入九九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 9. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
+~今天進入九九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 9. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。	Buổi gặp với $1 đã kết thúc ($2). Khi còn nhớ rõ, dành năm phút ghi lại điểm chính và bước tiếp theo.
 ~和(.+?)的會談（(.+?)）結束了	Buổi gặp với $1 ($2) đã kết thúc
 ~「(.+?)」報名到 (.+?)，還有 (\d+) 天。報名後，到(.+?)取消「還沒報名」。	“$1”: hạn đăng ký $2, còn $3 ngày. Sau khi đăng ký, vào $4 bỏ chọn “Chưa đăng ký”.

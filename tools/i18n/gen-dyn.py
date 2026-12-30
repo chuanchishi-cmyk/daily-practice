@@ -56,6 +56,9 @@ for i,c in enumerate(NUM):
     p(r'今天進入'+c+r'九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。',
       'Today begins the '+EN[i]+' nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.',
       'Hôm nay bắt đầu chặng chín ngày thứ '+str(i+1)+'. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.')
+    p(r'今天進入'+c+r'九。從今天起，每練習一天，就在消寒圖上畫一瓣。',
+      'Today begins the '+EN[i]+' nine. From today, each day you practise paints one petal on the chart.',
+      'Hôm nay bắt đầu chặng chín ngày thứ '+str(i+1)+'. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.')
 # meetings / deadlines
 p(r'和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。','Your meeting with $1 has ended ($2). While it’s fresh, take five minutes to note the key points and next steps.','Buổi gặp với $1 đã kết thúc ($2). Khi còn nhớ rõ, dành năm phút ghi lại điểm chính và bước tiếp theo.')
 p(r'和(.+?)的會談（(.+?)）結束了','Meeting with $1 ($2) has ended','Buổi gặp với $1 ($2) đã kết thúc')

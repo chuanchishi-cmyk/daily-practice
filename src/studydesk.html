@@ -1478,7 +1478,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.30.8'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.30.9'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2175,6 +2175,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-30',lv:'minor',t:'四季與二十四節氣介紹頁新增英文版與越南文版（截圖、節氣插畫說明、分享預覽圖都是該語言）。'},
  {d:'2026-12-30',lv:'fix',t:'介紹頁的截圖換成新檔名的高解析版本（Google 圖片搜尋會重新收錄），每頁有自己的分享預覽圖，並加上圖片 sitemap。'},
  {d:'2026-12-30',lv:'minor',t:'四季配色更淡雅：春天從偏黃的嫩綠改成淡淡的青瓷綠，夏天的薄荷青改成月白青，深秋的暖光收斂一些；開場畫面的圓環也跟著換成較沉靜的顏色。'},
  {d:'2026-12-30',lv:'minor',t:'設定「說明與分享」與各介紹頁、使用說明頁尾加上「聯絡作者」。'},

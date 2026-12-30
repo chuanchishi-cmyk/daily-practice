@@ -39,6 +39,10 @@ const SHOTS = [
   {f: 'inkday-pomodoro-timer-vi', lang: 'vi', route: 'today', pick: 'pomo', run: true},
   {f: 'inkday-solar-terms-autumn', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true},
   {f: 'inkday-seasons-opening-screen', lang: 'zh', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
+  {f: 'inkday-solar-terms-autumn-en', lang: 'en', route: 'today', pick: 'top', date: '2026-09-23', season: true},
+  {f: 'inkday-seasons-opening-screen-en', lang: 'en', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
+  {f: 'inkday-solar-terms-autumn-vi', lang: 'vi', route: 'today', pick: 'top', date: '2026-09-23', season: true},
+  {f: 'inkday-seasons-opening-screen-vi', lang: 'vi', route: 'today', pick: 'top', date: '2026-09-23', season: true, splash: true},
   {f: 'inkday-three-things-en', lang: 'en', route: 'today', pick: 'top3'},
   {f: 'inkday-three-things-vi', lang: 'vi', route: 'today', pick: 'top3'},
 ];

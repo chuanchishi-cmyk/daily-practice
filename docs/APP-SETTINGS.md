@@ -1167,3 +1167,8 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
   - **圖片 sitemap**：sitemap.xml 加 image 擴充，每頁列出主圖與第二張圖與說明文字。
 - 重拍順序：`python3 tools/build.py && node tools/landing_shots.js && node tools/landing_og.js && python3 tools/build.py`。
 - 加快更新：到 Search Console 重新提交 sitemap，並對各介紹頁用「網址檢查 → 要求建立索引」。
+
+## 36bx. 四季頁英越版（2026-12-30，App 2026.12.30.9）
+- 新增 `seasons-en.html`、`seasons-vi.html`（landing.py 的 PAGES）。節氣插畫區改由 `art_html()` 依語言產生（季名、短句、節氣名、出處）；英越版截圖 `inkday-solar-terms-autumn-en/vi.webp`、`inkday-seasons-opening-screen-en/vi.webp`（App 的節氣卡、開場畫面本身就有英越翻譯）；分享圖 `og-seasons-en/vi.jpg`。
+- 三語四季頁用 `SEASON_ALT` 互相宣告 hreflang；頁尾語言連結指向彼此（`other`／`otherh` 可逐頁覆寫）。英越導覽列加「Seasons／Bốn mùa」（`EN_NAV`、`VI_NAV`），英越使用說明的功能介紹也連過去。
+- 英越版的節氣與季名標題不加中文的寬字距。

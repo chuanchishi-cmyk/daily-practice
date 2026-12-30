@@ -59,6 +59,7 @@ section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;let
 .season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
 .season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
 .art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
+:lang(en) section.art h2,:lang(vi) section.art h2,:lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
 @media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
 @media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
@@ -98,7 +99,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>Can it start a 20-minute pomodoro?</summary><p>The pomodoro length follows your Inkday settings; change it to 20 minutes under “Settings → Pomodoro” and the shortcut will start 20-minute sessions.</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">Open Inkday →</a></p>
-<footer>Inkday · <a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<span>v2026.12.30.8</span></footer>
+<footer>Inkday · <a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<span>v2026.12.30.9</span></footer>
 </div>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('Long-press to select and copy:',u)})}else{prompt('Long-press to select and copy:',u)}});</script>
 </body>

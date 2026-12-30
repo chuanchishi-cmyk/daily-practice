@@ -44,14 +44,23 @@
 ~再過 1 天是	Tomorrow: 
 ~再過 (\d+) 天是	In $1 days: 
 ~今天進入一九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the first nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入一九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the first nine. From today, each day you practise paints one petal on the chart.
 ~今天進入二九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the second nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入二九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the second nine. From today, each day you practise paints one petal on the chart.
 ~今天進入三九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the third nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入三九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the third nine. From today, each day you practise paints one petal on the chart.
 ~今天進入四九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the fourth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入四九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the fourth nine. From today, each day you practise paints one petal on the chart.
 ~今天進入五九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the fifth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入五九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the fifth nine. From today, each day you practise paints one petal on the chart.
 ~今天進入六九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the sixth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入六九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the sixth nine. From today, each day you practise paints one petal on the chart.
 ~今天進入七九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the seventh nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入七九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the seventh nine. From today, each day you practise paints one petal on the chart.
 ~今天進入八九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the eighth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入八九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the eighth nine. From today, each day you practise paints one petal on the chart.
 ~今天進入九九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the ninth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
+~今天進入九九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the ninth nine. From today, each day you practise paints one petal on the chart.
 ~和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。	Your meeting with $1 has ended ($2). While it’s fresh, take five minutes to note the key points and next steps.
 ~和(.+?)的會談（(.+?)）結束了	Meeting with $1 ($2) has ended
 ~「(.+?)」報名到 (.+?)，還有 (\d+) 天。報名後，到(.+?)取消「還沒報名」。	“$1”: registration closes $2, $3 days left. Once registered, untick “Not registered yet” in $4.

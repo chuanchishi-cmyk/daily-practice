@@ -49,6 +49,7 @@ section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;let
 .season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
 .season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
 .art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
+:lang(en) section.art h2,:lang(vi) section.art h2,:lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
 @media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
 @media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
@@ -56,6 +57,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 '''
 
 ZH_NAV = [('pomodoro.html', '番茄鐘'), ('study-planner.html', '讀書計畫'), ('habit-tracker.html', '習慣追蹤'), ('meditation-timer.html', '靜心計時'), ('seasons.html', '四季節氣'), ('guide.html', '使用說明')]
+EN_NAV = [('en.html', 'Overview'), ('seasons-en.html', 'Seasons'), ('./', 'Open the app')]
+VI_NAV = [('vi.html', 'Giới thiệu'), ('seasons-vi.html', 'Bốn mùa'), ('./', 'Mở ứng dụng')]
+
+# 四季頁中英越互指
+SEASON_ALT = ''.join(f'<link rel="alternate" hreflang="{hl}" href="{BASE}{f}">\n' for hl, f in [('zh-Hant', 'seasons.html'), ('en', 'seasons-en.html'), ('vi', 'seasons-vi.html'), ('x-default', 'seasons.html')])
+
+# 節氣插畫區（四季頁用）：每季兩張，不做卡片，直接畫在紙上
+JQ_ART = [('lichun', 'chunfen'), ('lixia', 'xiaoshu'), ('liqiu', 'qiufen'), ('lidong', 'daxue')]
+def art_html(h2, intro, seasons, credit):
+    out = f'<section class="art"><h2>{h2}</h2><p class="intro">{intro}</p><div class="seasons">'
+    for (name, sub, caps), files in zip(seasons, JQ_ART):
+        out += f'<div class="season"><h3>{name}</h3><p class="sub">{sub}</p>' + ''.join(f'<figure><img src="art/jieqi/{f}.webp" alt="{c}" width="176" height="176" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, c in zip(files, caps)) + '</div>'
+    return out + f'</div><p class="credit">{credit}</p></section>'
+CREDITS_URL = 'https://github.com/chuanchishi-cmyk/daily-practice/blob/main/art/jieqi/CREDITS.md'
 
 PAGES = [
  dict(file='pomodoro.html', lang='zh-Hant', nav=ZH_NAV,
@@ -113,8 +128,37 @@ PAGES = [
          ('會變的開場畫面', '春天花瓣、秋天落葉、冬天細雪，平常日子是一道暖光。'), ('月曆', '每天的專注、三件事與覺察日記都留在月曆上，回頭看得見一年的節奏。'), ('日常覺察', '覺察日記記下心情與晚上的回顧；靜心計時讓一天有個安靜的段落。')],
   duo=('四季怎麼出現在日課裡', ['打開日課，開場畫面依季節飄花瓣、落葉或細雪。', '節氣前後，今日頁上方出現當令植物與一句提醒。', '一年中的節日，有一張配古書木刻插圖的小卡。', '不想要變化，設定裡可以固定成原本的底色。'], ('img/inkday-seasons-opening-screen.webp', '秋天的開場畫面：落葉')),
   faq=[('節氣日期怎麼算？', '依太陽的位置以天文算法計算，換算成台灣時間，每年都會自動更新。'), ('可以關掉季節變化嗎？', '可以，在「設定 → 外觀與語言」展開「四季顏色…」，關掉「隨四季變換」，就回到原本的底色。'), ('插畫是從哪裡來的？', '節氣插畫取自江戶時代的《梅園草木花譜》，節日插圖取自清代的《清俗紀聞》，都是公有領域的古籍；只有元旦的瓶梅是另外繪製的。'), ('這和宗教有關嗎？', '沒有。節氣是古人觀察自然的曆法，日課只是借它提醒你看看窗外、照顧作息。')],
-  more=['habit-tracker.html', 'meditation-timer.html', 'pomodoro.html']),
- dict(file='en.html', lang='en', nav=[('en.html', 'Overview'), ('./', 'Open the app')],
+  more=['habit-tracker.html', 'meditation-timer.html', 'pomodoro.html'],
+  alt_html=SEASON_ALT, other='English・Tiếng Việt', otherh='seasons-en.html'),
+ dict(file='seasons-en.html', lang='en', nav=EN_NAV,
+  title='Inkday seasons — the 24 solar terms in a calm daily planner',
+  desc='Inkday changes its colours with the 24 solar terms: pale celadon in spring, moon-white in summer, honey in autumn, snow-white in winter. Solar-term cards, holiday cards and a calendar help you notice each day beyond study, work and meditation — a quiet, Zen-inspired everyday aesthetic. Free, no sign-up.',
+  h1='Follow the seasons,<br>notice every day', lead='Inkday’s background shifts slowly with the 24 solar terms of the traditional East Asian calendar. Around each solar term, the Today page shows a seasonal plant painting and a short reminder; when you open it, leaves drift in autumn and light snow falls in winter. A little room to notice the season between focus and plans.',
+  cta=('./', 'Open Inkday'), note='Seasonal colours can be turned off in Settings, and dark mode has matching night tones. Switch the interface to English in Settings.',
+  shot=('img/inkday-solar-terms-autumn-en.webp', 'Inkday’s Today page on the Autumn Equinox: a solar-term card with a maple painting'),
+  art_html=art_html('The 24 solar terms', 'Each solar term has a plant of the season. The paintings come from the <i>Baien Sōmoku Kafu</i>, a hand-coloured botanical album by the Edo-period naturalist Mōri Baien — soft and faded, like a page from an old book.',
+    [('Spring', 'Celadon · new growth', ('Start of Spring · plum', 'Spring Equinox · peach')), ('Summer', 'Moon-white · coolness', ('Start of Summer · lotus', 'Lesser Heat · gardenia')), ('Autumn', 'Honey · stillness', ('Start of Autumn · chrysanthemum', 'Autumn Equinox · maple')), ('Winter', 'Snow-white · deep cold', ('Start of Winter · narcissus', 'Greater Snow · pine'))],
+    f'Paintings: Mōri Baien, <i>Baien Sōmoku Kafu</i> (National Diet Library, Japan; public domain). Sources and processing: <a href="{CREDITS_URL}">CREDITS</a>.'),
+  feats=[('Colours that follow the solar terms', 'The year turns at the starts of spring, summer, autumn and winter; each season has an early and a late phase, blending gradually.'), ('Solar-term cards', 'From two days before to two days after each solar term: a seasonal plant, two keywords and one everyday reminder.'), ('Holiday cards', 'New Year, Lunar New Year, the Lantern Festival, Dragon Boat, Mid-Autumn and more, with woodcuts from the Qing-era <i>Qingsu Jiwen</i>.'.replace('<i>', '').replace('</i>', '')),
+         ('An opening screen that changes', 'Petals in spring, falling leaves in autumn, light snow in winter; on ordinary days, a warm glow.'), ('Calendar', 'Focus time, three things and your journal stay on the calendar, so you can look back on the rhythm of your year.'), ('Everyday awareness', 'A reflection journal for moods and evening reviews; a meditation timer for a quiet pause in the day.')],
+  duo=('How the seasons appear in Inkday', ['Open Inkday: the opening screen shows petals, leaves or snow for the season.', 'Around each solar term, a seasonal plant and a reminder appear at the top of Today.', 'On holidays, a small card with an old woodcut illustration.', 'Prefer no changes? Keep the original colours in Settings.'], ('img/inkday-seasons-opening-screen-en.webp', 'The autumn opening screen: a falling leaf')),
+  faq=[('How are the solar-term dates calculated?', 'From the sun’s position using astronomical formulas, converted to Taiwan time and updated automatically every year.'), ('Can I turn off the seasonal colours?', 'Yes. In Settings → Appearance & language, open “Seasonal colours, zoom, opening screen” and turn off “Follow the seasons”.'), ('Where do the illustrations come from?', 'The solar-term paintings are from the Edo-period Baien Sōmoku Kafu and the holiday illustrations from the Qing-era Qingsu Jiwen, both public-domain books. Only the New Year plum vase was drawn separately.'), ('Is it religious?', 'No. The solar terms are an old calendar based on watching nature; Inkday simply uses them to remind you to look outside and look after your rhythm.')],
+  more=[], alt_html=SEASON_ALT, other='中文・Tiếng Việt', otherh='seasons.html'),
+ dict(file='seasons-vi.html', lang='vi', nav=VI_NAV,
+  title='Inkday bốn mùa — 24 tiết khí trong một ứng dụng sống chậm',
+  desc='Inkday đổi màu theo 24 tiết khí: xanh men ngọc mùa xuân, trắng ánh trăng mùa hè, vàng mật mùa thu, trắng tuyết mùa đông. Thẻ tiết khí, thẻ ngày lễ và lịch giúp bạn cảm nhận từng ngày bên cạnh việc học, công việc và thiền — nét đẹp đời thường thanh tịnh. Miễn phí, không cần đăng ký.',
+  h1='Theo tiết khí,<br>cảm nhận từng ngày', lead='Màu nền của Inkday chuyển dần theo 24 tiết khí của lịch truyền thống phương Đông. Quanh mỗi tiết khí, trang Hôm nay có một bức tranh cây cỏ theo mùa và một lời nhắc ngắn; khi mở ứng dụng, mùa thu có lá rơi, mùa đông có tuyết nhẹ. Giữa tập trung và kế hoạch, chừa một chút khoảng lặng để nhìn mùa.',
+  cta=('./', 'Mở Inkday'), note='Có thể tắt màu theo mùa trong Cài đặt; chế độ tối cũng có tông màu đêm tương ứng. Đổi giao diện sang tiếng Việt trong Cài đặt.',
+  shot=('img/inkday-solar-terms-autumn-vi.webp', 'Trang Hôm nay của Inkday vào tiết Thu phân: thẻ tiết khí với tranh lá phong'),
+  art_html=art_html('24 tiết khí', 'Mỗi tiết khí một loài cây cỏ theo mùa. Tranh lấy từ <i>Baien Sōmoku Kafu</i>, tập tranh thực vật vẽ tay tô màu của nhà tự nhiên học thời Edo Mōri Baien — nhạt nhòa như một trang sách cũ.',
+    [('Xuân', 'Men ngọc · đâm chồi', ('Lập xuân · hoa mơ', 'Xuân phân · hoa đào')), ('Hạ', 'Trắng trăng · mát lành', ('Lập hạ · hoa sen', 'Tiểu thử · hoa dành dành')), ('Thu', 'Vàng mật · tĩnh lặng', ('Lập thu · hoa cúc', 'Thu phân · lá phong')), ('Đông', 'Trắng tuyết · giá rét', ('Lập đông · thủy tiên', 'Đại tuyết · cây tùng'))],
+    f'Tranh: Mōri Baien, <i>Baien Sōmoku Kafu</i> (Thư viện Quốc hội Nhật Bản; phạm vi công cộng). Nguồn và cách xử lý: <a href="{CREDITS_URL}">CREDITS</a>.'),
+  feats=[('Màu nền theo tiết khí', 'Năm chia mốc ở Lập xuân, Lập hạ, Lập thu, Lập đông; mỗi mùa có đầu mùa và cuối mùa, màu chuyển dần.'), ('Thẻ tiết khí', 'Từ hai ngày trước đến hai ngày sau mỗi tiết khí: một loài cây theo mùa, hai từ khóa và một lời nhắc đời thường.'), ('Thẻ ngày lễ', 'Tết Dương lịch, Tết Nguyên đán, Rằm tháng Giêng, Đoan ngọ, Trung thu…, kèm tranh khắc gỗ từ sách Thanh tục kỷ văn thời Thanh.'),
+         ('Màn hình mở đầu thay đổi', 'Mùa xuân cánh hoa, mùa thu lá rơi, mùa đông tuyết nhẹ; ngày thường là một vầng sáng ấm.'), ('Lịch', 'Thời gian tập trung, ba việc và nhật ký đều nằm trên lịch, nhìn lại thấy nhịp điệu cả năm.'), ('Tỉnh thức hằng ngày', 'Nhật ký tỉnh thức ghi tâm trạng và lời nhìn lại buổi tối; hẹn giờ thiền cho ngày một khoảng lặng.')],
+  duo=('Bốn mùa xuất hiện trong Inkday thế nào', ['Mở Inkday: màn hình mở đầu có cánh hoa, lá rơi hoặc tuyết theo mùa.', 'Quanh mỗi tiết khí, đầu trang Hôm nay có cây cỏ theo mùa và một lời nhắc.', 'Vào ngày lễ, có một thẻ nhỏ với tranh khắc gỗ cổ.', 'Không muốn thay đổi? Giữ màu nền gốc trong Cài đặt.'], ('img/inkday-seasons-opening-screen-vi.webp', 'Màn hình mở đầu mùa thu: một chiếc lá rơi')),
+  faq=[('Ngày tiết khí được tính thế nào?', 'Theo vị trí mặt trời bằng công thức thiên văn, đổi sang giờ Đài Loan, tự cập nhật mỗi năm.'), ('Có tắt được màu theo mùa không?', 'Được. Vào Cài đặt → Giao diện & ngôn ngữ, mở “Màu theo mùa, thu phóng, màn hình mở đầu” rồi tắt “Theo mùa”.'), ('Tranh minh họa lấy từ đâu?', 'Tranh tiết khí lấy từ Baien Sōmoku Kafu thời Edo, tranh ngày lễ từ Thanh tục kỷ văn thời Thanh, đều là sách cổ thuộc phạm vi công cộng. Chỉ có bình hoa mơ ngày Tết Dương lịch là vẽ riêng.'), ('Có liên quan đến tôn giáo không?', 'Không. Tiết khí là cách tính lịch xưa dựa trên quan sát thiên nhiên; Inkday chỉ mượn nó để nhắc bạn nhìn ra ngoài cửa sổ và chăm sóc nhịp sống.')],
+  more=[], alt_html=SEASON_ALT, other='中文・English', otherh='seasons.html'),
+ dict(file='en.html', lang='en', nav=EN_NAV,
   title='Inkday — free Pomodoro timer, study planner and habit tracker',
   desc='Inkday is a free Pomodoro timer, study planner and habit tracker that runs in your browser: focus timer with white noise, exam countdowns, three things a day, sleep log and a meditation timer. No sign-up, no ads; your data stays on your device.',
   h1='Focus a little,<br>every day', lead='A quiet desk for studying and work: a Pomodoro timer that logs your sessions, countdowns to exams and deadlines, three most important things a day, a short wrap-up at the end of the day, and a meditation timer.',
@@ -125,7 +169,7 @@ PAGES = [
   duo=('How it works', ['Write down today’s three most important things.', 'Start a Pomodoro and park stray thoughts in quick notes.', 'Take real breaks: water, a stretch, look far away.', 'Wrap up in three minutes and write tomorrow’s first step.'], ('img/inkday-three-things-en.webp', 'Today’s three most important things')),
   faq=[('Is it free?', 'Yes. No sign-up and no ads.'), ('Where is my data stored?', 'Only in your browser. You can optionally sync through your own Google Drive.'), ('What languages are available?', 'Traditional Chinese, English and Vietnamese.'), ('Is there another version?', 'There is also a claude.ai version (Chinese interface) with Claude-written letter replies, meditation Q&A and AI suggestions; it requires a claude.ai account. The two versions don’t share data, but you can move it with a backup file.')],
   more=[]),
- dict(file='vi.html', lang='vi', nav=[('vi.html', 'Giới thiệu'), ('./', 'Mở ứng dụng')],
+ dict(file='vi.html', lang='vi', nav=VI_NAV,
   title='Inkday — Pomodoro miễn phí, kế hoạch học tập và theo dõi thói quen',
   desc='Inkday là đồng hồ Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí, chạy ngay trên trình duyệt: hẹn giờ tập trung có tiếng ồn trắng, đếm ngược kỳ thi, ba việc mỗi ngày, ghi giấc ngủ và hẹn giờ thiền. Không cần đăng ký, không quảng cáo.',
   h1='Mỗi ngày<br>tập trung một chút', lead='Một góc làm việc yên tĩnh cho việc học và công việc: Pomodoro tự ghi lại thời gian, đếm ngược kỳ thi và hạn nộp, ba việc quan trọng mỗi ngày, ba phút khép lại cuối ngày và hẹn giờ thiền.',
@@ -165,7 +209,7 @@ def page(p, ver):
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url}">
-{ALT if p['lang'] != 'zh-Hant' else ''}
+{p.get('alt_html') or (ALT if p['lang'] != 'zh-Hant' else '')}
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['desc'])}">
 <meta name="robots" content="max-image-preview:large">
@@ -193,7 +237,7 @@ def page(p, ver):
 <section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="390" height="700"></section>
 <section><h2>{t['faq']}</h2>{faq}</section>
 {f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}
-<footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">{t['contact']}</a>・<a href="{t['otherh']}">{t['other']}</a>・<span>{e(ver)}</span></footer>
+<footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">{t['contact']}</a>・<a href="{p.get('otherh', t['otherh'])}">{p.get('other', t['other'])}</a>・<span>{e(ver)}</span></footer>
 </div>
 </body>
 </html>

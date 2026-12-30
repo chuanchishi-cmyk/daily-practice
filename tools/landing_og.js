@@ -11,6 +11,8 @@ const CARDS = [
   {f: 'habit-tracker', h: '每天三件事，<br>習慣慢慢長出來', s: '今天最重要的三件事、三分鐘收尾、日常覺察', img: 'inkday-three-things-habit-tracker', foot: '連續天數休一天不算中斷'},
   {f: 'meditation-timer', h: '靜心計時，<br>讓頭腦真的休息', s: '禪修計時：三聲木魚開始，拍板與引磬結束', img: 'inkday-meditation-timer', foot: '3 分鐘到 4 小時・練習後有溫和的回饋'},
   {f: 'seasons', h: '跟著節氣，<br>感受每一天', s: '隨二十四節氣變換的底色、節氣卡與古書插畫', img: 'inkday-solar-terms-autumn', foot: '帶一點禪意的生活美學'},
+  {f: 'seasons-en', h: 'Follow the seasons,<br>notice every day', s: 'Colours, cards and old paintings that follow the 24 solar terms', img: 'inkday-solar-terms-autumn-en', foot: 'A quiet, Zen-inspired everyday aesthetic', lang: 'en'},
+  {f: 'seasons-vi', h: 'Theo tiết khí,<br>cảm nhận từng ngày', s: 'Màu nền, thẻ và tranh cổ theo 24 tiết khí', img: 'inkday-solar-terms-autumn-vi', foot: 'Nét đẹp đời thường, thanh tịnh như thiền', lang: 'vi'},
   {f: 'en', h: 'Focus a little,<br>every day', s: 'Free Pomodoro timer, study planner and habit tracker', img: 'inkday-pomodoro-timer-en', foot: 'Free · no sign-up · works on phone and computer', lang: 'en'},
   {f: 'vi', h: 'Mỗi ngày<br>tập trung một chút', s: 'Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí', img: 'inkday-pomodoro-timer-vi', foot: 'Miễn phí · không cần đăng ký', lang: 'vi'},
 ];

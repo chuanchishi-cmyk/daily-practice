@@ -10,14 +10,14 @@ const T = {
     title: 'Inkday guide | Add to your home screen, iPhone Shortcuts and features',
     desc: 'How to use Inkday: add it to your home screen in 30 seconds, start a pomodoro with one tap from an iPhone Shortcut, where your data is kept, and what each feature does. Free, no download, no sign-up.',
     og: 'Inkday · Guide', ogd: 'Free, no download or sign-up — add it to your home screen and use it like an app.',
-    name: 'Inkday guide', topics: 'More about Inkday', landing: 'Inkday: free pomodoro timer, study planner and habit tracker',
+    name: 'Inkday guide', seasons: 'Seasons and the 24 solar terms', topics: 'More about Inkday', landing: 'Inkday: free pomodoro timer, study planner and habit tracker',
     other: '<a href="guide.html" lang="zh-Hant">中文說明</a>・<a href="guide-vi.html" lang="vi">Hướng dẫn tiếng Việt</a>'
   },
   vi: {
     title: 'Hướng dẫn Inkday | Thêm vào màn hình chính, Phím tắt iPhone và các tính năng',
     desc: 'Cách dùng Inkday: thêm vào màn hình chính trong 30 giây, bắt đầu Pomodoro một chạm bằng Phím tắt iPhone, dữ liệu được lưu ở đâu và từng tính năng làm gì. Miễn phí, không cần tải, không cần đăng ký.',
     og: 'Inkday · Hướng dẫn', ogd: 'Miễn phí, không cần tải hay đăng ký — thêm vào màn hình chính là dùng như ứng dụng.',
-    name: 'Hướng dẫn Inkday', topics: 'Tìm hiểu thêm về Inkday', landing: 'Inkday: hẹn giờ Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí',
+    name: 'Hướng dẫn Inkday', seasons: 'Bốn mùa và 24 tiết khí', topics: 'Tìm hiểu thêm về Inkday', landing: 'Inkday: hẹn giờ Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí',
     other: '<a href="guide.html" lang="zh-Hant">中文說明</a>・<a href="guide-en.html" lang="en">Guide in English</a>'
   }
 }[L];
@@ -49,7 +49,7 @@ if (!T) { console.error('usage: node tools/guide_i18n.js en|vi'); process.exit(2
     });
     // 功能介紹：中文介紹頁換成同語言的介紹頁，並附上其他語言的使用說明
     const tp = d.querySelector('#topics');
-    if (tp) tp.innerHTML = `\n  <h2>${T.topics}</h2>\n  <ul>\n    <li><a href="${L}.html">${T.landing}</a></li>\n    <li data-nt>${T.other}</li>\n  </ul>\n`;
+    if (tp) tp.innerHTML = `\n  <h2>${T.topics}</h2>\n  <ul>\n    <li><a href="${L}.html">${T.landing}</a></li>\n    <li><a href="seasons-${L}.html">${T.seasons}</a></li>\n    <li data-nt>${T.other}</li>\n  </ul>\n`;
     // 翻譯引擎逐段翻，粗體、連結前後的空格會黏在一起：補上
     const W = /[A-Za-z0-9À-ỹ)”’]/, Wst = /[A-Za-z0-9À-ỹ(“‘]/;
     d.querySelectorAll('body b, body strong, body a, body em, body span').forEach(e => {

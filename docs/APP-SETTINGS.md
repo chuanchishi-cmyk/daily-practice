@@ -1139,3 +1139,8 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **變形原因**：`<img>` 寫死 `width="360" height="700"`（第二張 300×400），CSS 只設寬度，瀏覽器就把高度固定在屬性值，實際比例 0.51～1.18 的圖都被拉扯。改成實際尺寸 390×700，CSS 加 `height:auto; aspect-ratio:390/700; object-fit:cover`。
 - **重拍**：新增 `tools/landing_shots.js`，用 index.html＋固定示範資料（固定日期 2026-12-22、三週專注紀錄、靜心 8 天、兩個考試倒數、今天的三件事；英越版科目名稱也翻譯）拍 390×700 手機畫面、2 倍解析度，輸出 780×1400 WebP。隱藏備份提醒、Google 日曆提示、隨手記浮鈕等干擾；季節底色關掉。新增 `en-top3`、`vi-top3`，英越介紹頁第二張不再重複番茄鐘。改 App 介面後重跑：`python3 tools/build.py && node tools/landing_shots.js && python3 tools/build.py`。
 - **搜尋入口**：首頁加上 hreflang（中＝/、英＝en.html、越＝vi.html，互相對應）；pomodoro.html 原本錯誤宣告「中文版是首頁」，拿掉；iphone／install 三語版互相宣告 hreflang；guide.html 標題加上 Inkday。
+
+## 36bt. 四季節氣介紹頁、關鍵字（2026-12-30，App 2026.12.30.5）
+- 新頁 `seasons.html`（landing.py 的 PAGES）：主圖是春分當天的今日頁（季節開啟、節氣卡），第二張是春天的開場畫面；中段「二十四節氣」用 8 張《梅園草木花譜》插畫（每季兩張），不做卡片，直接畫在紙上（`mix-blend-mode:darken`，插畫紙色與頁面同為 #f6f3ee，所以只留下筆觸；深色模式改成圓角小圖）。導覽列加「四季節氣」，sitemap 自動列入，guide.html 功能介紹也加了連結。
+- `landing_shots.js`：可指定日期、季節開啟、開場畫面（`season-today`、`season-splash`）；三件事截圖改成整張卡完整露出、上緣落在元素邊界，不再切過按鈕。
+- 關鍵字：Google 不看 meta keywords，排名靠頁面標題、描述和內文。把關鍵字放進相符的頁面：首頁描述（生產力工具、Daily practice、日常覺察、禪修計時、四季）、靜心頁（禪修計時，FAQ 新增一題）、讀書計畫頁（備考計畫、考前衝刺）、習慣追蹤頁（日常覺察）、四季頁（禪意生活、二十四節氣、生活美學）。

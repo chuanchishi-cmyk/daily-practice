@@ -39,11 +39,23 @@ details p{margin:8px 0 0;color:var(--muted)}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .more a{display:block;background:var(--sunk);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
 .more a span{display:block;color:var(--muted);font-size:14px}
+section.art{background:transparent;border:0;padding:8px 0 0}
+section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;letter-spacing:.12em}
+.art .intro{color:var(--muted);margin:0 0 18px;max-width:40em}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+.season h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;font-weight:600;margin:0;letter-spacing:.1em;color:var(--ink)}
+.season .sub{color:var(--muted);font-size:13px;margin:0 0 6px;letter-spacing:.06em}
+.season figure{margin:0 0 6px;text-align:center}
+.season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
+.season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
+.art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+@media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
 '''
 
-ZH_NAV = [('pomodoro.html', '番茄鐘'), ('study-planner.html', '讀書計畫'), ('habit-tracker.html', '習慣追蹤'), ('meditation-timer.html', '靜心計時'), ('guide.html', '使用說明')]
+ZH_NAV = [('pomodoro.html', '番茄鐘'), ('study-planner.html', '讀書計畫'), ('habit-tracker.html', '習慣追蹤'), ('meditation-timer.html', '靜心計時'), ('seasons.html', '四季節氣'), ('guide.html', '使用說明')]
 
 PAGES = [
  dict(file='pomodoro.html', lang='zh-Hant', nav=ZH_NAV,
@@ -58,19 +70,19 @@ PAGES = [
   faq=[('番茄鐘要收費嗎？', '完全免費，不用註冊，也沒有廣告。'), ('手機鎖定畫面還會響嗎？', '會。建議先把網頁加到手機主畫面再使用，並把音量打開。'), ('資料會存在哪裡？', '只存在你的瀏覽器裡；想在手機和電腦同步，可以連到你自己的 Google 雲端硬碟。')],
   more=['study-planner.html', 'habit-tracker.html', 'meditation-timer.html']),
  dict(file='study-planner.html', lang='zh-Hant', nav=ZH_NAV,
-  title='讀書計畫表與考試倒數｜Inkday 日課',
-  desc='用 Inkday 日課排讀書計畫：考試、申請截止的倒數天數，依離考試的時間給練習重點；把大目標拆成每天的小步驟，月曆與統計看見每天讀了多少。免費、免註冊。',
+  title='讀書計畫・備考計畫與考試倒數｜Inkday 日課',
+  desc='用 Inkday 日課排讀書與備考計畫：考試、申請截止的倒數天數，依離考試的時間給練習重點，考前目標衝刺也有提醒；把大目標拆成每天的小步驟，月曆與統計看見每天讀了多少。免費、免註冊。',
   h1='讀書計畫與考試倒數，<br>每天知道下一步', lead='設定考試或截止日，日課會倒數，並依離考試多遠，提醒這段時間該把力氣放在哪裡。大目標拆成小步驟，每天做最小的一步就好。',
   cta=('./#exam', '設定我的考試'), note='考試、比賽、演出、發表都適用；多個目標也能一起倒數。',
   shot=('img/exam.webp', 'Inkday 日課的考試倒數與準備階段'),
-  feats=[('多個目標一起倒數', '托福、申請截止、期末考，最近的排在最前面。'), ('依階段給重點', '離考試越近，提醒從打底、解決問題到模擬考與調整作息。'), ('計畫地圖', '把論文或長期計畫拆成階段與小步驟，今天只做下一步。'),
+  feats=[('多個目標一起倒數', '托福、申請截止、期末考，最近的排在最前面。'), ('依階段給重點', '離考試越近，提醒從打底、解決問題，到考前衝刺、模擬考與調整作息。'), ('計畫地圖', '把論文或長期計畫拆成階段與小步驟，今天只做下一步。'),
          ('測驗計時', '單科練習、限時小考、整場模擬考的分段計時。'), ('錯題與複習', '記下錯題與原因，依間隔提醒複習。'), ('看見累積', '月曆和統計顯示每天、每週讀了多少，哪一科花最多時間。')],
   duo=('怎麼開始排計畫？', ['在「目標準備」寫下考試名稱與日期。', '在「計畫地圖」把要準備的內容拆成幾個階段。', '每天早上在「今日」寫下最重要的三件事。', '用番茄鐘專注，晚上看看今天推進了多少。'], ('img/calendar.webp', '月曆上每天的專注量')),
   faq=[('可以同時準備好幾個考試嗎？', '可以，每個目標都會各自倒數，今日頁會顯示最近的幾個。'), ('不是考試也能用嗎？', '可以，比賽、演出、發表、申請截止都能設定，用語會跟著情境換。'), ('需要下載 App 嗎？', '不用，打開網頁就能用，也可以加到手機主畫面。'), ('還有其他版本嗎？', '還有 claude.ai 版：多了雁書（Claude 讀信回信）、靜心問答與 AI 建議，但需要登入 claude.ai。兩個版本的資料不互通，可以用備份檔搬移。')],
   more=['pomodoro.html', 'habit-tracker.html', 'meditation-timer.html']),
  dict(file='habit-tracker.html', lang='zh-Hant', nav=ZH_NAV,
-  title='習慣追蹤與每日三件事｜Inkday 日課',
-  desc='Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與睡眠紀錄、一天結束前的三分鐘收尾。用小步驟養成讀書與生活的好習慣，免費、免註冊。',
+  title='習慣追蹤・每日三件事與日常覺察｜Inkday 日課',
+  desc='Inkday 日課的習慣追蹤：每天寫下最重要的三件事、連續天數休一天不算中斷、作息與睡眠紀錄、用覺察日記做日常覺察，一天結束前三分鐘收尾。用小步驟養成讀書與生活的好習慣，免費、免註冊。',
   h1='每天三件事，<br>習慣慢慢長出來', lead='早上寫下今天最重要的三件事，晚上花三分鐘收尾：清空雜事、寫下明天的第一步。連續天數休一天不算中斷，累了就做兩分鐘的最小版本。',
   cta=('./#today', '寫下今天的三件事'), note='依《原子習慣》的做法設計：讓好習慣容易開始、看得見進度。',
   shot=('img/today-top3.webp', 'Inkday 日課的今天最重要的三件事'),
@@ -80,16 +92,28 @@ PAGES = [
   faq=[('漏了一天，連續天數會歸零嗎？', '不會。休一天不算中斷，日課會提醒你隔天接回來。'), ('可以自訂要追蹤的習慣嗎？', '可以，在「新增頁面」用每日打卡、計數器、紀錄表組合自己的習慣頁。'), ('要不要登入？', '不用，資料存在你的瀏覽器；也可以同步到自己的 Google 雲端硬碟。')],
   more=['pomodoro.html', 'study-planner.html', 'meditation-timer.html']),
  dict(file='meditation-timer.html', lang='zh-Hant', nav=ZH_NAV,
-  title='靜心計時器・線上冥想計時｜Inkday 日課',
-  desc='Inkday 日課的靜心計時器：3、5、10、15 分鐘或自訂，三聲木魚開始、拍板與引磬結束，選感受呼吸、數息、身體掃描等方法，結束後給溫和的回饋並記下每次練習。免費、免註冊。',
+  title='靜心計時器・禪修計時・線上冥想｜Inkday 日課',
+  desc='Inkday 日課的靜心計時器，也是禪修計時器：3、5、10、15 分鐘或自訂，三聲木魚開始、拍板與引磬結束，選感受呼吸、數息、身體掃描等方法，結束後給溫和的回饋並記下每次練習。免費、免註冊。',
   h1='靜心計時，<br>讓頭腦真的休息', lead='選好時間就開始。三聲木魚開始，結束前兩聲拍板、一聲引磬，像有人陪你下坐；可以選感受呼吸、數息、身體掃描或行走。',
   cta=('./#mind', '開始靜心'), note='讀書、工作的空檔靜坐三分鐘，下一段專注更好進入狀態。',
   shot=('img/meditation.webp', 'Inkday 日課的靜心計時器'),
   feats=[('多種長度', '3、5、10、15、30 分鐘、1 小時，也能自訂。'), ('真實的提示音', '木魚、拍板、引磬，結束提醒溫和不嚇人。'), ('練習方法', '感受呼吸、數息、身體掃描、行走等，附簡短說明。'),
          ('練習後的回饋', '寫下剛才的狀態，日課依方法與狀況給一段溫和的回饋。'), ('看見持續', '連續天數、本週與本月的練習時間。'), ('番茄鐘的好搭檔', '長休時可以直接靜心三分鐘。')],
   duo=('第一次靜心', ['找一個舒服的姿勢，坐直但不用力。', '選 3 或 5 分鐘，方法選「感受呼吸」。', '心跑掉了，再回到呼吸就好，不用責怪自己。', '聽到引磬，慢慢睜開眼睛，記下一句感受。'], ('img/pomodoro.webp', '番茄鐘')),
-  faq=[('完全沒有靜坐經驗也可以嗎？', '可以，從 3 分鐘開始，每種方法都有簡短的說明。'), ('螢幕關掉還會響嗎？', '會。加到手機主畫面後，鎖定畫面也會照時間響。'), ('和宗教有關嗎？', '沒有。這是專注與放鬆的練習，任何人都能用。'), ('網站版和 claude.ai 版有什麼不同？', '兩個版本的靜心計時一樣；claude.ai 版的回饋由 Claude 依禪修資料庫（妙境長老、智者大師、聖嚴法師等老師的教導）回覆，也能直接問禪修問題。網站版免登入、能加到手機主畫面。')],
+  faq=[('可以當禪修計時器用嗎？', '可以。坐禪、經行都能計時：三聲木魚開始，結束前兩聲拍板、一聲引磬；長度可自訂到 4 小時。'), ('完全沒有靜坐經驗也可以嗎？', '可以，從 3 分鐘開始，每種方法都有簡短的說明。'), ('螢幕關掉還會響嗎？', '會。加到手機主畫面後，鎖定畫面也會照時間響。'), ('和宗教有關嗎？', '沒有。這是專注與放鬆的練習，任何人都能用。'), ('網站版和 claude.ai 版有什麼不同？', '兩個版本的靜心計時一樣；claude.ai 版的回饋由 Claude 依禪修資料庫（妙境長老、智者大師、聖嚴法師等老師的教導）回覆，也能直接問禪修問題。網站版免登入、能加到手機主畫面。')],
   more=['pomodoro.html', 'habit-tracker.html', 'study-planner.html']),
+ dict(file='seasons.html', lang='zh-Hant', nav=ZH_NAV,
+  title='四季與二十四節氣・禪意生活的日課｜Inkday 日課',
+  desc='Inkday 日課跟著二十四節氣變換底色與插畫：立春的嫩綠、夏日的淡青、秋天的蜜黃、冬日的雪白。節氣卡、節日小卡與月曆，讓讀書、工作與靜心之外，也感受生活中的每一天。帶一點禪意的生活美學，免費、免註冊。',
+  h1='跟著節氣，<br>感受每一天', lead='日課的底色隨二十四節氣慢慢變換。節氣前後，今日頁會出現一張當令的植物畫和一句提醒；開場時，春天飄花瓣、冬天落細雪。在專注與計畫之間，留一點看見季節的餘裕。',
+  cta=('./', '打開今天的日課'), note='季節變化可以在設定裡關掉；深色模式也有對應的夜色。',
+  shot=('img/season-today.webp', 'Inkday 日課在春分這天的今日頁：節氣卡與桃花插畫'),
+  art_html='<section class="art"><h2>二十四節氣</h2><p class="intro">每個節氣一種當令的植物。插畫取自江戶時代毛利梅園的《梅園草木花譜》，手繪設色，淡淡的，像一頁老書。</p><div class="seasons"><div class="season"><h3>春</h3><p class="sub">嫩綠・萬物生發</p><figure><img src="art/jieqi/lichun.webp" alt="立春・梅的插畫" width="176" height="176" loading="lazy"><figcaption>立春・梅</figcaption></figure><figure><img src="art/jieqi/chunfen.webp" alt="春分・桃的插畫" width="176" height="176" loading="lazy"><figcaption>春分・桃</figcaption></figure></div><div class="season"><h3>夏</h3><p class="sub">淡青・清涼</p><figure><img src="art/jieqi/lixia.webp" alt="立夏・荷的插畫" width="176" height="176" loading="lazy"><figcaption>立夏・荷</figcaption></figure><figure><img src="art/jieqi/xiaoshu.webp" alt="小暑・梔子的插畫" width="176" height="176" loading="lazy"><figcaption>小暑・梔子</figcaption></figure></div><div class="season"><h3>秋</h3><p class="sub">蜜黃・沉靜</p><figure><img src="art/jieqi/liqiu.webp" alt="立秋・菊的插畫" width="176" height="176" loading="lazy"><figcaption>立秋・菊</figcaption></figure><figure><img src="art/jieqi/qiufen.webp" alt="秋分・楓的插畫" width="176" height="176" loading="lazy"><figcaption>秋分・楓</figcaption></figure></div><div class="season"><h3>冬</h3><p class="sub">雪白・歲寒</p><figure><img src="art/jieqi/lidong.webp" alt="立冬・水仙的插畫" width="176" height="176" loading="lazy"><figcaption>立冬・水仙</figcaption></figure><figure><img src="art/jieqi/daxue.webp" alt="大雪・松的插畫" width="176" height="176" loading="lazy"><figcaption>大雪・松</figcaption></figure></div></div><p class="credit">插畫：毛利梅園《梅園草木花譜》（日本國立國會圖書館藏，公有領域）。出處與處理方式見 <a href="https://github.com/chuanchishi-cmyk/daily-practice/blob/main/art/jieqi/CREDITS.md">CREDITS</a>。</p></section>',
+  feats=[('隨節氣變換的底色', '以立春、立夏、立秋、立冬為界，每季再分前後兩段，顏色慢慢過渡。'), ('節氣卡', '節氣前兩天到後兩天出現，一種當令植物、兩個關鍵詞、一句生活提醒。'), ('節日小卡', '元旦、春節、元宵、端午、中秋等，配上清代《清俗紀聞》的木刻線描。'),
+         ('會變的開場畫面', '春天花瓣、秋天落葉、冬天細雪，平常日子是一道暖光。'), ('月曆', '每天的專注、三件事與覺察日記都留在月曆上，回頭看得見一年的節奏。'), ('日常覺察', '覺察日記記下心情與晚上的回顧；靜心計時讓一天有個安靜的段落。')],
+  duo=('四季怎麼出現在日課裡', ['打開日課，開場畫面依季節飄花瓣、落葉或細雪。', '節氣前後，今日頁上方出現當令植物與一句提醒。', '一年中的節日，有一張配古書木刻插圖的小卡。', '不想要變化，設定裡可以固定成原本的底色。'], ('img/season-splash.webp', '春天的開場畫面')),
+  faq=[('節氣日期怎麼算？', '依太陽的位置以天文算法計算，換算成台灣時間，每年都會自動更新。'), ('可以關掉季節變化嗎？', '可以，在「設定 → 外觀與語言」展開「四季顏色…」，關掉「隨四季變換」，就回到原本的底色。'), ('插畫是從哪裡來的？', '節氣插畫取自江戶時代的《梅園草木花譜》，節日插圖取自清代的《清俗紀聞》，都是公有領域的古籍；只有元旦的瓶梅是另外繪製的。'), ('這和宗教有關嗎？', '沒有。節氣是古人觀察自然的曆法，日課只是借它提醒你看看窗外、照顧作息。')],
+  more=['habit-tracker.html', 'meditation-timer.html', 'pomodoro.html']),
  dict(file='en.html', lang='en', nav=[('en.html', 'Overview'), ('./', 'Open the app')],
   title='Inkday — free Pomodoro timer, study planner and habit tracker',
   desc='Inkday is a free Pomodoro timer, study planner and habit tracker that runs in your browser: focus timer with white noise, exam countdowns, three things a day, sleep log and a meditation timer. No sign-up, no ads; your data stays on your device.',
@@ -160,7 +184,7 @@ def page(p, ver):
   <div><h1>{p['h1']}</h1><p class="lead">{e(p['lead'])}</p><a class="cta" href="{cta_h}">{e(cta_t)} →</a><p class="note">{e(p['note'])}</p></div>
   <img class="shot" src="{shot}" alt="{e(shot_alt)}" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
-<section><h2>{t['feat']}</h2><div class="grid">{feats}</div></section>
+{p.get('art_html', '')}<section><h2>{t['feat']}</h2><div class="grid">{feats}</div></section>
 <section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="390" height="700"></section>
 <section><h2>{t['faq']}</h2>{faq}</section>
 {f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}

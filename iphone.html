@@ -49,6 +49,18 @@ details p{margin:8px 0 0;color:var(--muted)}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .more a{display:block;background:var(--sunk);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
 .more a span{display:block;color:var(--muted);font-size:14px}
+section.art{background:transparent;border:0;padding:8px 0 0}
+section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;letter-spacing:.12em}
+.art .intro{color:var(--muted);margin:0 0 18px;max-width:40em}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+.season h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;font-weight:600;margin:0;letter-spacing:.1em;color:var(--ink)}
+.season .sub{color:var(--muted);font-size:13px;margin:0 0 6px;letter-spacing:.06em}
+.season figure{margin:0 0 6px;text-align:center}
+.season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
+.season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
+.art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+@media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
 
@@ -66,7 +78,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="pomodoro.html">番茄鐘</a><a href="study-planner.html">讀書計畫</a><a href="habit-tracker.html">習慣追蹤</a><a href="meditation-timer.html">靜心計時</a><a href="guide.html">使用說明</a></span></nav>
+<nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="pomodoro.html">番茄鐘</a><a href="study-planner.html">讀書計畫</a><a href="habit-tracker.html">習慣追蹤</a><a href="meditation-timer.html">靜心計時</a><a href="seasons.html">四季節氣</a><a href="guide.html">使用說明</a></span></nav>
 <div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">iPhone 一鍵開始：<br>做一個主畫面按鈕</h1>
 <p class="lead" style="font-size:17px;margin:0">用 iPhone 內建的「捷徑」App，做一個像 App 一樣的按鈕。之後不用打開日課找按鈕，一按就開始計時。大約 2 分鐘。</p></div>
 <p class="note" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><b>開始之前</b>：捷徑一定是用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，那是另一份資料，捷徑打開時會看不到你的紀錄。先在主畫面的日課和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號，兩邊的紀錄就會一樣。</p>
@@ -86,7 +98,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
-<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<span>版本 2026.12.30.4</span></footer>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<span>版本 2026.12.30.5</span></footer>
 </div>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('長按選取並複製：',u)})}else{prompt('長按選取並複製：',u)}});</script>
 </body>

@@ -8,8 +8,8 @@ const W = 390, H = 700; // 手機畫面（CSS px）；輸出 780×1400
 
 // 示範資料：固定日期，讓畫面每次都一樣
 const TODAY = '2026-12-22';
-function seed(lang) {
-  const days = {}, base = new Date(TODAY + 'T12:00:00+08:00');
+function seed(lang, date) {
+  const T = date || TODAY, days = {}, base = new Date(T + 'T12:00:00+08:00');
   const subs = ['T', 'B', 'P', 'T', 'B', 'M'];
   for (let i = 1; i <= 21; i++) {
     if ([9, 16].includes(i)) continue; // 有幾天休息，月曆才自然
@@ -19,7 +19,7 @@ function seed(lang) {
   const t3 = lang === 'en' ? ['Finish chapter 3 and write notes', 'Speaking practice, 30 min', 'List people for reference letters']
     : lang === 'vi' ? ['Đọc xong chương 3 và ghi ý chính', 'Luyện nói 30 phút', 'Lập danh sách người viết thư giới thiệu']
     : ['讀完第三章並寫重點', '口說練習 30 分鐘', '整理推薦信名單'];
-  days[TODAY] = {date: TODAY, counts: {}, sessions: [{t: TODAY + 'T09:00:00+08:00', min: 25, sub: 'T'}], j: {top3: [{t: t3[0], done: true}, {t: t3[1]}, {t: t3[2]}]}};
+  days[T] = {date: T, counts: {}, sessions: [{t: T + 'T09:00:00+08:00', min: 25, sub: 'T'}], j: {top3: [{t: t3[0], done: true}, {t: t3[1]}, {t: t3[2]}]}};
   const exams = lang === 'zh' ? [{id: 'e1', name: '托福考試', date: '2027-01-29'}, {id: 'e2', name: '申請截止', date: '2027-03-28'}] : [{id: 'g1', name: '', date: ''}];
   const subjects = lang === 'en' ? [{id: 'T', name: 'Thesis', c: 4, unit: 'pages'}, {id: 'P', name: 'Project', c: 5, unit: ''}, {id: 'B', name: 'Reading', c: 10, unit: 'pages'}, {id: 'M', name: 'Meditation', c: 9, unit: 'min'}, {id: 'E', name: 'Exercise', c: 8, unit: 'min'}]
     : lang === 'vi' ? [{id: 'T', name: 'Luận văn', c: 4, unit: 'trang'}, {id: 'P', name: 'Dự án', c: 5, unit: ''}, {id: 'B', name: 'Đọc sách', c: 10, unit: 'trang'}, {id: 'M', name: 'Thiền', c: 9, unit: 'phút'}, {id: 'E', name: 'Vận động', c: 8, unit: 'phút'}] : null;
@@ -37,6 +37,8 @@ const SHOTS = [
   {f: 'calendar', lang: 'zh', route: 'calendar', pick: 'top'},
   {f: 'en-pomodoro', lang: 'en', route: 'today', pick: 'pomo', run: true},
   {f: 'vi-pomodoro', lang: 'vi', route: 'today', pick: 'pomo', run: true},
+  {f: 'season-today', lang: 'zh', route: 'today', pick: 'top', date: '2027-03-21', season: true},
+  {f: 'season-splash', lang: 'zh', route: 'today', pick: 'top', date: '2027-03-21', season: true, splash: true},
   {f: 'en-top3', lang: 'en', route: 'today', pick: 'top3'},
   {f: 'vi-top3', lang: 'vi', route: 'today', pick: 'top3'},
 ];
@@ -52,19 +54,20 @@ const SHOTS = [
       r.fulfill({status: 404, body: ''});
     });
     await c.route(/^https:\/\/(?!rike\.test)/, r => r.abort());
-    await c.addInitScript(([data, lang, iso]) => {
-      sessionStorage.setItem('sd-splash-seen', '1');
+    await c.addInitScript(([data, lang, iso, season, splash]) => {
+      if (!splash) sessionStorage.setItem('sd-splash-seen', '1');
       localStorage.setItem('sd-welcome', 'true');
       localStorage.setItem('sd-lang', JSON.stringify(lang));
-      localStorage.setItem('sd-season', '"off"'); // 介紹頁用中性底色，不隨季節
+      localStorage.setItem('sd-season', season ? '"on"' : '"off"'); // 一般介紹頁用中性底色；四季頁才開季節
       localStorage.setItem('studydesk-v1', JSON.stringify(data));
       const D = Date, off = new D(iso) - D.now();
       class FD extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off) } static now() { return D.now() + off } }
       window.Date = FD;
-    }, [seed(s.lang), s.lang, TODAY + 'T09:30:00+08:00']);
+    }, [seed(s.lang, s.date), s.lang, (s.date || TODAY) + 'T09:30:00+08:00', !!s.season, !!s.splash]);
     const p = await c.newPage();
     await p.goto('https://rike.test/index.html#' + s.route);
-    await p.waitForTimeout(1500);
+    await p.waitForTimeout(s.splash ? 1700 : 1500);
+    if (s.splash) { const png = path.join(TMP, s.f + '.png'); await p.screenshot({path: png}); await c.close(); console.log(s.f); continue; }
     await p.addStyleTag({content: '.qnfab,.banner,.toast,.wn,.coach,.bknudge,.gcbar{display:none!important}#main{padding-bottom:900px!important}'});
     if (s.run) { await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /開始|Start|Bắt đầu/.test(b.textContent) && b.closest('.card') && b.closest('.card').querySelector('.clock')); x && x.click() }); await p.waitForTimeout(2300); }
     const y = await p.evaluate(pick => {
@@ -74,7 +77,13 @@ const SHOTS = [
       else if (pick === 'pomo') el = cards.find(c => c.querySelector('.clock'));
       if (!el) return 0;
       const bar = [...document.querySelectorAll('nav,header')].filter(n => getComputedStyle(n).position.match(/sticky|fixed/)).reduce((m, n) => Math.max(m, n.getBoundingClientRect().bottom), 0);
-      return el.getBoundingClientRect().top + scrollY - bar - (pick === 'top3' ? 330 : 10);
+      const r = el.getBoundingClientRect(), top = r.top + scrollY;
+      if (pick !== 'top3') return top - bar - 10;
+      // 卡片底部留 16px 完整露出；上緣往上找最近的元素邊界，避免切過按鈕或標籤
+      let y0 = r.bottom + scrollY + 16 - innerHeight;
+      const edges = [...document.querySelectorAll('#main section, #main .card, #main h2, #main h3, #main label, #main p, #main hr, #main .row')]
+        .map(n => n.getBoundingClientRect().top + scrollY).filter(t => t <= y0 + bar + 2).sort((a, b) => b - a);
+      return edges.length ? Math.min(y0, edges[0] - bar - 8) : y0;
     }, s.pick);
     await p.evaluate(y => scrollTo(0, y), y);
     await p.waitForTimeout(300);

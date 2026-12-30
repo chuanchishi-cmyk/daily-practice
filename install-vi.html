@@ -49,6 +49,18 @@ details p{margin:8px 0 0;color:var(--muted)}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .more a{display:block;background:var(--sunk);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
 .more a span{display:block;color:var(--muted);font-size:14px}
+section.art{background:transparent;border:0;padding:8px 0 0}
+section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;letter-spacing:.12em}
+.art .intro{color:var(--muted);margin:0 0 18px;max-width:40em}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+.season h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;font-weight:600;margin:0;letter-spacing:.1em;color:var(--ink)}
+.season .sub{color:var(--muted);font-size:13px;margin:0 0 6px;letter-spacing:.06em}
+.season figure{margin:0 0 6px;text-align:center}
+.season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
+.season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
+.art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+@media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
 
@@ -83,7 +95,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>Gỡ bỏ thế nào?</summary><p>Như mọi ứng dụng: nhấn giữ biểu tượng Inkday trên màn hình chính, chọn “Xóa ứng dụng” hoặc “Gỡ cài đặt”. Nhớ tải tệp sao lưu trước.</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">Mở Inkday →</a></p>
-<footer>Inkday · <a href="guide-vi.html">Hướng dẫn</a>・<a href="iphone-vi.html">Bắt đầu một chạm trên iPhone</a>・<a href="privacy.html">Quyền riêng tư (tiếng Trung)</a>・<span>v2026.12.30.4</span></footer>
+<footer>Inkday · <a href="guide-vi.html">Hướng dẫn</a>・<a href="iphone-vi.html">Bắt đầu một chạm trên iPhone</a>・<a href="privacy.html">Quyền riêng tư (tiếng Trung)</a>・<span>v2026.12.30.5</span></footer>
 </div>
 <script>(function(){var ua=navigator.userAgent,def=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'pc';
 function show(id){document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)});document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}

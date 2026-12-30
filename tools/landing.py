@@ -138,9 +138,9 @@ PAGES = [
   more=[]),
 ]
 
-L10N = {'zh-Hant': dict(feat='能做什麼', faq='常見問題', more='其他功能', foot='免費・免註冊・資料只存在你的瀏覽器', privacy='隱私權政策', other='English・Tiếng Việt', otherh='en.html'),
-        'en': dict(feat='What you can do', faq='FAQ', more='More', foot='Free · no sign-up · your data stays in your browser', privacy='Privacy (Chinese)', other='中文・Tiếng Việt', otherh='pomodoro.html'),
-        'vi': dict(feat='Bạn có thể làm gì', faq='Câu hỏi thường gặp', more='Thêm', foot='Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt', privacy='Chính sách riêng tư (tiếng Trung)', other='中文・English', otherh='pomodoro.html')}
+L10N = {'zh-Hant': dict(contact='聯絡作者', feat='能做什麼', faq='常見問題', more='其他功能', foot='免費・免註冊・資料只存在你的瀏覽器', privacy='隱私權政策', other='English・Tiếng Việt', otherh='en.html'),
+        'en': dict(contact='Contact the author', feat='What you can do', faq='FAQ', more='More', foot='Free · no sign-up · your data stays in your browser', privacy='Privacy (Chinese)', other='中文・Tiếng Việt', otherh='pomodoro.html'),
+        'vi': dict(contact='Liên hệ tác giả', feat='Bạn có thể làm gì', faq='Câu hỏi thường gặp', more='Thêm', foot='Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt', privacy='Chính sách riêng tư (tiếng Trung)', other='中文・English', otherh='pomodoro.html')}
 TITLES = {p['file']: (p['title'].split('｜')[0], p['desc'][:42] + '…') for p in PAGES}
 ALT = '<link rel="alternate" hreflang="zh-Hant" href="' + BASE + '">\n<link rel="alternate" hreflang="en" href="' + BASE + 'en.html">\n<link rel="alternate" hreflang="vi" href="' + BASE + 'vi.html">\n<link rel="alternate" hreflang="x-default" href="' + BASE + '">'
 
@@ -188,7 +188,7 @@ def page(p, ver):
 <section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="390" height="700"></section>
 <section><h2>{t['faq']}</h2>{faq}</section>
 {f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}
-<footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="{t['otherh']}">{t['other']}</a>・<span>{e(ver)}</span></footer>
+<footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">{t['contact']}</a>・<a href="{t['otherh']}">{t['other']}</a>・<span>{e(ver)}</span></footer>
 </div>
 </body>
 </html>
@@ -295,7 +295,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
-<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<span>{e(ver)}</span></footer>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>{e(ver)}</span></footer>
 </div>
 {js}
 </body>
@@ -401,7 +401,7 @@ var h=location.hash.slice(1);show(['ios','android','pc'].indexOf(h)>=0?h:def);ad
 <details><summary>要怎麼刪除？</summary><p>和一般 App 一樣，長按主畫面上的日課圖示，選「移除 App」或「解除安裝」。刪除前記得先下載備份檔。</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
-<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="iphone.html">iPhone 一鍵開始</a>・<a href="privacy.html">隱私權政策</a>・<span>{e(ver)}</span></footer>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="iphone.html">iPhone 一鍵開始</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>{e(ver)}</span></footer>
 </div>
 {js}
 </body>

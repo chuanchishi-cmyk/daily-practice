@@ -26,8 +26,16 @@ q=JSON.parse(JSON.stringify(FX));[c,pg]=await open({'studydesk-v1':S(q)});ok(!/�
 // 4 錨點題：開始新測驗時，每個價值都含第 1 句
 [c,pg]=await open({'studydesk-v1':S(FX),'sd-quiz':{v:3,step:3,a:{},pairs:null},'sd-qzit':{}});
 let it=await pg.evaluate(()=>JSON.parse(localStorage.getItem('sd-qzit')||'{}'));
-ok(Object.keys(it).length===12&&Object.values(it).every(a=>a.includes(0)&&a.length===2&&a[0]!==a[1]),'價值題：每個價值都有固定的錨點題，加一句輪換');await c.close();
+ok(Object.keys(it).length===12&&Object.values(it).every(a=>a.includes(0)&&a.length===3&&new Set(a).size===3),'價值題：每個價值 3 句，其中一句是固定的錨點題');
+let nq=await pg.evaluate(()=>document.querySelectorAll('#main .likert').length);ok(nq===18,'價值第 1 頁 18 句（'+nq+'）');await c.close();
+[c,pg]=await open({'studydesk-v1':S(FX),'sd-quiz':{v:3,step:4,a:{},pairs:null}});nq=await pg.evaluate(()=>document.querySelectorAll('#main .likert').length);ok(nq===18,'價值第 2 頁 18 句（'+nq+'）');await c.close();
+// 情境題：15 題，每個價值 5 次
+[c,pg]=await open({'studydesk-v1':S(FX),'sd-quiz':{v:3,step:5,a:{},pairs:null}});
+nq=await pg.evaluate(()=>document.querySelectorAll('#main [id^=q_sc]').length);ok(nq===15,'生活情境 15 題（'+nq+'）');await c.close();
+// 年齡：20 歲左右的偏夜型，說明這個年紀本來就最晚
+q=JSON.parse(JSON.stringify(FX));Object.assign(q.energy,{wSleep:1530,wWake:510,fSleep:1560,fWake:600,age:'a18'});[c,pg]=await open({'studydesk-v1':S(q)});
+ok(/一生中最晚的時候/.test(await pg.textContent('#main')),'18–25 歲的偏夜型：說明這個年紀本來就偏晚');await c.close();
 // 5 作息題多了「休假日需要鬧鐘嗎」
 [c,pg]=await open({'studydesk-v1':S(FX),'sd-quiz':{v:3,step:1,a:{reg:'y'},pairs:null}});
-ok(/休假日（不用上班、上課的日子）起床時，需要鬧鐘或被人叫醒嗎/.test(await pg.textContent('#main')),'作息題問休假日是否需要鬧鐘');await c.close();
+t=await pg.textContent('#main');ok(/休假日（不用上班、上課的日子）起床時，需要鬧鐘或被人叫醒嗎/.test(t),'作息題問休假日是否需要鬧鐘');ok(/你的年齡大約在哪個範圍/.test(t),'作息題可選答年齡');await c.close();
 console.log('errors',errs);await b.close();process.exit(fail||errs.length?1:0)})();

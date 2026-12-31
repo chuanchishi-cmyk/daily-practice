@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=41"><\/script>')}})();</script>
+<script>(function(){var L="zh";try{L=JSON.parse(localStorage.getItem("sd-lang"))||"zh"}catch(e){}if(L!=="en"&&L!=="vi")L="zh";window.APPLANG=L==="zh"?"zh":"en";window.APPLOC=L;if(L!=="zh"){document.documentElement.lang=L;document.write('<script src="i18n-'+L+'.js?v=42"><\/script>')}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Inkday 日課（Daily practice）：免費的生產力工具，番茄鐘、備考計畫與考試倒數、習慣追蹤，加上日常覺察、禪修計時與隨二十四節氣變換的四季底色。免下載、免註冊，加到手機主畫面就是 App，資料只存在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
@@ -1517,7 +1517,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.31.3'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.31.4'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2214,6 +2214,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-31',lv:'minor',t:'「我的最佳狀態」價值題增加到每個價值 3 句自評（一句固定錨點）、5 次生活情境（新增 3 題情境），結果更穩定；測驗約 14 分鐘。作息題可選答年齡，報告會依年齡解讀作息類型（約 20 歲生理時鐘最晚）。'},
  {d:'2026-12-31',lv:'minor',t:'「我的最佳狀態」更準確：作息類型加入 MCTQ 的補眠校正（平日睡不夠、休假日補眠的人不再被算得太晚），新增「休假日需要鬧鐘嗎」；價值題每個價值固定一句錨點題，重測結果比較可比；核心價值第 3、4 名幾乎同分時，報告會照實說明。'},
  {d:'2026-12-31',lv:'minor',t:'「我的節奏」的「想了解更多」改成五本推薦書：專注（Gloria Mark《Attention Span》，取代《The Pomodoro Technique》）、精力（Pink《When》）、睡眠（Russell Foster《Life Time》）、價值（Bailey《Intentional》）、習慣（James Clear《原子習慣》），每本都說明和你的報告、日課功能的關係。'},
  {d:'2026-12-31',lv:'minor',t:'新增「我的最佳狀態」介紹頁（中、英、越）：精力曲線、驅動力測驗、兩週小實驗，以及做完之後日課怎麼依你的節奏調整；附上方法出處與「不是心理測驗」的說明。'},
@@ -2414,7 +2415,7 @@ function tipList(){const hid=cfg().hidden||[],ss7=Array.from({length:7},(_,i)=>(
    {id:'mind',ok:!isOn('mind')&&ss7>=4,t:`這週已經專注 ${ss7} 個番茄了`,b:'休息時靜心 3 分鐘，讓頭腦真正放鬆，下一顆番茄更好進入狀態。',btn:'打開靜心',page:'mind'},
    {id:'journal',ok:!isOn('journal')&&recentDays(7,d=>(((d.j||{}).top3)||[]).some(x=>x&&x.t))>=3,t:'你常寫下今天的三件事',b:'「覺察日記」可以再記下心情、情緒和晚上的回顧，一段時間後能看見自己的節奏。',btn:'打開覺察日記',page:'journal'},
    {id:'goalcal',ok:isOn('exam')&&!lsGet('sd-goalics',false)&&(cfg().exams||[]).some(e=>e.date&&diffDays(today(),e.date)>7),t:'目標日越來越近了',b:'把 D-30、D-7、D-1 的提醒加到手機行事曆，每個階段都會提醒你該準備什麼。',btn:'加到行事曆',go:'exam'},
-   {id:'quiz',ok:allSs>=10&&Object.keys((QZ&&QZ.a)||{}).length<10,t:'找出你一天中的高效時段',b:'「我的節奏」用大約 12 分鐘的問答，找出你的精力高峰和低谷，排出建議的一天。',btn:'開始測驗',page:'quiz'},
+   {id:'quiz',ok:allSs>=10&&Object.keys((QZ&&QZ.a)||{}).length<10,t:'找出你一天中的高效時段',b:'「我的節奏」用大約 14 分鐘的問答，找出你的精力高峰和低谷，排出建議的一天。',btn:'開始測驗',page:'quiz'},
    {id:'remind',ok:age>=4&&!lsGet('sd-rmics',false),t:'讓手機提醒你',b:'日課關掉後沒辦法通知你。把早晨意向、靜心或日記的提醒加到手機行事曆，就不會忘記。',btn:'設定提醒',go:'remind'},
    {id:'widgets',ok:age>=5&&!todayWidgets().length,t:'「今日」可以放你常用的小卡片',b:'例如今天的專注紀錄、本週專注、計數或心境，需要的再放上來。',btn:'加入小卡片',go:'widgets'},
    {id:'letter',ok:FEATURE_LETTER&&!isOn('letter')&&age>=7&&(recentDays(7,d=>{const j=d.j||{};return !!(j.good||j.adjust||j.free||(j.moments||[]).length)})>=2||recentDays(7,d=>((d.j||{}).practice||[]).length>0)>=2),t:'想找人說說心裡話嗎？',b:`「雁書」可以把心事寫成一封信，Claude 讀完後依你的情況回一封長信：白天寫的當晚收到，晚上寫的隔天起床後收到。${STANDALONE?'雁書在 claude.ai 版使用。':''}`,btn:'寫第一封信',page:'letter'},
@@ -3677,6 +3678,7 @@ const WAKE_OPTS=Array.from({length:19},(_,i)=>240+i*30);
 const EQ2={
   reg:{q:'你最近的作息規律嗎？',o:[['規律，每天差不多時間睡和起','y'],['大致規律，假日會晚睡晚起','y2'],['很不規律（輪班、經常熬夜、時差）','n']]},
   alarm:{q:'平常（上班、上課的日子）起床需要鬧鐘嗎？',o:[['幾乎不用，時間到自然會醒',0],['需要鬧鐘，但起得來',1],['需要鬧鐘，而且常常按掉繼續睡',2]]},
+  age:{q:'你的年齡大約在哪個範圍？（只用來解讀作息類型，可以不回答）',o:[['18 歲以下','u18'],['18–25 歲','a18'],['26–35 歲','a26'],['36–50 歲','a36'],['51 歲以上','a51'],['不想回答','na']]},
   fAlarm:{q:'休假日（不用上班、上課的日子）起床時，需要鬧鐘或被人叫醒嗎？',o:[['不用，自然醒',0],['需要',1]]},
   morning:{q:'起床後，大約多久頭腦才完全清醒？',o:[['15 分鐘以內',0],['半小時左右',1],['一小時左右',2],['超過一小時',3]]},
   dip:{q:'午餐後到下午三點，你通常的狀態是？',o:[['幾乎每天都會很睏或分心',2],['有時候會',1],['很少受影響',0]]},
@@ -3753,11 +3755,12 @@ const DRV={
 const DK=Object.keys(DRV);
 // 每次測驗：每個價值從題庫抽 2 句（優先抽上一次沒用過的），兩頁各一句；做到一半的舊測驗沿用前兩句
 function qzItems(){if(QZ.it&&DK.every(k=>Array.isArray(QZ.it[k])))return QZ.it;
-  if(Object.keys(QZ.a||{}).some(x=>/^va[A-Z]{2}[01]$/.test(x))){QZ.it=Object.fromEntries(DK.map(k=>[k,[0,1]]));savQZ();return QZ.it}
-  const prev=lsGet('sd-qzit',{})||{},it={};DK.forEach(k=>{const n=DRV[k].items.length,all=[...Array(n).keys()],used=prev[k]||[],fresh=all.filter(i=>!used.includes(i)),pool=(fresh.length>=2?fresh:all).slice();
+  if(Object.keys(QZ.a||{}).some(x=>/^va[A-Z]{2}[012]$/.test(x))){QZ.it=Object.fromEntries(DK.map(k=>[k,[0,1]]));savQZ();return QZ.it}
+  const prev=lsGet('sd-qzit',{})||{},it={};DK.forEach(k=>{const n=DRV[k].items.length,all=[...Array(n).keys()],used=prev[k]||[],fresh=all.filter(i=>!used.includes(i)),pool=(fresh.length>=3?fresh:all).slice();
     // 第 1 句固定當「錨點」，每次測驗都會出現，重測的結果才比得起來；另一句從其餘題目輪換
     const rot=pool.filter(i=>i!==0);for(let i=rot.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rot[i],rot[j]]=[rot[j],rot[i]]}
-    const alt=rot.length?rot:all.filter(i=>i!==0);it[k]=Math.random()<.5?[0,alt[0]]:[alt[0],0]});
+    const alt=(rot.length>=2?rot:all.filter(i=>i!==0).sort(()=>Math.random()-.5)).slice(0,2),three=[0,...alt];
+    for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[three[i],three[j]]=[three[j],three[i]]}it[k]=three});
   QZ.it=it;lsSet('sd-qzit',it);savQZ();return it}
 const SCEN=[
   {q:'突然多出一個完全空白的週末，你最可能：',o:[['SD','做一件自己一直想研究的事'],['ST','去沒去過的地方走走'],['HE','好好睡覺、吃美食、追劇'],['BE','陪家人或好朋友']]},
@@ -3771,6 +3774,9 @@ const SCEN=[
   {q:'有一個有風險、但很有發展的機會：',o:[['ST','接！新的挑戰很吸引人'],['SE','先確認最壞情況和退路'],['AC','能讓我更上一層樓就接'],['CO','先問家人或師長的意見']]},
   {q:'看到氣候、人權等社會議題的新聞時：',o:[['UN','想了解並做點什麼'],['TR','會從自己的信仰或文化來看'],['HU','覺得個人力量有限，但盡力而為'],['PO','想著如果我有影響力會怎麼改變']]},
   {q:'什麼樣的一天，讓你覺得最「值得」：',o:[['HE','過得舒服愉快'],['PO','完成了一件由我主導的事'],['FA','表現得體，得到大家認可'],['BE','幫上了別人的忙']]},
+  {q:'有人請你幫忙一件要花不少時間的事：',o:[['BE','答應，能幫上忙就好'],['AC','先看會不會影響我的目標進度'],['FA','答應，不想讓對方覺得我小氣'],['SD','看我自己想不想做再決定']]},
+  {q:'新的一年開始，你最想替自己訂的目標是：',o:[['ST','嘗試一件從沒做過的事'],['SE','把生活和存款整頓得更穩'],['TR','固定參加家族或團體的重要活動'],['PO','爭取一個能主導的角色']]},
+  {q:'假日走進一家書店，你最可能先拿起：',o:[['HE','美食、旅行或生活風格的書'],['UN','社會議題或環境的書'],['HU','哲學、心靈或歷史的書'],['CO','老師或朋友推薦的書']]},
   {q:'加入一個新團體時，你最在意：',o:[['TR','團體的傳統和規矩'],['FA','給人留下好印象'],['HU','先安靜觀察，不急著表現'],['UN','大家是否被公平對待、彼此包容']]}
 ];
 const SHORT=[
@@ -3804,11 +3810,13 @@ let QZ=lsGet('sd-quiz',null);if(!QZ||QZ.v!==3)QZ={v:3,step:0,a:{},pairs:null};
 let qzView=null;
 const savQZ=()=>lsSet('sd-quiz',QZ);
 const STEPS=['開始','作息','精力曲線','價值 1','價值 2','生活情境','追問','簡答'];
-function step1Ids(){return QZ.a.reg==='n'?['reg','iSleep','iWake','morning']:['reg','fSleep','fWake','fAlarm','wSleep','wWake','alarm','morning']}
+function step1Ids(){return QZ.a.reg==='n'?['reg','iSleep','iWake','morning','age']:['reg','fSleep','fWake','fAlarm','wSleep','wWake','alarm','morning','age']}
 function step2Ids(){return BL.map(b=>'al_'+b.k).concat(['pkExam','focusBest','pkFlow','ideaBest','worst','dip','span','recover'])}
+// 兩頁價值題：每頁 18 句。第 1 頁每個價值一句＋前 6 個價值的第 3 句，第 2 頁另一句＋後 6 個價值的第 3 句（舊的進行中測驗只有 2 句，就照舊）
+function valSlots(page){const it=qzItems(),third=page===0?DK.slice(0,6):DK.slice(6);return DK.map(k=>[k,page]).concat(third.filter(k=>it[k]&&it[k][2]!==undefined).map(k=>[k,2]))}
 function valScores(a){
   const A={},S={},cnt={};DK.forEach(k=>{A[k]=0;S[k]=0;cnt[k]=0});
-  DK.forEach(k=>{const v=[0,1].map(i=>+a['va'+k+i]||0).filter(Boolean);A[k]=v.length?((v.reduce((x,y)=>x+y,0)/v.length)-1)/5:0});
+  DK.forEach(k=>{const v=[0,1,2].map(i=>+a['va'+k+i]||0).filter(Boolean);A[k]=v.length?((v.reduce((x,y)=>x+y,0)/v.length)-1)/5:0});
   // 生活情境：新版是「我可能會這樣做」複選（sc），選得越少、每個越有份量；舊版「最像／最不像」（sb/sw）照舊計分
   const scNew=SCEN.some((_,i)=>a['sc'+i]!==undefined);
   SCEN.forEach((s,i)=>{s.o.forEach(([k])=>cnt[k]++);if(scNew){const p=asArr(a['sc'+i]).filter(x=>x!=='?');const w=p.length?[0,2,1.5,1][Math.min(p.length,3)]:0;p.forEach(k=>{if(S[k]!==undefined)S[k]+=w})}else{const b=a['sb'+i],w=a['sw'+i];if(b)S[b]+=2;if(w)S[w]-=1}});
@@ -3890,7 +3898,7 @@ const IC_CAL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none"
 const IC_PLAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
 const IC_PAUSE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
 const playLbl=(run,start)=>run?IC_PAUSE+'<span>暫停</span>':IC_PLAY+'<span>'+start+'</span>';
-const CP_NEXT={1:['精力曲線','約 3 分鐘'],2:['價值','約 6 分鐘'],6:['簡答','約 2 分鐘，選填']};
+const CP_NEXT={1:['精力曲線','約 3 分鐘'],2:['價值','約 7 分鐘'],6:['簡答','約 2 分鐘，選填']};
 function rolesTable(M){return `<div class="tablewrap"><table><tbody>${M.roles.map(x=>`<tr><td class="num">${x.b.r}</td><td>${x.b.n}</td><td><span class="pill ${x.r[1]}">${x.r[0]}</span></td><td style="white-space:normal">${esc(x.r[2])}</td></tr>`).join('')}</tbody></table></div>`}
 function interimHTML(cp){
   const a=QZ.a,E=buildE(a);let h='';
@@ -3929,7 +3937,7 @@ function quizScreen(){
     body=`<h2>找出你的最佳狀態</h2>
     <p>你什麼時候頭腦最清楚？什麼最能讓你動起來？回答一些關於日常生活的問題，你會得到一份個人報告：</p>
     <ul style="padding-left:20px;margin:0 0 12px"><li>你的生理時鐘類型，以及一天中的高峰和低潮時段</li><li>依照你的節奏排好的一天：什麼時段適合做什麼事</li><li>你的價值輪廓：最能推動你的力量、敢行動的前提、彼此拉扯的地方，以及怎麼用它們學習、完成目標</li></ul>
-    <p>大約需要 12 分鐘，以選擇題為主，最後有幾題簡答。照實際情況回答就好，沒有標準答案。中途離開也沒關係，回來可以接著做。</p>
+    <p>大約需要 14 分鐘，以選擇題為主，最後有幾題簡答。照實際情況回答就好，沒有標準答案。中途離開也沒關係，回來可以接著做。</p>
     <p class="muted" style="font-size:calc(13px * var(--fs,1))">這不是心理測驗或醫療評估，而是幫你整理作息與動力的自我探索；結果只供參考，答案只存在你的裝置。如果長期睡不好或心情低落，請找專業人員聊聊。</p>
     <p class="muted">${enN>=8?`你已經記錄了 ${enN} 次精力，報告會一起參考這些紀錄。`:'小提醒：先在「今日」記錄幾天精力（大約 3 天、8 次以上），報告會更準確。現在就做也可以，之後報告會自動更新。'}</p>`;
     nav=`<button class="pri" data-act="qzNext">開始測驗</button>`;
@@ -3942,7 +3950,7 @@ function quizScreen(){
       body+=timeSel(++n,'fSleep','休假日（隔天不用早起）你通常幾點睡著？',SLEEP_OPTS,'是「睡著」的時間，不是上床的時間。')+timeSel(++n,'fWake','休假日不設鬧鐘時，你通常幾點自然醒？',WAKE_OPTS)+qBlock(++n,'fAlarm',EQ2.fAlarm.q,EQ2.fAlarm.o)
         +timeSel(++n,'wSleep','上班、上課的日子，你通常幾點睡著？',SLEEP_OPTS)+timeSel(++n,'wWake','上班、上課的日子，你通常幾點起床？',WAKE_OPTS)+qBlock(++n,'alarm',EQ2.alarm.q,EQ2.alarm.o);
     }
-    if(QZ.a.reg)body+=qBlock(++n,'morning',EQ2.morning.q,EQ2.morning.o);
+    if(QZ.a.reg)body+=qBlock(++n,'morning',EQ2.morning.q,EQ2.morning.o)+qBlock(++n,'age',EQ2.age.q,EQ2.age.o);
   }else if(st===2){
     let n=0;
     body=`<h2>精力曲線</h2><p class="muted">平常的日子裡，每個時段你的頭腦有多清醒？1 = 很昏沉，5 = 非常清醒。睡覺的時段選 1。</p>
@@ -3957,7 +3965,7 @@ function quizScreen(){
     const i=st-3;let n=0;
     const lik=id=>`<div class="likert v6">${[1,2,3,4,5,6].map(v=>`<button data-act="qa" data-q="${id}" data-v="${v}" aria-pressed="${+QZ.a[id]===v}">${v}</button>`).join('')}</div>`;
     body=(i===0?`<h2>你的方向</h2>`+ORIENT.map(o=>qBlock(++n,o.id,o.q,o.o)).join(''):'')+`<h2>價值 <span class="muted">第 ${i+1} / 2 頁</span></h2><p class="muted">每一句描述有多像你？1 = 完全不像我，6 = 非常像我。沒有對錯，照直覺選。</p>`+
-      DK.map((k,j)=>{const id='va'+k+i;return `<div class="qq" id="q_${id}"><div class="qt"><span class="num muted">${i*12+j+1}</span> ${esc(DRV[k].items[qzItems()[k][i]])}</div>${lik(id)}</div>`}).join('');
+      valSlots(i).map(([k,sl],j)=>{const id='va'+k+sl;return `<div class="qq" id="q_${id}"><div class="qt"><span class="num muted">${(i?valSlots(0).length:0)+j+1}</span> ${esc(DRV[k].items[qzItems()[k][sl]])}</div>${lik(id)}</div>`}).join('');
   }else if(st===5){
     body=`<h2>生活情境</h2><p class="muted">每一題，點出你可能會這樣做的選項，可以複選（最多 3 個）；都不像就選「都不太像我」。不用比較哪個最像、哪個最不像，照直覺點就好。</p>`+SCEN.map((sc,i)=>
       `<div class="qq" id="q_sc${i}"><div class="qt"><span class="num muted">${i+1}</span> ${esc(sc.q)}</div>${optBtns('sc'+i,sc.o.map(([k,t])=>[t,k]).concat([['都不太像我','?']]),3)}</div>`).join('');
@@ -3979,8 +3987,8 @@ function missing(){
   const st=QZ.step;let ids=[];
   if(st===1)ids=QZ.a.reg?step1Ids():['reg'];
   if(st===2)ids=step2Ids();
-  if(st===3)ids=ORIENT.map(o=>o.id).concat(DK.map(k=>'va'+k+'0'));
-  if(st===4)ids=DK.map(k=>'va'+k+'1');
+  if(st===3)ids=ORIENT.map(o=>o.id).concat(valSlots(0).map(([k,sl])=>'va'+k+sl));
+  if(st===4)ids=valSlots(1).map(([k,sl])=>'va'+k+sl);
   if(st===5)ids=SCEN.map((_,i)=>'sc'+i);
   if(st===6)ids=(QZ.pairs||[]).map(k=>'fu_'+k);
   const miss=ids.filter(id=>QZ.a[id]===undefined||QZ.a[id]===''||(Array.isArray(QZ.a[id])&&!QZ.a[id].length));
@@ -4000,6 +4008,12 @@ function energyData(){
 function slNote(sl){const t=[];
   if(sl.corr>=.25)t.push(`你平日睡得比休假日少，休假日多睡的有一部分是補眠，所以睡眠中點往前校正了約 ${Math.round(sl.corr*60)} 分鐘（原本是 ${hm(sl.msfRaw*60)}）。`);
   if(sl.alarmFree)t.push('你休假日也要靠鬧鐘或被叫醒，這時的睡眠不完全是身體自己的節奏，作息類型可能估得偏早，只能當參考。');
+  // 年齡：Roenneberg 的資料顯示，生理時鐘從十歲起越來越晚，約 20 歲最晚，之後慢慢變早。不改分界，只幫你解讀
+  const late=sl.type==='l1'||sl.type==='l2',early=sl.type==='e1'||sl.type==='e2';
+  if((sl.age==='u18'||sl.age==='a18')&&late)t.push('在你這個年紀，生理時鐘本來就是一生中最晚的時候（大約 20 歲最晚），偏夜型很常見，不代表作息不好；之後通常會慢慢往前移。');
+  else if((sl.age==='u18'||sl.age==='a18')&&!late)t.push('在你這個年紀，多數人的生理時鐘偏晚（大約 20 歲最晚）；你比同齡的人早一些。');
+  else if(sl.age==='a51'&&early)t.push('年紀漸長，生理時鐘通常會往前移，偏晨型在這個年紀很常見。');
+  else if(sl.age==='a51'&&late)t.push('年紀漸長，多數人的生理時鐘會往前移；你比同齡的人晚一些。');
   return t.length?`<p class="muted">${t.join('')}</p>`:''}
 function sleepCalc(E){
   const night=(s,w)=>{if(s==null||w==null)return null;const on=+s,off=+w+1440,dur=off-on;return {on,off,dur,mid:(on+dur/2)%1440}};
@@ -4011,8 +4025,8 @@ function sleepCalc(E){
   const type=msf<3?'e2':msf<4?'e1':msf<5?'m':msf<6?'l1':'l2';
   const sj=work?Math.abs(free.mid-work.mid)/60:0;
   // 休假日也用鬧鐘或被叫醒時，休假日的睡眠就不是「自然的」，時型只能當參考
-  const alarmFree=E.fAlarm===1;
-  return {free,work,msf,msfRaw,corr,type,sj,alarmFree};
+  const alarmFree=E.fAlarm===1,age=E.age||null;
+  return {free,work,msf,msfRaw,corr,type,sj,alarmFree,age};
 }
 const TYPE5={
   e2:{n:'明顯晨型',d:'你的生理時鐘明顯偏早。清晨到上午是黃金時間，晚上精神下滑得早。'},
@@ -5216,7 +5230,7 @@ function navBadge(r,k){
     else if(r==='exam'){const ds=(cfg().exams||[]).filter(e=>e.date).map(e=>diffDays(td,e.date)).filter(n=>n>=0);if(ds.length){const n=Math.min(...ds);t='D-'+n;cls=n<=30?'hot':'';tip=`最近的${exL('ev')}還有 ${n} 天`}}
     else if(r==='mind'){if((j.practice||[]).length){t='✓';cls='ok';tip='今天已經靜心'}}
     else if(r==='journal'){if(j.intent||(j.wins||[]).some(Boolean)||j.good||j.adjust||Object.keys(j.emo||{}).length||(j.moments||[]).length){t='✓';cls='ok';tip='今天已經寫了覺察日記'}}
-    else if(r==='quiz'){if(QZ&&QZ.step>0){t=`${QZ.step}/${STEPS.length-1}`;cls='hot';tip='測驗做到一半，可以接著做'}else if(!Object.keys(S.quiz||{}).length){t='NEW';tip='還沒做過，大約 12 分鐘'}}
+    else if(r==='quiz'){if(QZ&&QZ.step>0){t=`${QZ.step}/${STEPS.length-1}`;cls='hot';tip='測驗做到一半，可以接著做'}else if(!Object.keys(S.quiz||{}).length){t='NEW';tip='還沒做過，大約 14 分鐘'}}
     else if(r==='prefs'){const need=backend==='local'&&(()=>{if(STANDALONE&&gdAvail()&&GD.on)return !gdHealthy();const last=lsGet('sd-lastexport',''),has=Object.keys(S.days).length+Object.keys(S.projects).length>0;return has&&(!last||diffDays(last,td)>=7)})();if(need){t='!';cls='hot';tip='資料需要備份或同步'}}
   }catch{}
   const title=[tip,key].filter(Boolean).join('・');

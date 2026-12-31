@@ -25,10 +25,10 @@ for(const [d,want] of [['2027-02-03',''],['2027-02-04','小年夜'],['2027-02-05
    return pg.evaluate(()=>[...document.querySelectorAll('.qq .qt')].map(e=>e.textContent.replace(/^\s*\d+\s*/,'').trim()).filter(t=>t.length>8))};
  const key=await pg.evaluate(()=>Object.keys(localStorage).filter(k=>/quiz|qz/i.test(k)));
  const a1=await get();const it1=await pg.evaluate(()=>JSON.parse(localStorage.getItem('sd-qzit')||'null'));
- ok(it1&&Object.keys(it1).length===12&&Object.values(it1).every(v=>v.length===2&&v[0]!==v[1]),'12 個價值各抽 2 句（'+key.join(',')+'）');
+ ok(it1&&Object.keys(it1).length===12&&Object.values(it1).every(v=>v.length===3&&new Set(v).size===3),'12 個價值各抽 3 句（'+key.join(',')+'）');
  await pg.evaluate(()=>{localStorage.removeItem('sd-quiz')});
  const a2=await get();const it2=await pg.evaluate(()=>JSON.parse(localStorage.getItem('sd-qzit')||'null'));
- const anchor=Object.keys(it2).every(k=>it1[k].includes(0)&&it2[k].includes(0)),rot=Object.keys(it1).every(k=>{const o1=it1[k].find(i=>i!==0),o2=it2[k].find(i=>i!==0);return o1!==o2});ok(anchor&&rot,'重新測驗：每個價值保留同一句錨點題，另一句換成沒用過的');
+ const anchor=Object.keys(it2).every(k=>it1[k].includes(0)&&it2[k].includes(0)),rot=Object.keys(it1).every(k=>{const o1=it1[k].filter(i=>i!==0),o2=it2[k].filter(i=>i!==0);return !o1.some(i=>o2.includes(i))});ok(anchor&&rot,'重新測驗：每個價值保留同一句錨點題，另外兩句換成沒用過的');
  await c.close()}
 
 // 語氣：平常書寫內斂的人，不出現情感濃的說法

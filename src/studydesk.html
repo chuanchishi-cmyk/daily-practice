@@ -1478,7 +1478,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.31.2'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.31.3'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2175,6 +2175,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-31',lv:'minor',t:'「我的最佳狀態」更準確：作息類型加入 MCTQ 的補眠校正（平日睡不夠、休假日補眠的人不再被算得太晚），新增「休假日需要鬧鐘嗎」；價值題每個價值固定一句錨點題，重測結果比較可比；核心價值第 3、4 名幾乎同分時，報告會照實說明。'},
  {d:'2026-12-31',lv:'minor',t:'「我的節奏」的「想了解更多」改成五本推薦書：專注（Gloria Mark《Attention Span》，取代《The Pomodoro Technique》）、精力（Pink《When》）、睡眠（Russell Foster《Life Time》）、價值（Bailey《Intentional》）、習慣（James Clear《原子習慣》），每本都說明和你的報告、日課功能的關係。'},
  {d:'2026-12-31',lv:'minor',t:'新增「我的最佳狀態」介紹頁（中、英、越）：精力曲線、驅動力測驗、兩週小實驗，以及做完之後日課怎麼依你的節奏調整；附上方法出處與「不是心理測驗」的說明。'},
  {d:'2026-12-31',lv:'fix',t:'「我的最佳狀態」開始畫面加上說明：這是自我探索，不是心理測驗或醫療評估；英越文版的價值輪廓總結句與精力曲線說明不再夾雜中文或少空格。'},
@@ -3637,6 +3638,7 @@ const WAKE_OPTS=Array.from({length:19},(_,i)=>240+i*30);
 const EQ2={
   reg:{q:'你最近的作息規律嗎？',o:[['規律，每天差不多時間睡和起','y'],['大致規律，假日會晚睡晚起','y2'],['很不規律（輪班、經常熬夜、時差）','n']]},
   alarm:{q:'平常（上班、上課的日子）起床需要鬧鐘嗎？',o:[['幾乎不用，時間到自然會醒',0],['需要鬧鐘，但起得來',1],['需要鬧鐘，而且常常按掉繼續睡',2]]},
+  fAlarm:{q:'休假日（不用上班、上課的日子）起床時，需要鬧鐘或被人叫醒嗎？',o:[['不用，自然醒',0],['需要',1]]},
   morning:{q:'起床後，大約多久頭腦才完全清醒？',o:[['15 分鐘以內',0],['半小時左右',1],['一小時左右',2],['超過一小時',3]]},
   dip:{q:'午餐後到下午三點，你通常的狀態是？',o:[['幾乎每天都會很睏或分心',2],['有時候會',1],['很少受影響',0]]},
   span:{q:'沒有手機干擾時，你一次能專心做一件事多久？',o:[['15 分鐘以內',15],['15–25 分鐘',20],['25–45 分鐘',30],['45 分鐘以上',50]]},
@@ -3714,7 +3716,9 @@ const DK=Object.keys(DRV);
 function qzItems(){if(QZ.it&&DK.every(k=>Array.isArray(QZ.it[k])))return QZ.it;
   if(Object.keys(QZ.a||{}).some(x=>/^va[A-Z]{2}[01]$/.test(x))){QZ.it=Object.fromEntries(DK.map(k=>[k,[0,1]]));savQZ();return QZ.it}
   const prev=lsGet('sd-qzit',{})||{},it={};DK.forEach(k=>{const n=DRV[k].items.length,all=[...Array(n).keys()],used=prev[k]||[],fresh=all.filter(i=>!used.includes(i)),pool=(fresh.length>=2?fresh:all).slice();
-    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}it[k]=pool.slice(0,2)});
+    // 第 1 句固定當「錨點」，每次測驗都會出現，重測的結果才比得起來；另一句從其餘題目輪換
+    const rot=pool.filter(i=>i!==0);for(let i=rot.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rot[i],rot[j]]=[rot[j],rot[i]]}
+    const alt=rot.length?rot:all.filter(i=>i!==0);it[k]=Math.random()<.5?[0,alt[0]]:[alt[0],0]});
   QZ.it=it;lsSet('sd-qzit',it);savQZ();return it}
 const SCEN=[
   {q:'突然多出一個完全空白的週末，你最可能：',o:[['SD','做一件自己一直想研究的事'],['ST','去沒去過的地方走走'],['HE','好好睡覺、吃美食、追劇'],['BE','陪家人或好朋友']]},
@@ -3761,7 +3765,7 @@ let QZ=lsGet('sd-quiz',null);if(!QZ||QZ.v!==3)QZ={v:3,step:0,a:{},pairs:null};
 let qzView=null;
 const savQZ=()=>lsSet('sd-quiz',QZ);
 const STEPS=['開始','作息','精力曲線','價值 1','價值 2','生活情境','追問','簡答'];
-function step1Ids(){return QZ.a.reg==='n'?['reg','iSleep','iWake','morning']:['reg','fSleep','fWake','wSleep','wWake','alarm','morning']}
+function step1Ids(){return QZ.a.reg==='n'?['reg','iSleep','iWake','morning']:['reg','fSleep','fWake','fAlarm','wSleep','wWake','alarm','morning']}
 function step2Ids(){return BL.map(b=>'al_'+b.k).concat(['pkExam','focusBest','pkFlow','ideaBest','worst','dip','span','recover'])}
 function valScores(a){
   const A={},S={},cnt={};DK.forEach(k=>{A[k]=0;S[k]=0;cnt[k]=0});
@@ -3802,6 +3806,14 @@ function orientSVG(V){
     <text class="lbl" x="${cx-r-4}" y="${cy+4}" text-anchor="end" style="writing-mode:initial">維持</text><text class="lbl" x="${cx+r+4}" y="${cy+4}">改變</text>
     <circle cx="${x}" cy="${y}" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/></svg>`;
 }
+// 第 3、4 名幾乎一樣高時，「核心驅動」只取前三名就有點武斷：照實說，請使用者自己判斷
+function closeCall(V){const o=V.order.filter(k=>V.layerOf[k]==='core'||V.layerOf[k]==='support'||V.layerOf[k]==='mid');if(o.length<4)return '';
+  const c=o.filter(k=>V.layerOf[k]==='core'),nx=o.find(k=>V.layerOf[k]!=='core');if(!c.length||!nx)return '';
+  const last=c[c.length-1];if(V.pct[last]-V.pct[nx]>3)return '';
+  const L=window.APPLOC==='vi'?'vi':window.APPLANG==='en'?'en':'zh',q=k=>'“<span>'+DRV[k].n+'</span>”';
+  if(L==='en')return `<p class="muted">${q(last)} and ${q(nx)} scored almost the same, so their order makes little difference; think about which one moves you more often and treat that one as core.</p>`;
+  if(L==='vi')return `<p class="muted">${q(last)} và ${q(nx)} có điểm gần như bằng nhau, thứ tự không khác biệt mấy; hãy nghĩ xem cái nào thường thúc đẩy bạn hơn và xem nó là cốt lõi.</p>`;
+  return `<p class="muted">「${DRV[last].n}」和「${DRV[nx].n}」的分數幾乎一樣，排第幾差別不大；想想哪一個比較常推動你，就把它當成核心。</p>`}
 function valueReport(r){
   const V=r.vals,byL=k=>DK.filter(x=>V.layerOf[x]===k).sort((a,b)=>V.pct[b]-V.pct[a]);
   const imp=k=>['core','support','base','want'].includes(V.layerOf[k]);
@@ -3811,7 +3823,7 @@ function valueReport(r){
   const fuNote=k=>V.fu.includes(k)?({A:'追問：抽象題較準',S:'追問：情境題較準',hi:'追問：確認在乎',lo:'追問：確認不太在乎',base:'追問：重新定義為前提',want:'追問：想要但有顧慮',ctx:'追問：看情況'}[V.ans[k]]||''):'';
   const qx=V.ox>=0?'偏向改變':'偏向維持',qy=V.oy>=0?'偏向關注他人':'偏向關注自己';
   return `<section class="card" style="margin-bottom:16px"><h2>價值輪廓 <span class="muted">Bailey《Intentional》的 12 個基本價值</span></h2>
-    <p>${drvSummary(core,byL('base'),byL('want'))}</p>
+    <p>${drvSummary(core,byL('base'),byL('want'))}</p>${closeCall(V)}
     <div class="vgrid"><div class="tablewrap"><table class="vtable"><thead><tr><th>層級</th><th>價值</th><th>對你的意義</th><th class="num" title="前：「這句話像不像我」的排名；後：「生活情境裡會怎麼選」的排名">排名 <span class="muted">像我／情境</span></th></tr></thead><tbody>
     ${LAYERS.flatMap(([L,ln])=>byL(L).map(k=>`<tr><td><span class="pill ${L==='core'?'bad':L==='support'?'warn':L==='low'||L==='mid'?'mut':'good'}">${ln}</span></td><td><b>${DRV[k].n}</b></td><td style="white-space:normal">${esc(DRV[k].def)}${V.why[k]?`<div class="muted">你說：${esc(V.why[k])}</div>`:''}</td><td class="num">${V.rA[k]} / ${V.rS[k]}${fuNote(k)?`<div class="muted" style="font-size:calc(11px * var(--fs,1))">${fuNote(k)}</div>`:''}</td></tr>`)).join('')}
     </tbody></table><p class="muted" style="margin:6px 0 0">排名欄：前面的數字來自「這句話有多像我」的題目，後面的數字來自「生活情境裡你會怎麼選」的題目。兩者差很多的價值，就是追問過的那幾個。</p></div>
@@ -3844,7 +3856,7 @@ function rolesTable(M){return `<div class="tablewrap"><table><tbody>${M.roles.ma
 function interimHTML(cp){
   const a=QZ.a,E=buildE(a);let h='';
   if(cp===1){const sl=sleepCalc(E),T0=TYPE5[sl.type];
-    h=`<p class="eyebrow">第一段完成</p><h2>你的生理時鐘：${T0.n}</h2><p>${sl.free?`${E.reg==='n'?'理想狀態下':'休假日'}你大約 ${hm(sl.free.on)} 睡著、${hm(sl.free.off)} 起床，睡眠中點在 <b>${hm(sl.msf*60)}</b>。`:''}${T0.d}</p>
+    h=`<p class="eyebrow">第一段完成</p><h2>你的生理時鐘：${T0.n}</h2><p>${sl.free?`${E.reg==='n'?'理想狀態下':'休假日'}你大約 ${hm(sl.free.on)} 睡著、${hm(sl.free.off)} 起床，睡眠中點在 <b>${hm(sl.msf*60)}</b>。`:''}${T0.d}</p>${slNote(sl)}
     ${sl.sj>=1?`<p class="callout">平日和休假日的睡眠中點差了約 ${fmtN(sl.sj)} 小時（社會時差）。試著讓休假日的起床時間不要比平日晚超過一小時。</p>`:''}
     ${E.alarm===2?'<p class="callout">平日常按掉鬧鐘繼續睡，代表起床時間比你的身體時鐘早。可以試著提早半小時上床。</p>':''}
     <p class="muted">下一段會找出你一天中的高峰和低谷，並排出建議的一天。</p>`}
@@ -3888,7 +3900,7 @@ function quizScreen(){
     if(QZ.a.reg==='n'){
       body+=`<p class="muted">作息不規律也沒關係，請想像完全自由的一週。</p>`+timeSel(++n,'iSleep','如果接下來一週完全自由，沒有任何行程，你會在幾點睡著？',SLEEP_OPTS)+timeSel(++n,'iWake','在這樣的一週，你會在幾點自然醒？',WAKE_OPTS);
     }else if(QZ.a.reg){
-      body+=timeSel(++n,'fSleep','休假日（隔天不用早起）你通常幾點睡著？',SLEEP_OPTS,'是「睡著」的時間，不是上床的時間。')+timeSel(++n,'fWake','休假日不設鬧鐘時，你通常幾點自然醒？',WAKE_OPTS)
+      body+=timeSel(++n,'fSleep','休假日（隔天不用早起）你通常幾點睡著？',SLEEP_OPTS,'是「睡著」的時間，不是上床的時間。')+timeSel(++n,'fWake','休假日不設鬧鐘時，你通常幾點自然醒？',WAKE_OPTS)+qBlock(++n,'fAlarm',EQ2.fAlarm.q,EQ2.fAlarm.o)
         +timeSel(++n,'wSleep','上班、上課的日子，你通常幾點睡著？',SLEEP_OPTS)+timeSel(++n,'wWake','上班、上課的日子，你通常幾點起床？',WAKE_OPTS)+qBlock(++n,'alarm',EQ2.alarm.q,EQ2.alarm.o);
     }
     if(QZ.a.reg)body+=qBlock(++n,'morning',EQ2.morning.q,EQ2.morning.o);
@@ -3945,14 +3957,23 @@ function energyData(){
   const st=Object.entries(study).sort((a,b)=>b[1]-a[1])[0];
   return {ok:n>=8&&ds.size>=3,n,days:ds.size,avg,studyTop:st?st[0]:null};
 }
+// 作息類型的補充說明：補眠校正、休假日也用鬧鐘
+function slNote(sl){const t=[];
+  if(sl.corr>=.25)t.push(`你平日睡得比休假日少，休假日多睡的有一部分是補眠，所以睡眠中點往前校正了約 ${Math.round(sl.corr*60)} 分鐘（原本是 ${hm(sl.msfRaw*60)}）。`);
+  if(sl.alarmFree)t.push('你休假日也要靠鬧鐘或被叫醒，這時的睡眠不完全是身體自己的節奏，作息類型可能估得偏早，只能當參考。');
+  return t.length?`<p class="muted">${t.join('')}</p>`:''}
 function sleepCalc(E){
   const night=(s,w)=>{if(s==null||w==null)return null;const on=+s,off=+w+1440,dur=off-on;return {on,off,dur,mid:(on+dur/2)%1440}};
   const free=E.reg==='n'?night(E.iSleep,E.iWake):night(E.fSleep,E.fWake);
   const work=E.reg==='n'?null:night(E.wSleep,E.wWake);
-  const msf=free?free.mid/60:4.5;
+  // MCTQ（Roenneberg）：休假日補眠會讓睡眠中點看起來比較晚。平日睡得比休假日少時，扣掉補眠的一半（MSFsc）
+  const msfRaw=free?free.mid/60:4.5;let msf=msfRaw,corr=0;
+  if(free&&work&&free.dur>work.dur){const sdw=(5*work.dur+2*free.dur)/7;corr=(free.dur-sdw)/2/60;msf=((msfRaw-corr)%24+24)%24}
   const type=msf<3?'e2':msf<4?'e1':msf<5?'m':msf<6?'l1':'l2';
   const sj=work?Math.abs(free.mid-work.mid)/60:0;
-  return {free,work,msf,type,sj};
+  // 休假日也用鬧鐘或被叫醒時，休假日的睡眠就不是「自然的」，時型只能當參考
+  const alarmFree=E.fAlarm===1;
+  return {free,work,msf,msfRaw,corr,type,sj,alarmFree};
 }
 const TYPE5={
   e2:{n:'明顯晨型',d:'你的生理時鐘明顯偏早。清晨到上午是黃金時間，晚上精神下滑得早。'},
@@ -4068,7 +4089,7 @@ function reportHTML(id,r){
   </div>
   <div class="grid2">
     <section class="card"><h2>精力報告</h2>
-      <h3 style="margin-top:0">生理時鐘</h3><p>${sleepLine}${T0.d}</p>
+      <h3 style="margin-top:0">生理時鐘</h3><p>${sleepLine}${T0.d}</p>${slNote(sl)}
       <p class="muted">為什麼看睡眠中點？不被鬧鐘叫醒的日子，睡眠時段的中間點最能反映你身體的時鐘。這個方法來自時間生物學家 Roenneberg 的研究。</p>
       <h3>一天的精力曲線 <span class="muted">${M.ed.ok?`已納入近 30 天 ${M.ed.n} 筆打卡`:'根據你的回答'}</span></h3>${energyChart(M)}
       ${rhythmHTML(M)}

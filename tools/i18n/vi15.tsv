@@ -61,6 +61,7 @@
 ~今天進入八九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 8. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
 ~今天進入九九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Hôm nay bắt đầu chặng chín ngày thứ 9. Trong $1 ngày kể từ Đông chí, bạn đã luyện tập $2 ngày; đã tô $3/81 cánh hoa.
 ~今天進入九九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Hôm nay bắt đầu chặng chín ngày thứ 9. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.
+~你平日睡得比休假日少，休假日多睡的有一部分是補眠，所以睡眠中點往前校正了約 (\d+) 分鐘（原本是 (\d+:\d+)）。	Ngày thường bạn ngủ ít hơn ngày nghỉ, nên một phần giấc ngủ thêm vào ngày nghỉ là ngủ bù; điểm giữa giấc ngủ đã được hiệu chỉnh sớm hơn khoảng $1 phút (ban đầu là $2).
 ~和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。	Buổi gặp với $1 đã kết thúc ($2). Khi còn nhớ rõ, dành năm phút ghi lại điểm chính và bước tiếp theo.
 ~和(.+?)的會談（(.+?)）結束了	Buổi gặp với $1 ($2) đã kết thúc
 ~「(.+?)」報名到 (.+?)，還有 (\d+) 天。報名後，到(.+?)取消「還沒報名」。	“$1”: hạn đăng ký $2, còn $3 ngày. Sau khi đăng ký, vào $4 bỏ chọn “Chưa đăng ký”.

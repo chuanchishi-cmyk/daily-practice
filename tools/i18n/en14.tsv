@@ -61,6 +61,7 @@
 ~今天進入八九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the eighth nine. From today, each day you practise paints one petal on the chart.
 ~今天進入九九。從冬至起的 (\d+) 天裡，你有 (\d+) 天在練習，消寒圖已畫了 (\d+)／81 瓣。	Today begins the ninth nine. Of the $1 days since the winter solstice you practised on $2; $3/81 petals painted.
 ~今天進入九九。從今天起，每練習一天，就在消寒圖上畫一瓣。	Today begins the ninth nine. From today, each day you practise paints one petal on the chart.
+~你平日睡得比休假日少，休假日多睡的有一部分是補眠，所以睡眠中點往前校正了約 (\d+) 分鐘（原本是 (\d+:\d+)）。	You sleep less on workdays than on days off, so part of your extra sleep on days off is catching up; your sleep midpoint has been corrected about $1 minutes earlier (it was $2).
 ~和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。	Your meeting with $1 has ended ($2). While it’s fresh, take five minutes to note the key points and next steps.
 ~和(.+?)的會談（(.+?)）結束了	Meeting with $1 ($2) has ended
 ~「(.+?)」報名到 (.+?)，還有 (\d+) 天。報名後，到(.+?)取消「還沒報名」。	“$1”: registration closes $2, $3 days left. Once registered, untick “Not registered yet” in $4.

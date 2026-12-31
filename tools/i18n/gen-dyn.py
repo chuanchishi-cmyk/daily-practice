@@ -59,6 +59,9 @@ for i,c in enumerate(NUM):
     p(r'今天進入'+c+r'九。從今天起，每練習一天，就在消寒圖上畫一瓣。',
       'Today begins the '+EN[i]+' nine. From today, each day you practise paints one petal on the chart.',
       'Hôm nay bắt đầu chặng chín ngày thứ '+str(i+1)+'. Từ hôm nay, mỗi ngày bạn tập sẽ tô một cánh hoa trên bảng.')
+p(r'你平日睡得比休假日少，休假日多睡的有一部分是補眠，所以睡眠中點往前校正了約 (\d+) 分鐘（原本是 (\d+:\d+)）。',
+  'You sleep less on workdays than on days off, so part of your extra sleep on days off is catching up; your sleep midpoint has been corrected about $1 minutes earlier (it was $2).',
+  'Ngày thường bạn ngủ ít hơn ngày nghỉ, nên một phần giấc ngủ thêm vào ngày nghỉ là ngủ bù; điểm giữa giấc ngủ đã được hiệu chỉnh sớm hơn khoảng $1 phút (ban đầu là $2).')
 # meetings / deadlines
 p(r'和(.+?)的會談結束了（(.+?)）。趁記憶清楚，花五分鐘記下重點和下一步。','Your meeting with $1 has ended ($2). While it’s fresh, take five minutes to note the key points and next steps.','Buổi gặp với $1 đã kết thúc ($2). Khi còn nhớ rõ, dành năm phút ghi lại điểm chính và bước tiếp theo.')
 p(r'和(.+?)的會談（(.+?)）結束了','Meeting with $1 ($2) has ended','Buổi gặp với $1 ($2) đã kết thúc')

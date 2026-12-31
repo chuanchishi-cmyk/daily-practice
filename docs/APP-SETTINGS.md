@@ -1178,3 +1178,12 @@ git add -A && git commit -m "說明這次改了什麼" && git push origin main
 - **補上的**：開始畫面加免責說明（自我探索，不是心理測驗或醫療評估；長期失眠或情緒低落請找專業人員）。報告原本就有「不是診斷，也不是標籤」。
 - **修正**：價值輪廓總結句改由 `drvSummary()` 依語言組句（英越原本會留下中文「和」「、」與「」）；精力曲線說明改成兩個完整句子，英文不再少空格。
 - **介紹頁**：`best-state.html`、`best-state-en.html`、`best-state-vi.html`，導覽列加「最佳狀態／Best state／Trạng thái tốt nhất」，三語 hreflang 互指（`BEST_ALT`），分享圖 `og-best-state*.jpg`。截圖用 `tools/tests/fixtures/quiz-v3.json` 的示範結果（`landing_shots.js` 的 `best: true`），精力報告與價值輪廓各一張。新增「方法與出處」區塊（`src_html()`）：Roenneberg《Internal Time》（休假日睡眠中點）、Pink《When》（高峰、低谷、回升）、Bailey《Intentional》（12 個基本價值），以及「不是心理測驗、人格測驗或醫療評估」的說明；FAQ 第一題「這是心理測驗嗎？」。
+
+## 36bz. 「想了解更多」五本推薦書（2026-12-31，App 2026.12.31.2）
+- `BOOKS` 改成五本，依主題排序（`theoryHTML` 用 `['focus','when','sleep','intent','habit']`）：
+  - 專注：Gloria Mark《Attention Span》（2023，UC Irvine 注意力研究）取代 Cirillo《The Pomodoro Technique》；簡介仍註明番茄工作法出自 Cirillo。書摘只寫查證過的內容（螢幕停留時間 2003 年約兩分半 → 2016–2020 約 47 秒、切換與壓力、注意力節奏因人而異、在下滑時休息、輕鬆的事幫助恢復）。
+  - 精力：Pink《When》（不變）。
+  - 睡眠：Russell Foster《Life Time》（2022，牛津生理時鐘研究）：早上的光讓時鐘往前、晚上的光往後；夜型照到的早晨光較少；作息顛倒、跨時區、輪班與夜間人工光打亂節律；睡眠需求因人而異。對應兩週小實驗與時型。
+  - 價值：Bailey《Intentional》（不變）。
+  - 習慣：James Clear《原子習慣》：四法則、兩分鐘法則、不要連續錯過兩次、習慣疊加、身分認同。對應三件事、兩分鐘最小版本、休一天不中斷。
+- Mark 與 Foster 的中文版沒有查到確切資料，標為英文版（只附「查原文書」）；《原子習慣》有中文版，附博客來連結。英越翻譯已加。

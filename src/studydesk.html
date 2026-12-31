@@ -1478,7 +1478,7 @@ const NOTES={cloud:'資料存在你的私人雲端空間，只有你看得到。
 let PERSIST=null;
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted();if(!PERSIST)PERSIST=await navigator.storage.persist()}}catch{}}
 function snaps(){const v=lsGet('sd-snaps',[]);return Array.isArray(v)?v:[]}
-const APP_VER='2026.12.31.1'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
+const APP_VER='2026.12.31.2'; // 每次發版更新：換版時自動存一份改版前快照，也顯示在「更新紀錄」
 function takeSnap(force){if(backend!=='local')return;try{const t=today(),ss=snaps();if(!force&&ss.length&&ss[ss.length-1].d===t)return;if(force&&ss.length&&ss[ss.length-1].d===t)ss.pop();const data=JSON.stringify(S);if(data.length>900000||!(Object.keys(S.days).length+Object.keys(S.projects).length))return;ss.push({d:t,n:Object.keys(S.days).length,data});while(ss.length>5)ss.shift();lsSet('sd-snaps',ss)}catch{}}
 function backupJSON(){return JSON.stringify({app:'studydesk',v:1,exported:new Date().toISOString(),data:S},null,1)}
 function goLocal(why){
@@ -2175,6 +2175,7 @@ function meetDueLines(){if(!isOn('plan'))return [];return Object.keys(S.projects
 const GUIDE_FEAT=[{"n":"今日","d":"今天和明天的三件事、隨手記、今日小語，節氣與節日小卡；一天結束前三分鐘的今日收尾，睡前一小時的收工提醒","kw":["今日頁","今日小語","三件事","收工"]},{"n":"工作上班","d":"休息時護眼、喝水、起身走走，接電話計時、工作隨手記與提醒，今天的行程與會談","kw":["工作上班","工作頁"]},{"n":"番茄鐘與白噪音","d":"專注計時，夏夜蟲鳴、鳥鳴流水、露營烤火、潮汐，鎖定畫面也會響","kw":["番茄","白噪音"]},{"n":"一鍵開始（iPhone 捷徑）","d":"用 iPhone 的捷徑打開 #go=pomo、#go=med10、#go=pause，就能從主畫面、小工具、控制中心或 Siri 開始或暫停計時；步驟在設定的番茄鐘下方","kw":["一鍵開始","捷徑"]},{"n":"計畫地圖","d":"大計畫切成小步驟；跟著課程一單元一單元「看、做、檢查」","kw":["計畫地圖","計畫","單元"]},{"n":"目標準備","d":"考試、比賽、演出的倒數與報名提醒，分段練習計時、目標分數、錯題本與一週回顧","kw":["目標準備","目標衝刺","錯題","成績","練習計時","報名"]},{"n":"靜心與覺察日記","d":"計時靜坐、依練習方法與狀況給禪師回饋，記錄情緒與每日回顧","kw":["靜心","禪師","覺察","日記"]},{"n":"我的節奏與作息觀測","d":"找出精力高峰與動力來源；睡眠紀錄、睡眠模式、兩週小實驗，以及睡眠和白天的對照","kw":["我的節奏","作息","睡眠","驅動力"]},{"n":"隨手記","d":"每一頁右下角都能記下想到的事，可設提醒、加到手機行事曆；生活與工作分開","kw":["隨手記"]},{"n":"月曆與統計","d":"看見每天、每週、每月的累積，匯入的行程也在月曆上","kw":["月曆","統計"]},{"n":"運動","d":"瑜珈序列、健身連續模式、跑步配速、每日步數","kw":["運動","瑜珈","健身","步數"]},{"n":"雁書","d":"把心事寫成信交給雁子，Claude 讀完後依你的處境寫一封長信（白天寫的當晚收到，晚上寫的隔天早上收到）；可以指定回信方式，讀完也能換一種方式再讀。只在 claude.ai 版使用","kw":["雁書"]},{"n":"從 Claude 匯入","d":"把在 Claude 整理好的行程、三件事、計畫、目標日、作息和筆記直接放進日課，可整批復原","kw":["匯入"]},{"n":"四季與外觀","d":"依節氣微調底色與開場畫面，淺色、深色、字體大小與縮放；網站版可切換中文、English、Tiếng Việt","kw":["四季","外觀","開場畫面","語言","越南","英文"]}];
 const WHATSNEW=[{id:'n-sleep',lv:'major',d:'2026-11-30',t:'作息觀測：有意識地調整睡眠',b:'睡前一小時有「收工時間」提醒；過了你的睡覺時間，畫面會自動調暗；早上可以點選昨晚的情況。也可以在「我的節奏」選一個兩週的小實驗，兩週後用自己的紀錄看看變化。',btn:'選一個小實驗',page:'quiz'},{id:'n-work',lv:'major',d:'2026-11-20',t:'新頁面：工作上班',b:'上班時用的番茄鐘：休息時提醒你護眼 20 秒、喝水、起身走走，坐太久會提醒；沒開番茄鐘的會議和雜事也能補記。今天的三件事、行程與會談放在同一頁。',btn:'打開工作上班',page:'work'},{id:'n-qn',lv:'major',d:'2026-11-20',t:'新功能：隨手記',b:'每一頁右下角都有「隨手記」。想到什麼先記下來，等一下再處理，需要的話設個提醒。今日的隨手記、計畫筆記和最近的覺察片段都會集中在這裡，可以放進三件事或轉成計畫步驟；工作上的事會另外放在「工作」。',btn:'打開隨手記'}]; // {id,lv:'major',d:'YYYY-MM-DD',t,b,go/page,btn}；新的加在最上面
 const CHANGELOG=[
+ {d:'2026-12-31',lv:'minor',t:'「我的節奏」的「想了解更多」改成五本推薦書：專注（Gloria Mark《Attention Span》，取代《The Pomodoro Technique》）、精力（Pink《When》）、睡眠（Russell Foster《Life Time》）、價值（Bailey《Intentional》）、習慣（James Clear《原子習慣》），每本都說明和你的報告、日課功能的關係。'},
  {d:'2026-12-31',lv:'minor',t:'新增「我的最佳狀態」介紹頁（中、英、越）：精力曲線、驅動力測驗、兩週小實驗，以及做完之後日課怎麼依你的節奏調整；附上方法出處與「不是心理測驗」的說明。'},
  {d:'2026-12-31',lv:'fix',t:'「我的最佳狀態」開始畫面加上說明：這是自我探索，不是心理測驗或醫療評估；英越文版的價值輪廓總結句與精力曲線說明不再夾雜中文或少空格。'},
  {d:'2026-12-30',lv:'minor',t:'四季與二十四節氣介紹頁新增英文版與越南文版（截圖、節氣插畫說明、分享預覽圖都是該語言）。'},
@@ -4092,7 +4093,7 @@ function reportHTML(id,r){
   <div class="row" style="margin-top:16px"><button data-act="qzCopy" data-id="${id}">複製報告文字</button><button data-act="qzDl" data-id="${id}">下載報告（.md）</button><button class="ghost" data-act="qzRestart">重新測驗</button><button class="ghost sm" data-act="qzDel" data-id="${id}">刪除這份報告</button></div>
   ${theoryHTML()}`;
 }
-/* ---------- theory: two key books ---------- */
+/* ---------- theory: recommended books behind the report (focus, energy, sleep, values, habits) ---------- */
 const BOOKS={
   when:{zh:'什麼時候是好時候：掌握完美時機的科學祕密',en:'When: The Scientific Secrets of Perfect Timing',au:'Daniel H. Pink（丹尼爾・品克）',part:'精力',
     intro:'品克整理心理學、生物學和經濟學中關於「時機」的研究，回答一個實際的問題：同樣的事，什麼時候做表現最好？你的精力曲線和「建議的一天」，就是用這本書的概念整理出來的。',
@@ -4102,16 +4103,24 @@ const BOOKS={
     intro:'Bailey 認為，完成目標的關鍵不是意志力或最新的效率技巧，而是更有意圖地行動。他結合目標達成、渴望、價值與拖延的研究，以及和佛教僧侶的對話，整理出從價值到每天行動的方法。你的價值輪廓，就是依照書中的 12 個基本價值整理的。',
     notes:['12 個基本價值源自心理學家 Shalom Schwartz 的研究，已在八十多個國家、數十萬人身上驗證。每個人都擁有全部 12 種，只是比重不同。','價值分布在兩條軸上：想維持現狀還是讓事情變得更好；關注自己還是關注他人。相鄰的價值動機相近，相對的價值容易互相拉扯。','每個行動背後都有價值在推動。目標接上你重視的價值，就更容易開始，也更容易完成。','目標可以「編輯」：有些值得堅持，有些值得放下。','書中提到幾個日常做法：有意識的放縱、認識自己的相對價值，以及檢查時間花在哪些價值上。'],
     use:'報告的價值輪廓、價值拉扯和「卡住時問自己」，都依照書中的 12 個價值和兩條軸整理。作者自己用的是正式的 PVQ-RR 量表；這份測驗是簡易自編版本，適合用來認識自己。'},
-  pomo:{zh:'The Pomodoro Technique',en:'The Pomodoro Technique',au:'Francesco Cirillo（法蘭西斯科・西里洛）',part:'專注',noZh:true,
-    intro:'番茄工作法由 Cirillo 在 1980 年代後期、還是大學生時發展出來，名稱來自他用的番茄造型廚房計時器。方法很簡單：把時間切成一段段專注與休息，讓「開始」變容易，也讓投入的時間看得見。',
-    notes:['一個番茄 = 專注 25 分鐘，接著短休 3–5 分鐘；每完成 4 個番茄，休息長一點，約 15–30 分鐘。','一個番茄不能分割。中途被打斷時，先記下來、晚點處理；真的必須中斷，這個番茄就不算，重新開始。','面對外來打擾：先告知對方你正在忙、約好稍後回覆，再準時回頭處理。','記錄每天完成幾個番茄，也用番茄數估計一件事要花多少力氣，估得越來越準。','休息時真正離開工作，讓大腦恢復，下一個番茄才會專注。'],
-    use:'「今日」的番茄鐘、每 4 個番茄長休一次的設定，以及報告建議的番茄長度，都來自這個方法。Cirillo 的標準是 25 分鐘，你可以依照自己一次能專注多久來調整。'}
+  focus:{zh:'Attention Span: Finding Focus for a Fulfilling Life',en:'Attention Span: Finding Focus for a Fulfilling Life',au:'Gloria Mark（葛洛莉亞・瑪克）',part:'專注',noZh:true,
+    intro:'瑪克是加州大學爾灣分校的資訊學教授，二十多年來在真實的辦公室和家裡記錄人們怎麼使用注意力。這本書整理她的研究：我們在螢幕前的注意力為什麼越來越短、頻繁切換付出了什麼代價，以及怎麼讓注意力有節奏地用、有節奏地休息。番茄工作法（Francesco Cirillo）提供了專注與休息的形式，這本書則說明背後的道理。',
+    notes:['她的團隊測量到，人們在一個螢幕畫面上停留的平均時間，從 2003 年約兩分半鐘，縮短到 2016 到 2020 年間的約 47 秒。','頻繁切換不只費時，也和壓力升高有關。每次被打斷或自己切走，都要花力氣把注意力找回來。','注意力有自己的節奏：每個人一天中都有比較專注和比較疲乏的時段，而且因人而異，值得用記錄找出自己的。','休息要在注意力開始下滑時就安排，不必等到累垮；做一點不太費腦、輕鬆的小事，也能讓腦袋恢復。','先察覺自己「為什麼想切走」，再決定要不要切，比單靠意志力更有效。'],
+    use:'番茄鐘之間的短休、專注時把雜事先寫進「隨手記」而不切換視窗、用精力打卡找出自己的專注高峰，都和書中的發現一致。番茄長度不必死守 25 分鐘，報告會依你一次能專注多久給建議。'},
+  sleep:{zh:'Life Time: Your Body Clock and Its Essential Roles in Good Health and Sleep',en:'Life Time: Your Body Clock and Its Essential Roles in Good Health and Sleep',au:'Russell Foster（羅素・佛斯特）',part:'睡眠',noZh:true,
+    intro:'佛斯特是牛津大學的神經科學教授，研究眼睛如何感光、校正生理時鐘。這本書介紹生理時鐘怎麼影響睡眠、精神和健康，並把研究整理成日常做得到的建議，也提醒許多流行的睡眠說法過於簡化。',
+    notes:['光線是調整生理時鐘最重要的訊號：早上的光讓時鐘往前，比較容易早睡早起；晚上的光讓時鐘往後，越睡越晚。','研究發現，越偏夜型的人，早上照到的光越少、傍晚以後照到的光越多。','作息顛倒、跨時區旅行、輪班和夜晚的人工光線，都會打亂原本的節律。','每個人需要的睡眠長度和時型不同，與其套用固定規則，不如觀察自己的狀態。'],
+    use:'兩週小實驗裡的「起床後曬太陽」「睡前一小時不滑手機」，就是用光線調整生理時鐘；報告用休假日的睡眠中點估算作息類型，也來自同一個研究領域。書中提醒睡眠因人而異，所以日課用你自己的紀錄比較實驗前後，而不是套用通則。'},
+  habit:{zh:'原子習慣：細微改變帶來巨大成就的實證法則',en:'Atomic Habits',au:'James Clear（詹姆斯・克利爾）',part:'習慣',
+    intro:'克利爾把習慣研究整理成一套可操作的方法：好習慣不是靠意志力撐出來的，而是設計出來的。每天只進步一點點，累積起來會帶來很大的差別。',
+    notes:['養成習慣的四個法則：讓它顯而易見、有吸引力、簡便易行、令人滿足；戒掉壞習慣則反過來做。','兩分鐘法則：新習慣先縮小到兩分鐘內能完成的版本，重點是先出現，再慢慢加量。','不要連續錯過兩次：偶爾中斷很正常，重要的是隔天回到軌道上。','習慣疊加：把新習慣接在已經固定的舊習慣後面，例如「倒完咖啡後，寫下今天的三件事」。','真正持久的改變來自身分認同：每完成一次，都是在替「我是這樣的人」投一票。'],
+    use:'「今天最重要的三件事」、累了就做兩分鐘的最小版本、連續天數休一天不算中斷，都來自這本書的做法；報告依你的價值說明「為什麼」，這本書則幫你把它變成每天做得到的小步驟。'}
 };
 const bookLinks=b=>`${b.noZh?'':`<a href="https://search.books.com.tw/search/query/key/${encodeURIComponent(b.zh.split('：')[0])}/cat/all" target="_blank" rel="noopener">博客來找中文版</a>`}<a href="https://www.google.com/search?tbm=bks&q=${encodeURIComponent(b.en+' '+b.au.split('（')[0])}" target="_blank" rel="noopener">查原文書</a>`;
 function theoryHTML(){
-  return `<section class="card" style="margin-top:16px" id="theory"><h2>想了解更多 <span class="muted">三本推薦書</span></h2>
+  return `<section class="card" style="margin-top:16px" id="theory"><h2>想了解更多 <span class="muted">五本推薦書</span></h2>
   <p class="muted">這份報告幫助你認識自己的傾向，不是診斷，也不是標籤。生活改變時，結果也會跟著改變。</p>
-  <div class="books3">${Object.values(BOOKS).map(b=>`<article class="book">
+  <div class="books3">${['focus','when','sleep','intent','habit'].map(k=>BOOKS[k]).map(b=>`<article class="book">
     <span class="pill mut" style="align-self:flex-start">${b.part}</span>
     <div class="bt">${b.noZh?esc(b.en):'《'+esc(b.zh)+'》'}</div><div class="muted">${esc(b.au)}</div>${b.noZh?'<div class="muted" style="font-size:calc(12px * var(--fs,1))">英文版</div>':`<div class="muted en">${esc(b.en)}</div>`}
     <h3>簡介</h3><p>${esc(b.intro)}</p>

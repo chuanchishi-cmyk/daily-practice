@@ -64,6 +64,26 @@ section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;let
 @media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
+/* 手機排版：導覽列一列可左右滑、功能兩欄、截圖縮小、間距收緊，往下捲後底部出現開始按鈕 */
+.mcta{display:none}
+@media (max-width:760px){
+.wrap{padding:12px 14px 88px}
+nav.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
+nav.top .links{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{flex:none;padding:6px 12px;border-radius:999px;background:var(--sunk);font-size:13.5px;white-space:nowrap}
+nav.top .links a[aria-current]{background:var(--ink);color:var(--bg)}
+.hero{padding-top:14px;gap:16px}.hero h1{font-size:30px;margin-bottom:10px}.hero .lead{font-size:16px;margin-bottom:16px}
+.shot{width:min(64%,250px);border-radius:18px}
+section{padding:16px 14px;border-radius:16px;margin-top:14px}
+h2{font-size:19px;margin-bottom:10px}
+.grid{grid-template-columns:1fr 1fr;gap:8px}.grid div{padding:11px 12px;border-radius:12px}.grid h3{font-size:14.5px;line-height:1.35;margin-bottom:4px}.grid p{font-size:13px;line-height:1.55}
+.duo{gap:14px}.duo img{max-width:220px}
+.more{grid-template-columns:1fr}
+.mcta{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(80,55,30,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.mcta.on{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
 
 ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;background:var(--sunk);border-radius:16px;padding:16px}
@@ -96,7 +116,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>要怎麼刪除？</summary><p>和一般 App 一樣，長按主畫面上的日課圖示，選「移除 App」或「解除安裝」。刪除前記得先下載備份檔。</p></details>
 </section>
 <p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
-<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="iphone.html">iPhone 一鍵開始</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>版本 2026.12.31.5</span></footer>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="iphone.html">iPhone 一鍵開始</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>版本 2026.12.31.6</span></footer>
 </div>
 <script>(function(){var ua=navigator.userAgent,def=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'pc';
 function show(id){document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)});document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}

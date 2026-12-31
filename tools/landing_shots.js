@@ -63,6 +63,20 @@ const SHOTS = [
   {f: 'inkday-three-things-vi', lang: 'vi', route: 'today', pick: 'top3'},
 ];
 
+// 拍之前檢查畫面上看得到的文字：長串小數、NaN、undefined、[object …]；英越畫面不應出現中文
+async function audit(p, s) {
+  const r = await p.evaluate(lang => {
+    const vis = [], H = innerHeight, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const t = n.data.trim(); if (!t) continue; const el = n.parentElement; if (!el || el.closest('script,style,[hidden]')) continue;
+      const b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > H || !b.width || getComputedStyle(el).visibility === 'hidden' || getComputedStyle(el).display === 'none') continue; vis.push(t) }
+    const bad = [];
+    vis.forEach(t => { if (/\d\.\d{4,}|\bNaN\b|\bundefined\b|\bnull\b|\[object /.test(t)) bad.push(t.slice(0, 60));
+      if (lang !== 'zh' && /[\u4e00-\u9fff]/.test(t) && !/^(Inkday 日課|日課)$/.test(t)) bad.push('CJK: ' + t.slice(0, 40)) });
+    return bad;
+  }, s.lang);
+  if (r.length) { AUDIT.push(s.f + ': ' + r.join(' | ')); }
+}
+const AUDIT = [];
 (async () => {
   const b = await chromium.launch();
   for (const s of SHOTS) {
@@ -87,7 +101,7 @@ const SHOTS = [
     const p = await c.newPage();
     await p.goto('https://rike.test/index.html#' + s.route);
     await p.waitForTimeout(s.splash ? 2000 : 1500);
-    if (s.splash) { const png = path.join(TMP, s.f + '.png'); await p.screenshot({path: png}); await c.close(); console.log(s.f); continue; }
+    if (s.splash) { const png = path.join(TMP, s.f + '.png'); await audit(p, s); await p.screenshot({path: png}); await c.close(); console.log(s.f); continue; }
     await p.addStyleTag({content: '.qnfab,.banner,.toast,.wn,.coach,.bknudge,.gcbar{display:none!important}#main{padding-bottom:900px!important}'});
     if (s.run) { await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /開始|Start|Bắt đầu/.test(b.textContent) && b.closest('.card') && b.closest('.card').querySelector('.clock')); x && x.click() }); await p.waitForTimeout(2300); }
     const y = await p.evaluate(pick => {
@@ -114,11 +128,13 @@ const SHOTS = [
     await p.evaluate(y => scrollTo(0, y), y);
     await p.waitForTimeout(300);
     const png = path.join(TMP, s.f + '.png');
+    await audit(p, s);
     await p.screenshot({path: png});
     await c.close();
     console.log(s.f);
   }
   await b.close();
+  console.log(AUDIT.length ? '畫面檢查發現問題：\n' + AUDIT.join('\n') : '畫面檢查：沒有發現小數、NaN、undefined 或殘留中文');
   // PNG → WebP（品質 88；轉檔用 Pillow）
   execFileSync('python3', ['-I', '-c', `
 import sys,glob,os

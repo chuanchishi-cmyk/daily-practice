@@ -54,6 +54,26 @@ section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;let
 @media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
+/* 手機排版：導覽列一列可左右滑、功能兩欄、截圖縮小、間距收緊，往下捲後底部出現開始按鈕 */
+.mcta{display:none}
+@media (max-width:760px){
+.wrap{padding:12px 14px 88px}
+nav.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
+nav.top .links{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{flex:none;padding:6px 12px;border-radius:999px;background:var(--sunk);font-size:13.5px;white-space:nowrap}
+nav.top .links a[aria-current]{background:var(--ink);color:var(--bg)}
+.hero{padding-top:14px;gap:16px}.hero h1{font-size:30px;margin-bottom:10px}.hero .lead{font-size:16px;margin-bottom:16px}
+.shot{width:min(64%,250px);border-radius:18px}
+section{padding:16px 14px;border-radius:16px;margin-top:14px}
+h2{font-size:19px;margin-bottom:10px}
+.grid{grid-template-columns:1fr 1fr;gap:8px}.grid div{padding:11px 12px;border-radius:12px}.grid h3{font-size:14.5px;line-height:1.35;margin-bottom:4px}.grid p{font-size:13px;line-height:1.55}
+.duo{gap:14px}.duo img{max-width:220px}
+.more{grid-template-columns:1fr}
+.mcta{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(80,55,30,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.mcta.on{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
 '''
 
 ZH_NAV = [('pomodoro.html', '番茄鐘'), ('study-planner.html', '讀書計畫'), ('habit-tracker.html', '習慣追蹤'), ('meditation-timer.html', '靜心計時'), ('best-state.html', '最佳狀態'), ('seasons.html', '四季節氣'), ('guide.html', '使用說明')]
@@ -233,6 +253,7 @@ ALT = '<link rel="alternate" hreflang="zh-Hant" href="' + BASE + '">\n<link rel=
 
 def page(p, ver):
     e = H.escape; t = L10N[p['lang']]; url = BASE + p['file']
+    ver = ver.replace('版本 ', {'zh-Hant': '版本 ', 'en': 'Version ', 'vi': 'Phiên bản '}[p['lang']])  # 頁尾版本號跟著頁面語言
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": p['title'], "url": url, "description": p['desc'], "inLanguage": p['lang'],
            "primaryImageOfPage": {"@type": "ImageObject", "url": BASE + p['shot'][0], "width": 780, "height": 1400, "caption": p['shot'][1]},
            "isPartOf": {"@type": "WebSite", "name": "Inkday 日課", "url": BASE},
@@ -280,6 +301,10 @@ def page(p, ver):
 <section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="390" height="700"></section>
 {p.get('after_html', '')}<section><h2>{t['faq']}</h2>{faq}</section>
 {f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}
+<a class="mcta" href="{cta_h}" aria-hidden="true" tabindex="-1">{e(cta_t)} →</a>
+<script>(function(){{var b=document.querySelector('.mcta'),h=document.querySelector('.hero .cta'),n=document.querySelector('nav.top .links [aria-current]');if(n&&n.scrollIntoView&&innerWidth<=760){{var l=n.parentNode;l.scrollLeft=n.offsetLeft-l.clientWidth/2+n.clientWidth/2}}if(!b||!h||!('IntersectionObserver' in window))return;var vis=new Set(),past=false;function upd(){{var on=past&&!vis.size;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1}}
+new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.target===h)past=!e.isIntersecting&&e.boundingClientRect.top<0;if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)}});upd()}}).observe(h);
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)}});upd()}});document.querySelectorAll('.cta').forEach(function(c){{if(c!==h)io.observe(c)}})}})();</script>
 <footer>Inkday 日課・{t['foot']}<br><a href="{'guide.html' if p['lang'] == 'zh-Hant' else 'guide-' + p['lang'] + '.html'}">{ {'zh-Hant': '使用說明', 'en': 'Guide', 'vi': 'Hướng dẫn'}[p['lang']] }</a>・<a href="privacy.html">{t['privacy']}</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">{t['contact']}</a>・<a href="{p.get('otherh', t['otherh'])}">{p.get('other', t['other'])}</a>・<span>{e(ver)}</span></footer>
 </div>
 </body>

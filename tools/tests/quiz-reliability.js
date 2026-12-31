@@ -12,8 +12,10 @@ const S=q=>({meta:{main:{}},days:{},quiz:{r1:q},projects:{},reviews:{},quotes:{}
 let q=JSON.parse(JSON.stringify(FX));Object.assign(q.energy,{wSleep:1470,wWake:420,fSleep:1500,fWake:600});
 let [c,pg]=await open({'studydesk-v1':S(q)});let t=await pg.textContent('#main');
 ok(/作息類型\s*中間型/.test(t)&&!/作息類型\s*偏夜型/.test(t),'平日睡不夠、休假日補眠：校正後是中間型，不是偏夜型');
+ok(!/\d\d:\d\d\.\d/.test(t),'時間都是整分鐘，沒有小數（例如 03:34.28…）');
 ok(/往前校正了約 54 分鐘（原本是 05:30）/.test(t),'報告說明校正了多少（'+((t.match(/往前校正了約[^。]*/)||[''])[0])+'）');
 await c.close();
+[c,pg]=await open({'studydesk-v1':S(FX)});t=await pg.textContent('#main');ok(/睡眠中點是 03:45。/.test(t)&&!/\d\d:\d\d\.\d/.test(t),'校正不到 15 分鐘時，顯示和睡著、起床時間對得上的中點（'+((t.match(/睡眠中點是 [^。]*/)||[''])[0])+'）');await c.close();
 // 2 休假日也用鬧鐘
 q=JSON.parse(JSON.stringify(FX));q.energy.fAlarm=1;[c,pg]=await open({'studydesk-v1':S(q)});
 ok(/休假日也要靠鬧鐘/.test(await pg.textContent('#main')),'休假日也用鬧鐘：提醒作息類型只能當參考');await c.close();

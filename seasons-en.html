@@ -46,7 +46,9 @@ nav.top .links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bo
 nav.top .links a:hover{color:var(--ink)}
 nav.top .links a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 16px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.38;letter-spacing:.06em;margin:0 0 24px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.9vw,42px);line-height:1.38;letter-spacing:.05em;margin:0 0 24px;text-wrap:balance}
+/* 標題每一句整句換行，不會只剩一兩個字掉到下一行 */
+.hero h1 .ln{display:inline-block}
 .hero .lead{font-size:17.5px;line-height:1.95;margin:0 0 32px;max-width:30em}
 :lang(en) .hero h1,:lang(vi) .hero h1{letter-spacing:0;line-height:1.2}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px;transition:background .2s}
@@ -81,8 +83,9 @@ details[open] summary::after{content:"−"}
 details p{margin:12px 0 0;color:var(--muted);line-height:1.9}
 .src p{max-width:44em}
 /* 下一站：每頁最後只推薦一個地方，頁頁相連 */
-.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:10px;padding:28px 32px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
-.next:hover{border-color:var(--accent)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border-radius:16px;padding:30px 34px;text-decoration:none;color:var(--ink);background:var(--sunk);transition:background .2s}
+.next:hover{background:color-mix(in srgb,var(--accent) 7%,var(--sunk))}
+.next:hover i{transform:translateX(4px)}.next i{transition:transform .2s}
 .next small{display:block;color:var(--accent);font-size:13px;letter-spacing:.24em;margin-bottom:4px}
 .next b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em}
 .next .nx{display:block}
@@ -102,7 +105,8 @@ section.art{padding-top:64px}
 .season figcaption{font-family:var(--serif);font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
 .art .credit{color:var(--muted);font-size:12.5px;margin:14px 0 0}
 :lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
-@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+/* 深色模式：紙色不能融進夜色，改成一面圓形團扇（柔邊、調暗），不出現方框 */
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:50%;filter:brightness(.74);-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(closest-side,#000 88%,transparent 100%)}.season figcaption{margin-top:6px}}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 /* 手機：一欄、留白加大、導覽列一列可左右滑；往下捲後底部出現開始按鈕 */
@@ -138,7 +142,7 @@ footer{margin-top:72px}
 <div class="wrap">
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="en.html">Overview</a><a href="best-state-en.html">Best state</a><a href="seasons-en.html" aria-current="page">Seasons</a><a href="./">Open the app</a></span></nav>
 <div class="hero">
-  <div><h1>Follow the seasons,<br>notice every day</h1><p class="lead">Inkday’s background shifts slowly with the 24 solar terms of the traditional East Asian calendar. Around each solar term, the Today page shows a seasonal plant painting and a short reminder; when you open it, leaves drift in autumn and light snow falls in winter. A little room to notice the season between focus and plans.</p><a class="cta" href="./">Open Inkday →</a><p class="note">Seasonal colours can be turned off in Settings, and dark mode has matching night tones. Switch the interface to English in Settings.</p></div>
+  <div><h1><span class="ln">Follow the seasons,</span><br><span class="ln">notice every day</span></h1><p class="lead">Inkday’s background shifts slowly with the 24 solar terms of the traditional East Asian calendar. Around each solar term, the Today page shows a seasonal plant painting and a short reminder; when you open it, leaves drift in autumn and light snow falls in winter. A little room to notice the season between focus and plans.</p><a class="cta" href="./">Open Inkday →</a><p class="note">Seasonal colours can be turned off in Settings, and dark mode has matching night tones. Switch the interface to English in Settings.</p></div>
   <img class="shot" src="img/inkday-solar-terms-autumn-en.webp" alt="Inkday’s Today page on the Autumn Equinox: a solar-term card with a maple painting" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section class="art"><h2>The 24 solar terms</h2><p class="intro">Each solar term has a plant of the season. The paintings come from the <i>Baien Sōmoku Kafu</i>, a hand-coloured botanical album by the Edo-period naturalist Mōri Baien — soft and faded, like a page from an old book.</p><div class="seasons"><div class="season"><h3>Spring</h3><p class="sub">Celadon · new growth</p><figure><img src="art/jieqi/lichun.webp" alt="Start of Spring · plum" width="176" height="176" loading="lazy"><figcaption>Start of Spring · plum</figcaption></figure><figure><img src="art/jieqi/chunfen.webp" alt="Spring Equinox · peach" width="176" height="176" loading="lazy"><figcaption>Spring Equinox · peach</figcaption></figure></div><div class="season"><h3>Summer</h3><p class="sub">Moon-white · coolness</p><figure><img src="art/jieqi/lixia.webp" alt="Start of Summer · lotus" width="176" height="176" loading="lazy"><figcaption>Start of Summer · lotus</figcaption></figure><figure><img src="art/jieqi/xiaoshu.webp" alt="Lesser Heat · gardenia" width="176" height="176" loading="lazy"><figcaption>Lesser Heat · gardenia</figcaption></figure></div><div class="season"><h3>Autumn</h3><p class="sub">Honey · stillness</p><figure><img src="art/jieqi/liqiu.webp" alt="Start of Autumn · chrysanthemum" width="176" height="176" loading="lazy"><figcaption>Start of Autumn · chrysanthemum</figcaption></figure><figure><img src="art/jieqi/qiufen.webp" alt="Autumn Equinox · maple" width="176" height="176" loading="lazy"><figcaption>Autumn Equinox · maple</figcaption></figure></div><div class="season"><h3>Winter</h3><p class="sub">Snow-white · deep cold</p><figure><img src="art/jieqi/lidong.webp" alt="Start of Winter · narcissus" width="176" height="176" loading="lazy"><figcaption>Start of Winter · narcissus</figcaption></figure><figure><img src="art/jieqi/daxue.webp" alt="Greater Snow · pine" width="176" height="176" loading="lazy"><figcaption>Greater Snow · pine</figcaption></figure></div></div><p class="credit">Paintings: Mōri Baien, <i>Baien Sōmoku Kafu</i> (National Diet Library, Japan; public domain). Sources and processing: <a href="https://github.com/chuanchishi-cmyk/daily-practice/blob/main/art/jieqi/CREDITS.md">CREDITS</a>.</p></section><section><h2>What you can do</h2><div class="grid"><div><h3>Colours that follow the solar terms</h3><p>The year turns at the starts of spring, summer, autumn and winter; each season has an early and a late phase, blending gradually.</p></div><div><h3>Solar-term cards</h3><p>From two days before to two days after each solar term: a seasonal plant, two keywords and one everyday reminder.</p></div><div><h3>Holiday cards</h3><p>New Year, Lunar New Year, the Lantern Festival, Dragon Boat, Mid-Autumn and more, with woodcuts from the Qing-era Qingsu Jiwen.</p></div><div><h3>An opening screen that changes</h3><p>Petals in spring, falling leaves in autumn, light snow in winter; on ordinary days, a warm glow.</p></div><div><h3>Calendar</h3><p>Focus time, three things and your journal stay on the calendar, so you can look back on the rhythm of your year.</p></div><div><h3>Everyday awareness</h3><p>A reflection journal for moods and evening reviews; a meditation timer for a quiet pause in the day.</p></div></div></section>
@@ -149,7 +153,7 @@ footer{margin-top:72px}
 <script>(function(){var b=document.querySelector('.mcta'),h=document.querySelector('.hero .cta'),n=document.querySelector('nav.top .links [aria-current]');if(n&&n.scrollIntoView&&innerWidth<=760){var l=n.parentNode;l.scrollLeft=n.offsetLeft-l.clientWidth/2+n.clientWidth/2}if(!b||!h||!('IntersectionObserver' in window))return;var vis=new Set(),past=false;function upd(){var on=past&&!vis.size;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===h)past=!e.isIntersecting&&e.boundingClientRect.top<0;if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});upd()}).observe(h);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});upd()});document.querySelectorAll('.cta').forEach(function(c){if(c!==h)io.observe(c)})})();</script>
-<footer>Inkday 日課・Free · no sign-up · your data stays in your browser<br><a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<a href="seasons.html">中文・Tiếng Việt</a>・<span>Version 2027.1.1.1</span></footer>
+<footer>Inkday 日課・Free · no sign-up · your data stays in your browser<br><a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<a href="seasons.html">中文・Tiếng Việt</a>・<span>Version 2027.1.1.2</span></footer>
 </div>
 </body>
 </html>

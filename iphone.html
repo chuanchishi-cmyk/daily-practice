@@ -37,7 +37,9 @@ nav.top .links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bo
 nav.top .links a:hover{color:var(--ink)}
 nav.top .links a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 16px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.38;letter-spacing:.06em;margin:0 0 24px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.9vw,42px);line-height:1.38;letter-spacing:.05em;margin:0 0 24px;text-wrap:balance}
+/* 標題每一句整句換行，不會只剩一兩個字掉到下一行 */
+.hero h1 .ln{display:inline-block}
 .hero .lead{font-size:17.5px;line-height:1.95;margin:0 0 32px;max-width:30em}
 :lang(en) .hero h1,:lang(vi) .hero h1{letter-spacing:0;line-height:1.2}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px;transition:background .2s}
@@ -72,8 +74,9 @@ details[open] summary::after{content:"−"}
 details p{margin:12px 0 0;color:var(--muted);line-height:1.9}
 .src p{max-width:44em}
 /* 下一站：每頁最後只推薦一個地方，頁頁相連 */
-.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:10px;padding:28px 32px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
-.next:hover{border-color:var(--accent)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border-radius:16px;padding:30px 34px;text-decoration:none;color:var(--ink);background:var(--sunk);transition:background .2s}
+.next:hover{background:color-mix(in srgb,var(--accent) 7%,var(--sunk))}
+.next:hover i{transform:translateX(4px)}.next i{transition:transform .2s}
 .next small{display:block;color:var(--accent);font-size:13px;letter-spacing:.24em;margin-bottom:4px}
 .next b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em}
 .next .nx{display:block}
@@ -93,7 +96,8 @@ section.art{padding-top:64px}
 .season figcaption{font-family:var(--serif);font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
 .art .credit{color:var(--muted);font-size:12.5px;margin:14px 0 0}
 :lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
-@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+/* 深色模式：紙色不能融進夜色，改成一面圓形團扇（柔邊、調暗），不出現方框 */
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:50%;filter:brightness(.74);-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(closest-side,#000 88%,transparent 100%)}.season figcaption{margin-top:6px}}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 /* 手機：一欄、留白加大、導覽列一列可左右滑；往下捲後底部出現開始按鈕 */
@@ -134,7 +138,7 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid}
 .stx h3{font-size:19px;margin:10px 0 6px}.stx p{margin:0;color:var(--muted)}
 .no{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--serif);font-weight:600}
 .ph{width:170px;height:auto;display:block}
-.intro-note{margin:28px 0 0;padding:16px 20px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted);font-size:15px;line-height:1.9}
+.intro-note{margin:28px 0 0;padding:18px 22px;border-radius:14px;background:var(--sunk);color:var(--muted);font-size:15px;line-height:1.9}
 .intro-note b{color:var(--ink);font-family:var(--serif)}
 ul.places{margin:0;padding:0;list-style:none}ul.places li{border-top:1px solid var(--line);padding:14px 0}ul.places li:first-child{border-top:0;padding-top:0}
 ul.places b{font-family:var(--serif)}
@@ -165,7 +169,7 @@ ul.places b{font-family:var(--serif)}
 </section>
 <section class="go"><a class="next" href="guide.html"><span class="nx"><small>下一站</small><b>使用說明</b><span>資料存在哪裡、手機和電腦怎麼同步，都整理在這裡。</span></span><i aria-hidden="true">→</i></a>
 <p style="text-align:center;margin:40px 0 0"><a class="cta" href="./">打開日課 →</a></p></section>
-<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>版本 2027.1.1.1</span></footer>
+<footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>版本 2027.1.1.2</span></footer>
 </div>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('長按選取並複製：',u)})}else{prompt('長按選取並複製：',u)}});</script>
 </body>

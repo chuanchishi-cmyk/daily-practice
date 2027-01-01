@@ -46,7 +46,9 @@ nav.top .links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bo
 nav.top .links a:hover{color:var(--ink)}
 nav.top .links a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 16px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.38;letter-spacing:.06em;margin:0 0 24px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.9vw,42px);line-height:1.38;letter-spacing:.05em;margin:0 0 24px;text-wrap:balance}
+/* 標題每一句整句換行，不會只剩一兩個字掉到下一行 */
+.hero h1 .ln{display:inline-block}
 .hero .lead{font-size:17.5px;line-height:1.95;margin:0 0 32px;max-width:30em}
 :lang(en) .hero h1,:lang(vi) .hero h1{letter-spacing:0;line-height:1.2}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px;transition:background .2s}
@@ -81,8 +83,9 @@ details[open] summary::after{content:"−"}
 details p{margin:12px 0 0;color:var(--muted);line-height:1.9}
 .src p{max-width:44em}
 /* 下一站：每頁最後只推薦一個地方，頁頁相連 */
-.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:10px;padding:28px 32px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
-.next:hover{border-color:var(--accent)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border-radius:16px;padding:30px 34px;text-decoration:none;color:var(--ink);background:var(--sunk);transition:background .2s}
+.next:hover{background:color-mix(in srgb,var(--accent) 7%,var(--sunk))}
+.next:hover i{transform:translateX(4px)}.next i{transition:transform .2s}
 .next small{display:block;color:var(--accent);font-size:13px;letter-spacing:.24em;margin-bottom:4px}
 .next b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em}
 .next .nx{display:block}
@@ -102,7 +105,8 @@ section.art{padding-top:64px}
 .season figcaption{font-family:var(--serif);font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
 .art .credit{color:var(--muted);font-size:12.5px;margin:14px 0 0}
 :lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
-@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+/* 深色模式：紙色不能融進夜色，改成一面圓形團扇（柔邊、調暗），不出現方框 */
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:50%;filter:brightness(.74);-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(closest-side,#000 88%,transparent 100%)}.season figcaption{margin-top:6px}}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 /* 手機：一欄、留白加大、導覽列一列可左右滑；往下捲後底部出現開始按鈕 */
@@ -138,7 +142,7 @@ footer{margin-top:72px}
 <div class="wrap">
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="vi.html">Giới thiệu</a><a href="best-state-vi.html">Trạng thái tốt nhất</a><a href="seasons-vi.html" aria-current="page">Bốn mùa</a><a href="./">Mở ứng dụng</a></span></nav>
 <div class="hero">
-  <div><h1>Theo tiết khí,<br>cảm nhận từng ngày</h1><p class="lead">Màu nền của Inkday chuyển dần theo 24 tiết khí của lịch truyền thống phương Đông. Quanh mỗi tiết khí, trang Hôm nay có một bức tranh cây cỏ theo mùa và một lời nhắc ngắn; khi mở ứng dụng, mùa thu có lá rơi, mùa đông có tuyết nhẹ. Giữa tập trung và kế hoạch, chừa một chút khoảng lặng để nhìn mùa.</p><a class="cta" href="./">Mở Inkday →</a><p class="note">Có thể tắt màu theo mùa trong Cài đặt; chế độ tối cũng có tông màu đêm tương ứng. Đổi giao diện sang tiếng Việt trong Cài đặt.</p></div>
+  <div><h1><span class="ln">Theo tiết khí,</span><br><span class="ln">cảm nhận từng ngày</span></h1><p class="lead">Màu nền của Inkday chuyển dần theo 24 tiết khí của lịch truyền thống phương Đông. Quanh mỗi tiết khí, trang Hôm nay có một bức tranh cây cỏ theo mùa và một lời nhắc ngắn; khi mở ứng dụng, mùa thu có lá rơi, mùa đông có tuyết nhẹ. Giữa tập trung và kế hoạch, chừa một chút khoảng lặng để nhìn mùa.</p><a class="cta" href="./">Mở Inkday →</a><p class="note">Có thể tắt màu theo mùa trong Cài đặt; chế độ tối cũng có tông màu đêm tương ứng. Đổi giao diện sang tiếng Việt trong Cài đặt.</p></div>
   <img class="shot" src="img/inkday-solar-terms-autumn-vi.webp" alt="Trang Hôm nay của Inkday vào tiết Thu phân: thẻ tiết khí với tranh lá phong" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section class="art"><h2>24 tiết khí</h2><p class="intro">Mỗi tiết khí một loài cây cỏ theo mùa. Tranh lấy từ <i>Baien Sōmoku Kafu</i>, tập tranh thực vật vẽ tay tô màu của nhà tự nhiên học thời Edo Mōri Baien — nhạt nhòa như một trang sách cũ.</p><div class="seasons"><div class="season"><h3>Xuân</h3><p class="sub">Men ngọc · đâm chồi</p><figure><img src="art/jieqi/lichun.webp" alt="Lập xuân · hoa mơ" width="176" height="176" loading="lazy"><figcaption>Lập xuân · hoa mơ</figcaption></figure><figure><img src="art/jieqi/chunfen.webp" alt="Xuân phân · hoa đào" width="176" height="176" loading="lazy"><figcaption>Xuân phân · hoa đào</figcaption></figure></div><div class="season"><h3>Hạ</h3><p class="sub">Trắng trăng · mát lành</p><figure><img src="art/jieqi/lixia.webp" alt="Lập hạ · hoa sen" width="176" height="176" loading="lazy"><figcaption>Lập hạ · hoa sen</figcaption></figure><figure><img src="art/jieqi/xiaoshu.webp" alt="Tiểu thử · hoa dành dành" width="176" height="176" loading="lazy"><figcaption>Tiểu thử · hoa dành dành</figcaption></figure></div><div class="season"><h3>Thu</h3><p class="sub">Vàng mật · tĩnh lặng</p><figure><img src="art/jieqi/liqiu.webp" alt="Lập thu · hoa cúc" width="176" height="176" loading="lazy"><figcaption>Lập thu · hoa cúc</figcaption></figure><figure><img src="art/jieqi/qiufen.webp" alt="Thu phân · lá phong" width="176" height="176" loading="lazy"><figcaption>Thu phân · lá phong</figcaption></figure></div><div class="season"><h3>Đông</h3><p class="sub">Trắng tuyết · giá rét</p><figure><img src="art/jieqi/lidong.webp" alt="Lập đông · thủy tiên" width="176" height="176" loading="lazy"><figcaption>Lập đông · thủy tiên</figcaption></figure><figure><img src="art/jieqi/daxue.webp" alt="Đại tuyết · cây tùng" width="176" height="176" loading="lazy"><figcaption>Đại tuyết · cây tùng</figcaption></figure></div></div><p class="credit">Tranh: Mōri Baien, <i>Baien Sōmoku Kafu</i> (Thư viện Quốc hội Nhật Bản; phạm vi công cộng). Nguồn và cách xử lý: <a href="https://github.com/chuanchishi-cmyk/daily-practice/blob/main/art/jieqi/CREDITS.md">CREDITS</a>.</p></section><section><h2>Bạn có thể làm gì</h2><div class="grid"><div><h3>Màu nền theo tiết khí</h3><p>Năm chia mốc ở Lập xuân, Lập hạ, Lập thu, Lập đông; mỗi mùa có đầu mùa và cuối mùa, màu chuyển dần.</p></div><div><h3>Thẻ tiết khí</h3><p>Từ hai ngày trước đến hai ngày sau mỗi tiết khí: một loài cây theo mùa, hai từ khóa và một lời nhắc đời thường.</p></div><div><h3>Thẻ ngày lễ</h3><p>Tết Dương lịch, Tết Nguyên đán, Rằm tháng Giêng, Đoan ngọ, Trung thu…, kèm tranh khắc gỗ từ sách Thanh tục kỷ văn thời Thanh.</p></div><div><h3>Màn hình mở đầu thay đổi</h3><p>Mùa xuân cánh hoa, mùa thu lá rơi, mùa đông tuyết nhẹ; ngày thường là một vầng sáng ấm.</p></div><div><h3>Lịch</h3><p>Thời gian tập trung, ba việc và nhật ký đều nằm trên lịch, nhìn lại thấy nhịp điệu cả năm.</p></div><div><h3>Tỉnh thức hằng ngày</h3><p>Nhật ký tỉnh thức ghi tâm trạng và lời nhìn lại buổi tối; hẹn giờ thiền cho ngày một khoảng lặng.</p></div></div></section>
@@ -149,7 +153,7 @@ footer{margin-top:72px}
 <script>(function(){var b=document.querySelector('.mcta'),h=document.querySelector('.hero .cta'),n=document.querySelector('nav.top .links [aria-current]');if(n&&n.scrollIntoView&&innerWidth<=760){var l=n.parentNode;l.scrollLeft=n.offsetLeft-l.clientWidth/2+n.clientWidth/2}if(!b||!h||!('IntersectionObserver' in window))return;var vis=new Set(),past=false;function upd(){var on=past&&!vis.size;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===h)past=!e.isIntersecting&&e.boundingClientRect.top<0;if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});upd()}).observe(h);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});upd()});document.querySelectorAll('.cta').forEach(function(c){if(c!==h)io.observe(c)})})();</script>
-<footer>Inkday 日課・Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt<br><a href="guide-vi.html">Hướng dẫn</a>・<a href="privacy.html">Chính sách riêng tư (tiếng Trung)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Liên hệ tác giả</a>・<a href="seasons.html">中文・English</a>・<span>Phiên bản 2027.1.1.1</span></footer>
+<footer>Inkday 日課・Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt<br><a href="guide-vi.html">Hướng dẫn</a>・<a href="privacy.html">Chính sách riêng tư (tiếng Trung)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Liên hệ tác giả</a>・<a href="seasons.html">中文・English</a>・<span>Phiên bản 2027.1.1.2</span></footer>
 </div>
 </body>
 </html>

@@ -46,7 +46,9 @@ nav.top .links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bo
 nav.top .links a:hover{color:var(--ink)}
 nav.top .links a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 16px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.38;letter-spacing:.06em;margin:0 0 24px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.9vw,42px);line-height:1.38;letter-spacing:.05em;margin:0 0 24px;text-wrap:balance}
+/* 標題每一句整句換行，不會只剩一兩個字掉到下一行 */
+.hero h1 .ln{display:inline-block}
 .hero .lead{font-size:17.5px;line-height:1.95;margin:0 0 32px;max-width:30em}
 :lang(en) .hero h1,:lang(vi) .hero h1{letter-spacing:0;line-height:1.2}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px;transition:background .2s}
@@ -81,8 +83,9 @@ details[open] summary::after{content:"−"}
 details p{margin:12px 0 0;color:var(--muted);line-height:1.9}
 .src p{max-width:44em}
 /* 下一站：每頁最後只推薦一個地方，頁頁相連 */
-.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:10px;padding:28px 32px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
-.next:hover{border-color:var(--accent)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border-radius:16px;padding:30px 34px;text-decoration:none;color:var(--ink);background:var(--sunk);transition:background .2s}
+.next:hover{background:color-mix(in srgb,var(--accent) 7%,var(--sunk))}
+.next:hover i{transform:translateX(4px)}.next i{transition:transform .2s}
 .next small{display:block;color:var(--accent);font-size:13px;letter-spacing:.24em;margin-bottom:4px}
 .next b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em}
 .next .nx{display:block}
@@ -102,7 +105,8 @@ section.art{padding-top:64px}
 .season figcaption{font-family:var(--serif);font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
 .art .credit{color:var(--muted);font-size:12.5px;margin:14px 0 0}
 :lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
-@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
+/* 深色模式：紙色不能融進夜色，改成一面圓形團扇（柔邊、調暗），不出現方框 */
+@media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:50%;filter:brightness(.74);-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(closest-side,#000 88%,transparent 100%)}.season figcaption{margin-top:6px}}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 /* 手機：一欄、留白加大、導覽列一列可左右滑；往下捲後底部出現開始按鈕 */
@@ -138,7 +142,7 @@ footer{margin-top:72px}
 <div class="wrap">
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links"><a href="en.html">Overview</a><a href="best-state-en.html" aria-current="page">Best state</a><a href="seasons-en.html">Seasons</a><a href="./">Open the app</a></span></nav>
 <div class="hero">
-  <div><h1>Know yourself,<br>find your best state</h1><p class="lead">When is your mind clearest? What really gets you moving? Answer some questions about everyday life and get a personal report: your body clock, your daily energy curve and the values that drive you. Then run a two-week experiment to see which change actually helps.</p><a class="cta" href="./#quiz">Start My best state →</a><p class="note">About 14 minutes, mostly multiple choice; you can stop and pick up later. Your answers stay on your device. Switch the interface to English in Settings.</p></div>
+  <div><h1><span class="ln">Know yourself,</span><br><span class="ln">find your best state</span></h1><p class="lead">When is your mind clearest? What really gets you moving? Answer some questions about everyday life and get a personal report: your body clock, your daily energy curve and the values that drive you. Then run a two-week experiment to see which change actually helps.</p><a class="cta" href="./#quiz">Start My best state →</a><p class="note">About 14 minutes, mostly multiple choice; you can stop and pick up later. Your answers stay on your device. Switch the interface to English in Settings.</p></div>
   <img class="shot" src="img/inkday-best-state-energy-en.webp" alt="Inkday “My best state” report: body clock and daily energy curve" width="390" height="700" loading="eager" fetchpriority="high">
 </div>
 <section><h2>What you can do</h2><div class="grid"><div><h3>Energy curve</h3><p>From your sleep times and three everyday scenarios, find your daily peak, trough and recovery; log your energy on Today and the curve adds your real data.</p></div><div><h3>Motivation test</h3><p>12 core values sorted into core drivers, important supports and more, showing what moves you most and where values pull against each other.</p></div><div><h3>Two-week experiments</h3><p>A fixed wake time, bed 15 minutes earlier, a wind-down hour, morning light… try one for two weeks and Inkday compares your sleep and days before and after.</p></div><div><h3>Sleep and your day</h3><p>How focus and energy differ after late or short nights, shown from your own records.</p></div><div><h3>An app that adapts</h3><p>Afterwards, your Pomodoro length, daily reminders and when “tomorrow’s three things” appears all follow your rhythm.</p></div><div><h3>Notes that fit you</h3><p>Today’s note, journal feedback and time-of-day tips use the words that move you, with more concrete everyday advice.</p></div></div></section>
@@ -149,7 +153,7 @@ footer{margin-top:72px}
 <script>(function(){var b=document.querySelector('.mcta'),h=document.querySelector('.hero .cta'),n=document.querySelector('nav.top .links [aria-current]');if(n&&n.scrollIntoView&&innerWidth<=760){var l=n.parentNode;l.scrollLeft=n.offsetLeft-l.clientWidth/2+n.clientWidth/2}if(!b||!h||!('IntersectionObserver' in window))return;var vis=new Set(),past=false;function upd(){var on=past&&!vis.size;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===h)past=!e.isIntersecting&&e.boundingClientRect.top<0;if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});upd()}).observe(h);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});upd()});document.querySelectorAll('.cta').forEach(function(c){if(c!==h)io.observe(c)})})();</script>
-<footer>Inkday 日課・Free · no sign-up · your data stays in your browser<br><a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<a href="best-state.html">中文・Tiếng Việt</a>・<span>Version 2027.1.1.1</span></footer>
+<footer>Inkday 日課・Free · no sign-up · your data stays in your browser<br><a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<a href="best-state.html">中文・Tiếng Việt</a>・<span>Version 2027.1.1.2</span></footer>
 </div>
 </body>
 </html>

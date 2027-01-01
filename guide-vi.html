@@ -21,58 +21,101 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@700&amp;display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&amp;family=Noto+Serif:wght@500;600&amp;display=swap">
 <style>
-:root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#8a8178;--line:#e6e0d6;--accent:#b8643f;--sage:#5f8a74}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
-:root[data-theme="dark"]{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}
+/* 新宋式：與介紹頁同一套（宣紙底、宋體標題、細線分段、留白） */
+:root{--bg:#f5f1ea;--surface:#fbf8f2;--sunk:#efe9df;--ink:#2f2a25;--muted:#776d63;--line:#e2dacd;--accent:#a65b3a;--sage:#4f7568;
+--serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Noto Serif CJK TC","PMingLiU",serif;--sans:-apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei","Segoe UI",sans-serif}
+:lang(en),:lang(vi){--serif:"Noto Serif","Iowan Old Style","Palatino Linotype",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--surface:#221f1b;--sunk:#26221e;--ink:#ece4d8;--muted:#a3978a;--line:#39332c;--accent:#cf8a62;--sage:#8fb3a3}}
+:root[data-theme="dark"]{--bg:#1b1916;--surface:#221f1b;--sunk:#26221e;--ink:#ece4d8;--muted:#a3978a;--line:#39332c;--accent:#cf8a62;--sage:#8fb3a3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.7}
-.wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
-header{text-align:center;padding:12px 0 8px}
-header img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(90,60,30,.15)}
-h1{font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;font-size:32px;letter-spacing:.2em;margin:14px 0 0}
-.sub{color:var(--muted);margin:2px 0 0;letter-spacing:.05em}
-.cta{display:inline-block;margin:18px 0 0;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:999px}
-section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
-h2{font-size:19px;margin:0 0 10px}
-h3{font-size:16px;margin:16px 0 6px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.9 var(--sans);letter-spacing:.01em}
+.wrap{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+header{text-align:center;padding:24px 0 8px}
+header img{width:72px;height:72px;border-radius:18px;box-shadow:0 14px 30px -14px rgba(70,48,28,.4)}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:.18em;margin:20px 0 0}
+:lang(en) h1,:lang(vi) h1{letter-spacing:.01em}
+.sub{color:var(--muted);margin:8px 0 0;letter-spacing:.04em}
+.cta{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px}
+section{padding:68px 0 0}
+h2{position:relative;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.45;letter-spacing:.08em;margin:0 0 24px;padding-top:20px}
+h2::before{content:"";position:absolute;top:0;left:0;width:28px;height:2px;background:var(--accent)}
+h3{font-family:var(--serif);font-weight:600;font-size:18px;margin:36px 0 10px}
+:lang(en) h2,:lang(vi) h2,:lang(en) h3,:lang(vi) h3{letter-spacing:0}
 ul,ol{margin:0;padding-left:22px}
-li{margin:4px 0}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none}
-.feat li{background:var(--sunk);border-radius:12px;padding:10px 12px;margin:0}
-.feat b{display:block}
-.feat span{color:var(--muted);font-size:14px}
+li{margin:6px 0}
+ol.steps{list-style:none;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:16px 0 16px 48px;margin:0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:4px}
+ol.steps li::before{content:counter(s,cjk-decimal);position:absolute;left:0;top:15px;width:30px;text-align:center;font-family:var(--serif);font-size:19px;color:var(--accent)}
+ol.steps li:first-child::before{top:3px}
+:lang(en) ol.steps li::before,:lang(vi) ol.steps li::before{content:counter(s)}
+ol.steps b{display:block;font-family:var(--serif);font-weight:600;font-size:17.5px}
+ol.steps span{color:var(--muted)}
+ul.topics{list-style:none;padding:0}
+ul.topics li{margin:0;border-top:1px solid var(--line)}ul.topics li:last-child{border-bottom:1px solid var(--line)}
+ul.topics a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;text-decoration:none;color:var(--ink);font-family:var(--serif);font-weight:600}
+ul.topics a::after{content:"→";color:var(--accent);font-family:var(--sans);font-weight:400}
+ul.topics small{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:14.5px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;padding:0;list-style:none;margin-top:8px}
+.feat li{border-top:1px solid var(--line);padding:14px 0 16px;margin:0}
+.feat b{display:block;font-family:var(--serif);font-weight:600}
+.feat span{color:var(--muted);font-size:14.5px}
 .feat small{display:block;margin-top:4px;color:var(--sage);font-size:13px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
-.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pane[hidden]{display:none}
-.tip{position:relative;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:14px;padding:12px 14px 12px 40px;margin-top:14px;font-size:15px;line-height:1.75}
-.tip::before{content:"";position:absolute;left:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.8}
-.tip b{display:block;font-size:14px;color:var(--accent);letter-spacing:.04em;margin-bottom:2px}
-.ic{display:inline-block;vertical-align:-4px;width:20px;height:20px}
-.muted{color:var(--muted);font-size:14px}
-a{color:var(--sage)}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-@media (max-width:520px){.feat{grid-template-columns:1fr}h1{font-size:28px}}
+details{border-top:1px solid var(--line);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font-family:var(--serif);font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--muted);font:300 20px/1.2 var(--sans)}
+details[open] summary::after{content:"−"}
+details>*:not(summary){margin-top:14px}
+.tip{margin:24px 0 0;padding:14px 20px;border-left:2px solid var(--accent);background:var(--surface);font-size:15.5px;line-height:1.9;color:var(--muted)}
+.tip b{color:var(--ink);font-family:var(--serif)}
+.muted{color:var(--muted);font-size:14.5px}
+a{color:var(--sage);text-underline-offset:3px;text-decoration-thickness:1px}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+@media (max-width:520px){.wrap{padding:28px 22px 72px}.feat{grid-template-columns:1fr}h1{font-size:30px}section{padding-top:60px}h2{font-size:22px}}
 code{overflow-wrap:anywhere;font-size:.9em}
-.vcmp{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.vcmp th,.vcmp td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.vcmp thead th{color:var(--muted);font-weight:600}.vcmp tbody th{font-weight:400;width:40%}
+.vcmp{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.vcmp th,.vcmp td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.vcmp thead th{color:var(--muted);font-weight:600}.vcmp tbody th{font-weight:400;width:40%}
 </style>
 <script>/* 匿名造訪統計（GoatCounter，不用 cookie）：只在網站版計數，只送頁面路徑，不送網址參數與 # 後面的內容，也不碰日課資料 */if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <img src="icon-512.png" alt="Biểu tượng app Inkday" width="112" height="112">
-  <h1>Inkday</h1>
-  <p class="sub">Inkday · Pomodoro · kế hoạch học tập · theo dõi thói quen</p>
-  <a class="cta" href="./">Bắt đầu</a>
+  <img src="icon-512.png" alt="Biểu tượng app Inkday" width="72" height="72">
+  <h1>Trợ giúp</h1>
+  <p class="sub">Ba bước để bắt đầu; cần gì cứ quay lại xem.</p>
+  <a class="cta" href="./">Mở Inkday →</a>
 </header>
 
 <section>
-  <h2>Inkday là gì?</h2>
-  <p style="margin:0 0 12px">Không gian luyện tập mỗi ngày cho người ôn thi, viết luận văn hay muốn tập trung tốt. Không cần tải, không cần đăng ký, miễn phí — dùng được trên điện thoại và máy tính.</p>
+  <h2>Bắt đầu trong ba bước</h2>
+  <p style="margin:0 0 20px">Inkday là góc luyện tập mỗi ngày cho người ôn thi, viết luận văn hay đơn giản là muốn tập trung. Miễn phí, không cần tải hay đăng ký, dùng được trên điện thoại và máy tính.</p>
+  <ol class="steps">
+    <li><b>Thêm vào màn hình chính</b><span>Mở Inkday bằng Safari trên iPhone hoặc Chrome trên Android rồi chọn “Thêm vào MH chính”. Từ đó dùng như ứng dụng: không cần mạng, khóa màn hình vẫn reo. <a href="install-vi.html">Xem hướng dẫn có hình</a></span></li>
+    <li><b>Viết ba việc của hôm nay</b><span>Ở trang Hôm nay, viết ba việc quan trọng nhất và chọn một việc làm trước.</span></li>
+    <li><b>Bắt đầu một Pomodoro</b><span>Tập trung 25 phút, ý nghĩ lạc đề ghi vào ghi nhanh; trước khi nghỉ, dành ba phút khép lại ngày và viết bước đầu tiên của ngày mai.</span></li>
+  </ol>
+  <p class="tip"><b>Muốn chạm một lần là bắt đầu trên iPhone?</b>Dùng ứng dụng Phím tắt có sẵn để tạo một nút trên màn hình chính, chạm một lần là bắt đầu Pomodoro hoặc thiền. <a href="iphone-vi.html">Sáu bước, bước nào cũng có hình</a></p>
+</section>
+
+<section id="topics">
+  <h2>Tìm hiểu thêm về Inkday</h2>
+  <ul class="topics">
+    <li><a href="vi.html"><span>Inkday: hẹn giờ Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí</span></a></li>
+    <li><a href="best-state-vi.html"><span>Trạng thái tốt nhất: năng lượng và động lực</span></a></li>
+    <li><a href="seasons-vi.html"><span>Bốn mùa và 24 tiết khí</span></a></li>
+  </ul>
+  <p class="muted" style="margin:16px 0 0" data-nt=""><a href="guide.html" lang="zh-Hant">中文說明</a>・<a href="guide-en.html" lang="en">Guide in English</a></p>
+</section>
+
+<section>
+  <h2>Tất cả tính năng</h2>
+  <details>
+  <summary>Xem mọi tính năng của Inkday</summary>
   <!--AUTO-FEAT-->
   <ul class="feat">
     <li><b>Hôm nay</b><span>Ba việc hôm nay và ngày mai, ghi nhanh, lời nhỏ hôm nay, thẻ tiết khí và lễ hội; ba phút khép lại cuối ngày, và nhắc nghỉ tay một giờ trước khi ngủ</span></li>
@@ -91,6 +134,7 @@ code{overflow-wrap:anywhere;font-size:.9em}
     <li><b>Bốn mùa &amp; giao diện</b><span>Nền và màn hình mở đầu đổi theo tiết khí; sáng, tối, cỡ chữ và thu phóng; bản website chuyển được giữa tiếng Trung, tiếng Anh và tiếng Việt</span></li>
   </ul>
   <!--/AUTO-FEAT-->
+  </details>
 </section>
 
 <section>
@@ -102,82 +146,6 @@ code{overflow-wrap:anywhere;font-size:.9em}
     <li>Thư hồi âm của Thư nhạn nay dựa thêm vào Atomic Habits, Ultralearning và Decoding Greatness, và biết đáp lại cảm giác “cố gắng mà vẫn chững lại”.</li>
   <!--/AUTO-NEWS--></ul>
   <p class="muted" style="margin:10px 0 0">Chi tiết từng lần cập nhật xem trong app ở “Cài đặt → Nhật ký cập nhật”.</p>
-</section>
-
-<section>
-  <h2>Thêm vào màn hình chính, dùng như app</h2>
-  <p style="margin:0 0 10px"><a class="cta" href="install-vi.html" style="margin:0">Xem hướng dẫn có hình (mỗi bước một hình minh họa)</a></p>
-  <div class="tabs" role="group" aria-label="Chọn thiết bị">
-    <button data-p="ios" aria-pressed="false">iPhone / iPad</button>
-    <button data-p="and" aria-pressed="false">Android</button>
-    <button data-p="pc" aria-pressed="true">Máy tính</button>
-  </div>
-
-  <div class="pane" id="ios">
-    <ol>
-      <li>Mở <b>Safari</b> và vào <a href="./">địa chỉ Inkday</a>.</li>
-      <li>Chạm nút “Chia sẻ” ở phía dưới <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"></path><path d="M6 11v9h12v-9"></path></svg>(hình vuông có mũi tên lên).</li>
-      <li>Kéo xuống, chọn “<b>Thêm vào MH chính</b>”, rồi chạm “Thêm” ở góc trên bên phải.</li>
-      <li>Biểu tượng Inkday sẽ xuất hiện trên màn hình chính; từ nay mở từ đó, như một app bình thường.</li>
-    </ol>
-    <p class="tip"><b>Nếu mở từ LINE:</b>trước hết chạm “⋯” ở góc dưới bên phải, chọn “Mở bằng Safari”, rồi làm theo các bước trên. Trong LINE không thêm vào màn hình chính được.</p>
-  </div>
-
-  <div class="pane" id="and">
-    <ol>
-      <li>Mở <b>Chrome</b> và vào <a href="./">địa chỉ Inkday</a>.</li>
-      <li>Chạm “⋮” ở góc trên bên phải.</li>
-      <li>Chọn “<b>Cài đặt ứng dụng</b>” hoặc “<b>Thêm vào màn hình chính</b>”, rồi chạm “Cài đặt”.</li>
-      <li>Biểu tượng Inkday sẽ xuất hiện trên màn hình chính; từ nay mở từ đó là được.</li>
-    </ol>
-    <p class="tip"><b>Nếu mở từ LINE:</b>trước hết chạm “⋮” ở góc trên bên phải, chọn “Mở bằng trình duyệt mặc định” (Chrome), rồi làm theo các bước trên.</p>
-  </div>
-
-  <div class="pane" id="pc">
-    <ol>
-      <li>Mở <b>Chrome</b> hoặc <b>Edge</b> và vào <a href="./">địa chỉ Inkday</a>.</li>
-      <li>Bên phải thanh địa chỉ sẽ có biểu tượng “Cài đặt” (màn hình có mũi tên xuống); chạm vào rồi chọn “Cài đặt”.</li>
-      <li>Inkday trở thành app có cửa sổ riêng, xuất hiện trên màn hình nền hoặc menu Start.</li>
-    </ol>
-    <p class="muted" style="margin:10px 0 0">Safari trên Mac: menu “Tệp” → “Thêm vào Dock”. Không muốn cài thì đánh dấu trang cũng được.</p>
-  </div>
-</section>
-
-<section id="topics">
-  <h2>Tìm hiểu thêm về Inkday</h2>
-  <ul>
-    <li><a href="vi.html">Inkday: hẹn giờ Pomodoro, kế hoạch học tập và theo dõi thói quen miễn phí</a></li>
-    <li><a href="best-state-vi.html">Trạng thái tốt nhất: năng lượng và động lực</a></li>
-    <li><a href="seasons-vi.html">Bốn mùa và 24 tiết khí</a></li>
-    <li data-nt=""><a href="guide.html" lang="zh-Hant">中文說明</a>・<a href="guide-en.html" lang="en">Guide in English</a></li>
-  </ul>
-</section>
-
-<section id="shortcut">
-  <h2>Bắt đầu một chạm trên iPhone (Phím tắt)</h2>
-  <p>Dùng ứng dụng Phím tắt của iPhone tạo một nút đặt ở màn hình chính, tiện ích, Trung tâm điều khiển hoặc nút Tác vụ — chạm một lần là bắt đầu hẹn giờ, không cần tìm nút trong ứng dụng.</p>
-  <p><a class="cta" href="iphone-vi.html" style="margin:0">Xem hướng dẫn có hình (mỗi bước một hình minh họa)</a></p>
-  <ol>
-    <li>Mở ứng dụng Phím tắt, chạm “+” ở góc trên bên phải để tạo phím tắt mới.</li>
-    <li>Thêm tác vụ “Mở URL” và dán một trong các địa chỉ bên dưới.</li>
-    <li>Đặt tên cho phím tắt, ví dụ “Bắt đầu tập trung”.</li>
-    <li>Đặt ở chỗ dễ chạm: chạm Chia sẻ, chọn “Thêm vào MH chính”; hoặc nhấn giữ màn hình chính, chọn “Sửa” → “Thêm tiện ích” → “Phím tắt”. Cũng có thể thêm vào Trung tâm điều khiển, nút Tác vụ, hoặc nói tên phím tắt với Siri.</li>
-  </ol>
-  <ul>
-    <li>Bắt đầu Pomodoro (tập trung):<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo</code></li>
-    <li>Bắt đầu thiền 10 phút:<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=med10</code>(có thể đổi số phút, ví dụ #go=med20)</li>
-    <li>Tạm dừng hoặc tiếp tục:<code data-nt="">https://chuanchishi-cmyk.github.io/daily-practice/#go=pause</code></li>
-  </ul>
-  <p class="tip"><b>Lần đầu hãy chạm vào màn hình:</b>Khi mở từ phím tắt, iPhone không cho trang web phát âm thanh ngay. Chạm vào màn hình một lần để chuông reo khi kết thúc và nút phát/tạm dừng trên màn hình khóa hoạt động. Muốn bật Không làm phiền cùng lúc: trong phím tắt, thêm “Đặt chế độ tập trung” trước “Mở URL”.</p>
-</section>
-
-<section>
-  <h2>Ba cách dùng, chọn một là được</h2>
-  <ul>
-    <li><b>App điện thoại</b>: thêm vào màn hình chính, khuyên dùng nhất. Mở Pomodoro hay ghi lại điều chợt nghĩ bất cứ lúc nào; khóa màn hình vẫn reo.</li>
-    <li><b>App máy tính</b>: cài thành cửa sổ riêng, đặt bên cạnh khi làm việc.</li>
-    <li><b>Trang web</b>: mở địa chỉ là dùng được, hợp để dùng thử.</li>
-  </ul>
 </section>
 
 <section>
@@ -194,14 +162,9 @@ code{overflow-wrap:anywhere;font-size:.9em}
   <p class="muted" style="margin:8px 0 0">Hai bản không liên thông dữ liệu; tải tệp sao lưu rồi khôi phục ở bản kia là chuyển được. <a href="https://claude.ai/artifact/CtM7ggrWV9W7UAzbftZpbe" target="_blank" rel="noopener">Mở bản claude.ai</a></p>
 </section>
 
-<p style="text-align:center"><a class="cta" href="./">Bắt đầu dùng Inkday</a></p>
-<footer>Inkday・<span class="muted"><!--AUTO-VER-->Phiên bản 2026.12.31.6<!--/AUTO-VER--></span>・<a href="privacy.html">Chính sách quyền riêng tư</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Liên hệ tác giả</a></footer>
+<p style="text-align:center;margin-top:56px"><a class="cta" href="./">Bắt đầu dùng Inkday →</a></p>
+<footer>Inkday・<span class="muted"><!--AUTO-VER-->Phiên bản 2027.1.1.1<!--/AUTO-VER--></span>・<a href="privacy.html">Chính sách quyền riêng tư</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Liên hệ tác giả</a></footer>
 </div>
-<script>
-(function(){var ua=navigator.userAgent,def=/Android/i.test(ua)?'and':/iPhone|iPad|iPod/.test(ua)?'ios':(/Mobi/.test(ua)?'ios':'pc');
-function show(p){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p?'true':'false')});document.querySelectorAll('.pane').forEach(function(x){x.hidden=x.id!==p})}
-document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p)})});show(def);})();
-</script>
 
 
 </body></html>

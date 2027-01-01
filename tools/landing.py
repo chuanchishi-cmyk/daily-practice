@@ -6,75 +6,114 @@ BASE = 'https://chuanchishi-cmyk.github.io/daily-practice/'
 GC = '''<script>if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>'''
 
 CSS = '''
-:root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#7d746b;--line:#e6e0d6;--accent:#b8643f;--sage:#4f7a64}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
+/* 新宋式：宣紙底、墨色字、赭石與天青兩種點色；標題用宋體（Noto Serif TC），內文用黑體好讀；
+   不用框與色塊，靠留白與細線分段。手機版留白更多，一欄由上往下讀。 */
+:root{--bg:#f5f1ea;--surface:#fbf8f2;--sunk:#efe9df;--ink:#2f2a25;--muted:#776d63;--line:#e2dacd;--accent:#a65b3a;--accent2:#8f4c2f;--sage:#4f7568;
+--serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Noto Serif CJK TC","PMingLiU",serif;
+--sans:-apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei","Segoe UI",sans-serif}
+:lang(en),:lang(vi){--serif:"Noto Serif","Iowan Old Style","Palatino Linotype",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--surface:#221f1b;--sunk:#26221e;--ink:#ece4d8;--muted:#a3978a;--line:#39332c;--accent:#cf8a62;--accent2:#e09d76;--sage:#8fb3a3}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei","Segoe UI",sans-serif}
-a{color:var(--sage)}
-.wrap{max-width:980px;margin:0 auto;padding:20px 18px 56px}
-nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
-nav.top .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700}
-nav.top .brand img{width:30px;height:30px;border-radius:8px}
-nav.top .links{display:flex;gap:14px;flex-wrap:wrap}
-nav.top .links a{color:var(--muted);text-decoration:none}
-nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:36px 0 12px}
-.hero h1{font-family:"Noto Serif TC","Songti TC","Noto Serif",Georgia,serif;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px}
-.hero .lead{font-size:17px;margin:0 0 20px}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
-.note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
-section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
-h2{font-size:21px;margin:0 0 12px}
-h3{font-size:16px;margin:0 0 4px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
-.grid p{margin:0;color:var(--muted);font-size:15px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
-ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
-details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0;color:var(--muted)}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.more a{display:block;background:var(--sunk);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
-.more a span{display:block;color:var(--muted);font-size:14px}
-section.art{background:transparent;border:0;padding:8px 0 0}
-section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;letter-spacing:.12em}
-.art .intro{color:var(--muted);margin:0 0 18px;max-width:40em}
-.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
-.season h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;font-weight:600;margin:0;letter-spacing:.1em;color:var(--ink)}
-.season .sub{color:var(--muted);font-size:13px;margin:0 0 6px;letter-spacing:.06em}
-.season figure{margin:0 0 6px;text-align:center}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.9 var(--sans);letter-spacing:.01em}
+a{color:var(--sage);text-underline-offset:3px;text-decoration-thickness:1px}
+.wrap{max-width:960px;margin:0 auto;padding:22px 28px 80px}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+nav.top .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;letter-spacing:.06em}
+nav.top .brand img{width:28px;height:28px;border-radius:7px}
+nav.top .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav.top .links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:1px solid transparent}
+nav.top .links a:hover{color:var(--ink)}
+nav.top .links a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 16px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.38;letter-spacing:.06em;margin:0 0 24px}
+.hero .lead{font-size:17.5px;line-height:1.95;margin:0 0 32px;max-width:30em}
+:lang(en) .hero h1,:lang(vi) .hero h1{letter-spacing:0;line-height:1.2}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px;transition:background .2s}
+.cta:hover{background:var(--accent2)}
+:lang(en) .cta,:lang(vi) .cta{letter-spacing:.01em}
+.note{color:var(--muted);font-size:14px;line-height:1.85;margin:16px 0 0;max-width:32em}
+.muted{color:var(--muted)}
+.shot{justify-self:center;width:min(100%,320px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 50px -28px rgba(70,48,28,.35);background:var(--surface)}
+section{padding:72px 0 0;margin:0}
+h2{position:relative;font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.45;letter-spacing:.08em;margin:0 0 26px;padding-top:20px}
+h2::before{content:"";position:absolute;top:0;left:0;width:28px;height:2px;background:var(--accent)}
+:lang(en) h2,:lang(vi) h2{letter-spacing:.005em}
+h3{font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.5;letter-spacing:.04em;margin:0 0 6px}
+:lang(en) h3,:lang(vi) h3{letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.grid div{border-top:1px solid var(--line);padding:20px 0 26px}
+.grid p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:56px;align-items:center}
+.duo img{width:100%;max-width:300px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:20px;border:1px solid var(--line)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:4px}
+ol.steps li::before{content:counter(s,cjk-decimal);position:absolute;left:0;top:11px;width:28px;text-align:center;font-family:var(--serif);font-size:18px;color:var(--accent)}
+ol.steps li:first-child::before{top:3px}
+:lang(en) ol.steps li::before,:lang(vi) ol.steps li::before{content:counter(s)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font-family:var(--serif);font-weight:600;font-size:16.5px;letter-spacing:.03em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--muted);font:300 20px/1.2 var(--sans)}
+details[open] summary::after{content:"−"}
+details p{margin:12px 0 0;color:var(--muted);line-height:1.9}
+.src p{max-width:44em}
+/* 下一站：每頁最後只推薦一個地方，頁頁相連 */
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:10px;padding:28px 32px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
+.next:hover{border-color:var(--accent)}
+.next small{display:block;color:var(--accent);font-size:13px;letter-spacing:.24em;margin-bottom:4px}
+.next b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em}
+.next .nx{display:block}
+.next .nx>span{display:block;color:var(--muted);margin-top:6px;font-size:15.5px}
+.next i{font-style:normal;font-size:22px;color:var(--accent)}
+:lang(en) .next small,:lang(vi) .next small{letter-spacing:.12em;text-transform:uppercase}
+:lang(en) .next b,:lang(vi) .next b{letter-spacing:0}
+.more{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;font-size:14.5px;color:var(--muted)}
+.more a{color:var(--muted)}
+section.art{padding-top:64px}
+.art .intro{color:var(--muted);margin:0 0 24px;max-width:40em}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+.season h3{font-size:30px;margin:0;letter-spacing:.12em}
+.season .sub{color:var(--muted);font-size:13px;margin:0 0 8px;letter-spacing:.06em}
+.season figure{margin:0 0 8px;text-align:center}
 .season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
-.season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
-.art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
-:lang(en) section.art h2,:lang(vi) section.art h2,:lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
+.season figcaption{font-family:var(--serif);font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
+.art .credit{color:var(--muted);font-size:12.5px;margin:14px 0 0}
+:lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
 @media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
-@media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
-@media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
-/* 手機排版：導覽列一列可左右滑、功能兩欄、截圖縮小、間距收緊，往下捲後底部出現開始按鈕 */
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+/* 手機：一欄、留白加大、導覽列一列可左右滑；往下捲後底部出現開始按鈕 */
 .mcta{display:none}
 @media (max-width:760px){
-.wrap{padding:12px 14px 88px}
-nav.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
-nav.top .links{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+body{font-size:16.5px}
+.wrap{padding:16px 22px 104px}
+nav.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:12px;padding-bottom:0;border-bottom:0}
+nav.top .links{flex-wrap:nowrap;overflow-x:auto;gap:24px;margin:0 -22px;padding:4px 22px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
 nav.top .links::-webkit-scrollbar{display:none}
-nav.top .links a{flex:none;padding:6px 12px;border-radius:999px;background:var(--sunk);font-size:13.5px;white-space:nowrap}
-nav.top .links a[aria-current]{background:var(--ink);color:var(--bg)}
-.hero{padding-top:14px;gap:16px}.hero h1{font-size:30px;margin-bottom:10px}.hero .lead{font-size:16px;margin-bottom:16px}
-.shot{width:min(64%,250px);border-radius:18px}
-section{padding:16px 14px;border-radius:16px;margin-top:14px}
-h2{font-size:19px;margin-bottom:10px}
-.grid{grid-template-columns:1fr 1fr;gap:8px}.grid div{padding:11px 12px;border-radius:12px}.grid h3{font-size:14.5px;line-height:1.35;margin-bottom:4px}.grid p{font-size:13px;line-height:1.55}
-.duo{gap:14px}.duo img{max-width:220px}
-.more{grid-template-columns:1fr}
-.mcta{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(80,55,30,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+nav.top .links a{flex:none;white-space:nowrap;padding:4px 0}
+.hero{grid-template-columns:1fr;gap:44px;padding:48px 0 8px}
+.hero h1{font-size:31px;line-height:1.45;margin-bottom:20px}
+:lang(en) .hero h1,:lang(vi) .hero h1{font-size:32px;line-height:1.22}
+.hero .lead{font-size:16.5px;margin-bottom:28px}
+.shot{width:min(68%,260px);border-radius:22px}
+section{padding-top:60px}
+section.art{padding-top:56px}
+h2{font-size:22px;margin-bottom:20px;padding-top:18px}
+.grid{grid-template-columns:1fr;gap:0}.grid div{padding:18px 0 20px}
+.duo{grid-template-columns:1fr;gap:36px}.duo img{max-width:230px}
+.seasons{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.season h3{font-size:24px}
+.next{padding:24px 22px;gap:14px}
+.next b{font-size:20px}
+footer{margin-top:72px}
+.mcta{display:flex;position:fixed;left:22px;right:22px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:8px;background:var(--accent);color:#fffaf4;font-weight:600;letter-spacing:.08em;text-decoration:none;box-shadow:0 14px 30px -12px rgba(70,48,28,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
 .mcta.on{opacity:1;transform:none;pointer-events:auto}
 }
-@media (max-width:360px){.grid{grid-template-columns:1fr}}
 '''
+# 宋體標題字型（與 App 相同，Google Fonts 依用到的字分段下載）
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&family=Noto+Serif:wght@500;600&display=swap">'
 
 ZH_NAV = [('pomodoro.html', '番茄鐘'), ('study-planner.html', '讀書計畫'), ('habit-tracker.html', '習慣追蹤'), ('meditation-timer.html', '靜心計時'), ('best-state.html', '最佳狀態'), ('seasons.html', '四季節氣'), ('guide.html', '使用說明')]
 EN_NAV = [('en.html', 'Overview'), ('best-state-en.html', 'Best state'), ('seasons-en.html', 'Seasons'), ('./', 'Open the app')]
@@ -245,9 +284,31 @@ PAGES = [
   more=[]),
 ]
 
-L10N = {'zh-Hant': dict(contact='聯絡作者', feat='能做什麼', faq='常見問題', more='其他功能', foot='免費・免註冊・資料只存在你的瀏覽器', privacy='隱私權政策', other='English・Tiếng Việt', otherh='en.html'),
-        'en': dict(contact='Contact the author', feat='What you can do', faq='FAQ', more='More', foot='Free · no sign-up · your data stays in your browser', privacy='Privacy (Chinese)', other='中文・Tiếng Việt', otherh='pomodoro.html'),
-        'vi': dict(contact='Liên hệ tác giả', feat='Bạn có thể làm gì', faq='Câu hỏi thường gặp', more='Thêm', foot='Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt', privacy='Chính sách riêng tư (tiếng Trung)', other='中文・English', otherh='pomodoro.html')}
+# 頁頁相連：每頁最後推薦「下一站」，依閱讀順序串起來（專注 → 計畫 → 習慣 → 靜心 → 認識自己 → 四季 → 開始使用）
+SHORT = {'pomodoro.html': '番茄鐘', 'study-planner.html': '讀書計畫', 'habit-tracker.html': '每天三件事', 'meditation-timer.html': '靜心計時',
+         'best-state.html': '我的最佳狀態', 'seasons.html': '四季與節氣', 'guide.html': '開始使用',
+         'en.html': 'Overview', 'best-state-en.html': 'My best state', 'seasons-en.html': 'Seasons', 'guide-en.html': 'Get started',
+         'vi.html': 'Giới thiệu', 'best-state-vi.html': 'Trạng thái tốt nhất', 'seasons-vi.html': 'Bốn mùa', 'guide-vi.html': 'Bắt đầu'}
+NEXT = {
+ 'pomodoro.html': ('study-planner.html', '讀書計畫與考試倒數', '專注有了節奏，再給它一個方向：把考試或大目標，排進每一天。'),
+ 'study-planner.html': ('habit-tracker.html', '每天三件事', '計畫排好了，讓每天的一小步，慢慢長成習慣。'),
+ 'habit-tracker.html': ('meditation-timer.html', '靜心計時', '忙了一天，留三分鐘給自己，讓頭腦真的休息。'),
+ 'meditation-timer.html': ('best-state.html', '我的最佳狀態', '心靜下來，更聽得見自己：什麼時候精神最好？什麼最能推動你？'),
+ 'best-state.html': ('seasons.html', '四季與節氣', '認識了自己的節奏，也看看窗外季節的節奏。'),
+ 'seasons.html': ('guide.html', '開始使用', '三個步驟就能上手：放到手機主畫面，寫下今天的三件事。'),
+ 'en.html': ('best-state-en.html', 'My best state', 'Once your focus has a rhythm, get to know your own: when your mind is clearest, and what moves you.'),
+ 'best-state-en.html': ('seasons-en.html', 'Seasons and solar terms', 'You know your own rhythm now — notice the rhythm of the seasons, too.'),
+ 'seasons-en.html': ('guide-en.html', 'Get started', 'Three simple steps: add Inkday to your home screen and write down today’s three things.'),
+ 'vi.html': ('best-state-vi.html', 'Trạng thái tốt nhất của tôi', 'Khi sự tập trung đã có nhịp, hãy hiểu nhịp của chính mình: lúc nào đầu óc minh mẫn nhất, điều gì thúc đẩy bạn.'),
+ 'best-state-vi.html': ('seasons-vi.html', 'Bốn mùa và tiết khí', 'Đã hiểu nhịp của mình, hãy nhìn cả nhịp của bốn mùa ngoài kia.'),
+ 'seasons-vi.html': ('guide-vi.html', 'Bắt đầu', 'Ba bước đơn giản: thêm Inkday vào màn hình chính và viết ba việc của hôm nay.'),
+}
+ORDER = {'zh-Hant': ['pomodoro.html', 'study-planner.html', 'habit-tracker.html', 'meditation-timer.html', 'best-state.html', 'seasons.html', 'guide.html'],
+         'en': ['en.html', 'best-state-en.html', 'seasons-en.html', 'guide-en.html'], 'vi': ['vi.html', 'best-state-vi.html', 'seasons-vi.html', 'guide-vi.html']}
+
+L10N = {'zh-Hant': dict(contact='聯絡作者', feat='能做什麼', faq='常見問題', more='也可以看看', next='下一站', foot='免費・免註冊・資料只存在你的瀏覽器', privacy='隱私權政策', other='English・Tiếng Việt', otherh='en.html'),
+        'en': dict(contact='Contact the author', feat='What you can do', faq='FAQ', more='See also', next='Next', foot='Free · no sign-up · your data stays in your browser', privacy='Privacy (Chinese)', other='中文・Tiếng Việt', otherh='pomodoro.html'),
+        'vi': dict(contact='Liên hệ tác giả', feat='Bạn có thể làm gì', faq='Câu hỏi thường gặp', more='Xem thêm', next='Tiếp theo', foot='Miễn phí · không cần đăng ký · dữ liệu chỉ ở trong trình duyệt', privacy='Chính sách riêng tư (tiếng Trung)', other='中文・English', otherh='pomodoro.html')}
 TITLES = {p['file']: (p['title'].split('｜')[0], p['desc'][:42] + '…') for p in PAGES}
 ALT = '<link rel="alternate" hreflang="zh-Hant" href="' + BASE + '">\n<link rel="alternate" hreflang="en" href="' + BASE + 'en.html">\n<link rel="alternate" hreflang="vi" href="' + BASE + 'vi.html">\n<link rel="alternate" hreflang="x-default" href="' + BASE + '">'
 
@@ -263,7 +324,9 @@ def page(p, ver):
     feats = ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in p['feats'])
     dt, steps, (di, da) = p['duo']
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])
-    more = ''.join(f'<a href="{f}">{e(TITLES[f][0])}<span>{e(TITLES[f][1])}</span></a>' for f in p['more'])
+    nx = NEXT.get(p['file'])
+    nxt = f'<a class="next" href="{nx[0]}"><span class="nx"><small>{t["next"]}</small><b>{e(nx[1])}</b><span>{e(nx[2])}</span></span><i aria-hidden="true">→</i></a>' if nx else ''
+    more = ''.join(f'<a href="{f}">{e(SHORT[f])}</a>' for f in ORDER[p['lang']] if f not in (p['file'], nx and nx[0]))
     cta_h, cta_t = p['cta']; shot, shot_alt = p['shot']
     return f'''<!doctype html>
 <html lang="{p['lang']}">
@@ -287,6 +350,7 @@ def page(p, ver):
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>
+{FONTS}
 <style>{CSS}</style>
 {GC}
 </head>
@@ -300,7 +364,7 @@ def page(p, ver):
 {p.get('art_html', '')}<section><h2>{t['feat']}</h2><div class="grid">{feats}</div></section>
 <section class="duo"><div><h2>{e(dt)}</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in steps)}</ol><p style="margin:16px 0 0"><a class="cta" href="{cta_h}">{e(cta_t)} →</a></p></div><img src="{di}" alt="{e(da)}" loading="lazy" width="390" height="700"></section>
 {p.get('after_html', '')}<section><h2>{t['faq']}</h2>{faq}</section>
-{f'<section><h2>{t["more"]}</h2><div class="more">{more}</div></section>' if more else ''}
+<section class="go">{nxt}<p class="more"><span>{t['more']}</span>{more}</p></section>
 <a class="mcta" href="{cta_h}" aria-hidden="true" tabindex="-1">{e(cta_t)} →</a>
 <script>(function(){{var b=document.querySelector('.mcta'),h=document.querySelector('.hero .cta'),n=document.querySelector('nav.top .links [aria-current]');if(n&&n.scrollIntoView&&innerWidth<=760){{var l=n.parentNode;l.scrollLeft=n.offsetLeft-l.clientWidth/2+n.clientWidth/2}}if(!b||!h||!('IntersectionObserver' in window))return;var vis=new Set(),past=false;function upd(){{var on=past&&!vis.size;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1}}
 new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.target===h)past=!e.isIntersecting&&e.boundingClientRect.top<0;if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)}});upd()}}).observe(h);
@@ -360,15 +424,22 @@ def iphone_page(ver):
     rows = ''.join(f'<div class="lk"><div><b>{e(n)}</b><span>{e(d)}</span><code>{BASE}#go={g}</code></div><button class="cp" data-u="{BASE}#go={g}">複製</button></div>' for g, n, d in links)
     steps = ''.join(f'<li class="st"><div class="stx"><span class="no">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>{svg}</li>' for i, (t, d, svg) in enumerate(_steps(), 1))
     extra_css = '''
-.lk{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunk);border-radius:14px;padding:12px 14px;margin-top:10px}
-.lk span{display:block;color:var(--muted);font-size:14px}.lk code{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
-.cp{flex:none;font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
-ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;background:var(--sunk);border-radius:16px;padding:16px}
-.stx h3{font-size:18px;margin:6px 0 4px}.stx p{margin:0}
-.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
+.lk{display:flex;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:16px 0}
+.lk:last-child{border-bottom:1px solid var(--line)}
+.lk b{font-family:var(--serif);font-weight:600}
+.lk span{display:block;color:var(--muted);font-size:14.5px}.lk code{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.cp{flex:none;font:inherit;font-weight:600;letter-spacing:.06em;background:var(--accent);color:#fffaf4;border:0;border-radius:6px;padding:10px 20px;min-height:44px;cursor:pointer}
+ol.sts{list-style:none;margin:0;padding:0;display:grid}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:32px;align-items:center;border-top:1px solid var(--line);padding:28px 0}
+.st:first-child{border-top:0;padding-top:4px}
+.stx h3{font-size:19px;margin:10px 0 6px}.stx p{margin:0;color:var(--muted)}
+.no{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--serif);font-weight:600}
 .ph{width:170px;height:auto;display:block}
-@media (max-width:560px){.st{grid-template-columns:1fr}.ph{width:min(62%,200px);justify-self:center}}
+.intro-note{margin:28px 0 0;padding:16px 20px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted);font-size:15px;line-height:1.9}
+.intro-note b{color:var(--ink);font-family:var(--serif)}
+ul.places{margin:0;padding:0;list-style:none}ul.places li{border-top:1px solid var(--line);padding:14px 0}ul.places li:first-child{border-top:0;padding-top:0}
+ul.places b{font-family:var(--serif)}
+@media (max-width:560px){.st{grid-template-columns:1fr;gap:20px}.ph{width:min(62%,200px);justify-self:center}}
 '''
     js = '''<script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='已複製';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('長按選取並複製：',u)})}else{prompt('長按選取並複製：',u)}});</script>'''
     ld = {"@context": "https://schema.org", "@type": "HowTo", "name": "用 iPhone 捷徑一鍵開始 Inkday 日課的番茄鐘", "inLanguage": "zh-Hant", "url": BASE + 'iphone.html',
@@ -387,18 +458,19 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>
+{FONTS}
 <style>{CSS}{extra_css}</style>
 {GC}
 </head>
 <body>
 <div class="wrap">
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links">{nav}</span></nav>
-<div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">iPhone 一鍵開始：<br>做一個主畫面按鈕</h1>
-<p class="lead" style="font-size:17px;margin:0">用 iPhone 內建的「捷徑」App，做一個像 App 一樣的按鈕。之後不用打開日課找按鈕，一按就開始計時。大約 2 分鐘。</p></div>
-<p class="note" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><b>開始之前</b>：捷徑一定是用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，那是另一份資料，捷徑打開時會看不到你的紀錄。先在主畫面的日課和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號，兩邊的紀錄就會一樣。</p>
-<section><h2>先複製要用的網址</h2><p style="margin:0" class="note">一個按鈕對應一個網址。第一次建議先做「開始番茄鐘」。</p>{rows}</section>
+<div class="hero" style="display:block;padding-bottom:0"><h1>iPhone 一鍵開始：<br>做一個主畫面按鈕</h1>
+<p class="lead" style="margin:0">用 iPhone 內建的「捷徑」App，做一個像 App 一樣的按鈕。之後不用打開日課找按鈕，一按就開始計時。大約 2 分鐘。</p></div>
+<p class="intro-note"><b>開始之前</b>：捷徑一定是用 Safari 打開日課。如果你平常是從主畫面的日課圖示使用，那是另一份資料，捷徑打開時會看不到你的紀錄。先在主畫面的日課和 Safari 打開的日課，都到「設定 → 資料保護與同步」連上同一個 Google 帳號，兩邊的紀錄就會一樣。</p>
+<section><h2>先複製要用的網址</h2><p style="margin:0 0 12px" class="muted">一個按鈕對應一個網址。第一次建議先做「開始番茄鐘」。</p>{rows}</section>
 <section><h2>六個步驟</h2><ol class="sts">{steps}</ol></section>
-<section><h2>也可以放在這些地方</h2><ul style="margin:0;padding-left:20px">
+<section><h2>也可以放在這些地方</h2><ul class="places">
 <li><b>主畫面小工具</b>：在主畫面空白處長按 → 左上角「編輯」→「加入小工具」→ 搜尋「捷徑」→ 選大小 →「加入小工具」。一個小工具可以放好幾個捷徑。</li>
 <li><b>Siri</b>：直接說「嘿 Siri，開始專注」（就是你取的捷徑名稱）。</li>
 <li><b>控制中心</b>（iOS 18 以上）：從右上角往下滑 → 左上角「＋」→「加入控制項目」→ 搜尋「捷徑」→ 選你的捷徑。</li>
@@ -411,7 +483,8 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>想同時開勿擾模式？</summary><p>在第 3 步多加一個動作「設定專注模式」，選「勿擾」→「開啟」，把它拖到「打開 URL」上面。</p></details>
 <details><summary>可以改成 20 分鐘番茄鐘嗎？</summary><p>番茄鐘的長度用日課設定裡的數字；在日課「設定 → 番茄鐘」改成 20 分鐘，捷徑就會用 20 分鐘開始。</p></details>
 </section>
-<p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
+<section class="go"><a class="next" href="guide.html"><span class="nx"><small>下一站</small><b>使用說明</b><span>資料存在哪裡、手機和電腦怎麼同步，都整理在這裡。</span></span><i aria-hidden="true">→</i></a>
+<p style="text-align:center;margin:40px 0 0"><a class="cta" href="./">打開日課 →</a></p></section>
 <footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>{e(ver)}</span></footer>
 </div>
 {js}
@@ -467,13 +540,14 @@ def install_page(ver):
     ios, android, pcs = _install_steps()
     def ol(S): return '<ol class="sts">' + ''.join(f'<li class="st"><div class="stx"><span class="no">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>{svg}</li>' for i, (t, d, svg) in enumerate(S, 1)) + '</ol>'
     extra = '''
-ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;background:var(--sunk);border-radius:16px;padding:16px}
-.stx h3{font-size:18px;margin:6px 0 4px}.stx p{margin:0}
-.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
+ol.sts{list-style:none;margin:0;padding:0;display:grid}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:32px;align-items:center;border-top:1px solid var(--line);padding:28px 0}
+.st:first-child{border-top:0;padding-top:4px}
+.stx h3{font-size:19px;margin:10px 0 6px}.stx p{margin:0;color:var(--muted)}
+.no{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--serif);font-weight:600}
 .ph{width:170px;height:auto;display:block}.ph.pc{width:260px}#pc .st{grid-template-columns:minmax(0,1fr) 260px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.tabs a{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.tabs a{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:9px 18px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pane{display:none}.pane.on{display:block}
 @media (max-width:620px){.st,#pc .st{grid-template-columns:1fr}.ph{width:min(62%,200px);justify-self:center}.ph.pc{width:100%}}
@@ -497,15 +571,16 @@ var h=location.hash.slice(1);show(['ios','android','pc'].indexOf(h)>=0?h:def);ad
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')}</script>
+{FONTS}
 <style>{CSS}{extra}</style>
 {GC}
 </head>
 <body>
 <div class="wrap">
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday 日課</a><span class="links">{nav}</span></nav>
-<div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">把日課加到主畫面，<br>變成一個 App</h1>
-<p style="font-size:17px;margin:0">不用到 App Store 下載，三十秒就好。加到主畫面之後：沒有網路也能用、螢幕鎖定照樣響鈴，資料也比較不會被瀏覽器清掉。</p></div>
-<section>
+<div class="hero" style="display:block;padding-bottom:0"><h1>把日課加到主畫面，<br>變成一個 App</h1>
+<p class="lead" style="margin:0">不用到 App Store 下載，三十秒就好。加到主畫面之後：沒有網路也能用、螢幕鎖定照樣響鈴，資料也比較不會被瀏覽器清掉。</p></div>
+<section style="padding-top:48px">
 <div class="tabs" role="tablist"><a href="#ios">iPhone／iPad</a><a href="#android">Android</a><a href="#pc">電腦</a></div>
 <div class="pane" id="ios">{ol(ios)}</div>
 <div class="pane" id="android">{ol(android)}</div>
@@ -517,7 +592,8 @@ var h=location.hash.slice(1);show(['ios','android','pc'].indexOf(h)>=0?h:def);ad
 <details><summary>從 LINE 或 Instagram 打開，找不到「加入主畫面」？</summary><p>App 裡的瀏覽器不能加到主畫面。先點「⋯」選「用 Safari 開啟」（Android 選「用預設瀏覽器開啟」），再照上面的步驟。</p></details>
 <details><summary>要怎麼刪除？</summary><p>和一般 App 一樣，長按主畫面上的日課圖示，選「移除 App」或「解除安裝」。刪除前記得先下載備份檔。</p></details>
 </section>
-<p style="text-align:center;margin-top:22px"><a class="cta" href="./">打開日課 →</a></p>
+<section class="go"><a class="next" href="iphone.html"><span class="nx"><small>下一站</small><b>iPhone 一鍵開始</b><span>再做一個主畫面按鈕，一按就開始專注。</span></span><i aria-hidden="true">→</i></a>
+<p style="text-align:center;margin:40px 0 0"><a class="cta" href="./">打開日課 →</a></p></section>
 <footer>Inkday 日課・<a href="guide.html">使用說明</a>・<a href="iphone.html">iPhone 一鍵開始</a>・<a href="privacy.html">隱私權政策</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">聯絡作者</a>・<span>{e(ver)}</span></footer>
 </div>
 {js}

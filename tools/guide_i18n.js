@@ -49,7 +49,7 @@ if (!T) { console.error('usage: node tools/guide_i18n.js en|vi'); process.exit(2
     });
     // 功能介紹：中文介紹頁換成同語言的介紹頁，並附上其他語言的使用說明
     const tp = d.querySelector('#topics');
-    if (tp) tp.innerHTML = `\n  <h2>${T.topics}</h2>\n  <ul>\n    <li><a href="${L}.html">${T.landing}</a></li>\n    <li><a href="best-state-${L}.html">${T.best}</a></li>\n    <li><a href="seasons-${L}.html">${T.seasons}</a></li>\n    <li data-nt>${T.other}</li>\n  </ul>\n`;
+    if (tp) tp.innerHTML = `\n  <h2>${T.topics}</h2>\n  <ul class="topics">\n    <li><a href="${L}.html"><span>${T.landing}</span></a></li>\n    <li><a href="best-state-${L}.html"><span>${T.best}</span></a></li>\n    <li><a href="seasons-${L}.html"><span>${T.seasons}</span></a></li>\n  </ul>\n  <p class="muted" style="margin:16px 0 0" data-nt>${T.other}</p>\n`;
     // 翻譯引擎逐段翻，粗體、連結前後的空格會黏在一起：補上
     const W = /[A-Za-z0-9À-ỹ)”’]/, Wst = /[A-Za-z0-9À-ỹ(“‘]/;
     d.querySelectorAll('body b, body strong, body a, body em, body span').forEach(e => {

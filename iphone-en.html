@@ -15,97 +15,142 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Start an Inkday pomodoro with one tap using iPhone Shortcuts", "inLanguage": "en", "url": "https://chuanchishi-cmyk.github.io/daily-practice/iphone-en.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Open the Shortcuts app", "text": "Find the blue-purple Shortcuts icon (two overlapping squares) on your home screen or in the App Library. If it isn’t there, search “Shortcuts” in the App Store — it’s free and made by Apple."}, {"@type": "HowToStep", "position": 2, "name": "Tap “+” at the top right", "text": "In the Shortcuts tab (first at the bottom), tap “+” at the top right to create a shortcut."}, {"@type": "HowToStep", "position": 3, "name": "Add the “Open URLs” action", "text": "Tap “Add Action”, type “URL” in the search box at the top, and tap “Open URLs” in the results."}, {"@type": "HowToStep", "position": 4, "name": "Paste the link", "text": "First tap “Copy” below (or in Inkday) to copy the link, then tap the blue “URL” and choose “Paste”."}, {"@type": "HowToStep", "position": 5, "name": "Name it and tap “Done”", "text": "Tap the name at the top, choose “Rename” and type something like “Start focus”. Then tap “Done” at the top right — your shortcut is ready."}, {"@type": "HowToStep", "position": 6, "name": "Put it on your home screen", "text": "In “All Shortcuts”, long-press your new shortcut, tap “Share”, then “Add to Home Screen”, and finally “Add” at the top right. A button appears on your home screen — one tap starts the timer."}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&family=Noto+Serif:wght@500;600&display=swap">
 <style>
-:root{--bg:#f6f3ee;--surface:#fffdfa;--sunk:#f0ece5;--ink:#3b3631;--muted:#7d746b;--line:#e6e0d6;--accent:#b8643f;--sage:#4f7a64}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--surface:#26231f;--sunk:#211e1b;--ink:#eee7dc;--muted:#a89d90;--line:#3a352f;--accent:#d98a62;--sage:#86b09a}}
+/* 新宋式：宣紙底、墨色字、赭石與天青兩種點色；標題用宋體（Noto Serif TC），內文用黑體好讀；
+   不用框與色塊，靠留白與細線分段。手機版留白更多，一欄由上往下讀。 */
+:root{--bg:#f5f1ea;--surface:#fbf8f2;--sunk:#efe9df;--ink:#2f2a25;--muted:#776d63;--line:#e2dacd;--accent:#a65b3a;--accent2:#8f4c2f;--sage:#4f7568;
+--serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Noto Serif CJK TC","PMingLiU",serif;
+--sans:-apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei","Segoe UI",sans-serif}
+:lang(en),:lang(vi){--serif:"Noto Serif","Iowan Old Style","Palatino Linotype",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--surface:#221f1b;--sunk:#26221e;--ink:#ece4d8;--muted:#a3978a;--line:#39332c;--accent:#cf8a62;--accent2:#e09d76;--sage:#8fb3a3}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC",system-ui,"Microsoft JhengHei","Segoe UI",sans-serif}
-a{color:var(--sage)}
-.wrap{max-width:980px;margin:0 auto;padding:20px 18px 56px}
-nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
-nav.top .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700}
-nav.top .brand img{width:30px;height:30px;border-radius:8px}
-nav.top .links{display:flex;gap:14px;flex-wrap:wrap}
-nav.top .links a{color:var(--muted);text-decoration:none}
-nav.top .links a[aria-current]{color:var(--ink);font-weight:600}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:36px 0 12px}
-.hero h1{font-family:"Noto Serif TC","Songti TC","Noto Serif",Georgia,serif;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px}
-.hero .lead{font-size:17px;margin:0 0 20px}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:999px;min-height:46px}
-.note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.shot{justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,55,30,.14);background:var(--surface)}
-section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px}
-h2{font-size:21px;margin:0 0 12px}
-h3{font-size:16px;margin:0 0 4px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.grid div{background:var(--sunk);border-radius:14px;padding:14px 16px}
-.grid p{margin:0;color:var(--muted);font-size:15px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
-.duo img{width:100%;max-width:340px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
-ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
-details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0;color:var(--muted)}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.more a{display:block;background:var(--sunk);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
-.more a span{display:block;color:var(--muted);font-size:14px}
-section.art{background:transparent;border:0;padding:8px 0 0}
-section.art h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;letter-spacing:.12em}
-.art .intro{color:var(--muted);margin:0 0 18px;max-width:40em}
-.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
-.season h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;font-weight:600;margin:0;letter-spacing:.1em;color:var(--ink)}
-.season .sub{color:var(--muted);font-size:13px;margin:0 0 6px;letter-spacing:.06em}
-.season figure{margin:0 0 6px;text-align:center}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.9 var(--sans);letter-spacing:.01em}
+a{color:var(--sage);text-underline-offset:3px;text-decoration-thickness:1px}
+.wrap{max-width:960px;margin:0 auto;padding:22px 28px 80px}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+nav.top .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;letter-spacing:.06em}
+nav.top .brand img{width:28px;height:28px;border-radius:7px}
+nav.top .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav.top .links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:1px solid transparent}
+nav.top .links a:hover{color:var(--ink)}
+nav.top .links a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 16px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.38;letter-spacing:.06em;margin:0 0 24px}
+.hero .lead{font-size:17.5px;line-height:1.95;margin:0 0 32px;max-width:30em}
+:lang(en) .hero h1,:lang(vi) .hero h1{letter-spacing:0;line-height:1.2}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fffaf4;text-decoration:none;font-weight:600;letter-spacing:.08em;padding:12px 30px;border-radius:6px;min-height:48px;transition:background .2s}
+.cta:hover{background:var(--accent2)}
+:lang(en) .cta,:lang(vi) .cta{letter-spacing:.01em}
+.note{color:var(--muted);font-size:14px;line-height:1.85;margin:16px 0 0;max-width:32em}
+.muted{color:var(--muted)}
+.shot{justify-self:center;width:min(100%,320px);height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 50px -28px rgba(70,48,28,.35);background:var(--surface)}
+section{padding:72px 0 0;margin:0}
+h2{position:relative;font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.45;letter-spacing:.08em;margin:0 0 26px;padding-top:20px}
+h2::before{content:"";position:absolute;top:0;left:0;width:28px;height:2px;background:var(--accent)}
+:lang(en) h2,:lang(vi) h2{letter-spacing:.005em}
+h3{font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.5;letter-spacing:.04em;margin:0 0 6px}
+:lang(en) h3,:lang(vi) h3{letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.grid div{border-top:1px solid var(--line);padding:20px 0 26px}
+.grid p{margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:56px;align-items:center}
+.duo img{width:100%;max-width:300px;justify-self:center;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:20px;border:1px solid var(--line)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:4px}
+ol.steps li::before{content:counter(s,cjk-decimal);position:absolute;left:0;top:11px;width:28px;text-align:center;font-family:var(--serif);font-size:18px;color:var(--accent)}
+ol.steps li:first-child::before{top:3px}
+:lang(en) ol.steps li::before,:lang(vi) ol.steps li::before{content:counter(s)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font-family:var(--serif);font-weight:600;font-size:16.5px;letter-spacing:.03em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--muted);font:300 20px/1.2 var(--sans)}
+details[open] summary::after{content:"−"}
+details p{margin:12px 0 0;color:var(--muted);line-height:1.9}
+.src p{max-width:44em}
+/* 下一站：每頁最後只推薦一個地方，頁頁相連 */
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid var(--line);border-radius:10px;padding:28px 32px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
+.next:hover{border-color:var(--accent)}
+.next small{display:block;color:var(--accent);font-size:13px;letter-spacing:.24em;margin-bottom:4px}
+.next b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em}
+.next .nx{display:block}
+.next .nx>span{display:block;color:var(--muted);margin-top:6px;font-size:15.5px}
+.next i{font-style:normal;font-size:22px;color:var(--accent)}
+:lang(en) .next small,:lang(vi) .next small{letter-spacing:.12em;text-transform:uppercase}
+:lang(en) .next b,:lang(vi) .next b{letter-spacing:0}
+.more{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;font-size:14.5px;color:var(--muted)}
+.more a{color:var(--muted)}
+section.art{padding-top:64px}
+.art .intro{color:var(--muted);margin:0 0 24px;max-width:40em}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+.season h3{font-size:30px;margin:0;letter-spacing:.12em}
+.season .sub{color:var(--muted);font-size:13px;margin:0 0 8px;letter-spacing:.06em}
+.season figure{margin:0 0 8px;text-align:center}
 .season img{width:100%;max-width:200px;height:auto;mix-blend-mode:darken}
-.season figcaption{font-family:"Noto Serif TC","Songti TC",serif;font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
-.art .credit{color:var(--muted);font-size:12px;margin:10px 0 0}
-:lang(en) section.art h2,:lang(vi) section.art h2,:lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
+.season figcaption{font-family:var(--serif);font-size:14px;color:var(--muted);letter-spacing:.08em;margin-top:-6px}
+.art .credit{color:var(--muted);font-size:12.5px;margin:14px 0 0}
+:lang(en) .season h3,:lang(vi) .season h3,:lang(en) .season figcaption,:lang(vi) .season figcaption,:lang(en) .season .sub,:lang(vi) .season .sub{letter-spacing:.01em}
 @media (prefers-color-scheme:dark){.season img{mix-blend-mode:normal;border-radius:14px;opacity:.92}}
-@media (max-width:760px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.season h3{font-size:24px}}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
-@media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:24px}.shot{width:min(78%,320px)}.grid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.duo img{max-width:300px;justify-self:center}}
-/* 手機排版：導覽列一列可左右滑、功能兩欄、截圖縮小、間距收緊，往下捲後底部出現開始按鈕 */
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:2.1;margin-top:88px;padding-top:26px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+/* 手機：一欄、留白加大、導覽列一列可左右滑；往下捲後底部出現開始按鈕 */
 .mcta{display:none}
 @media (max-width:760px){
-.wrap{padding:12px 14px 88px}
-nav.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
-nav.top .links{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+body{font-size:16.5px}
+.wrap{padding:16px 22px 104px}
+nav.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:12px;padding-bottom:0;border-bottom:0}
+nav.top .links{flex-wrap:nowrap;overflow-x:auto;gap:24px;margin:0 -22px;padding:4px 22px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
 nav.top .links::-webkit-scrollbar{display:none}
-nav.top .links a{flex:none;padding:6px 12px;border-radius:999px;background:var(--sunk);font-size:13.5px;white-space:nowrap}
-nav.top .links a[aria-current]{background:var(--ink);color:var(--bg)}
-.hero{padding-top:14px;gap:16px}.hero h1{font-size:30px;margin-bottom:10px}.hero .lead{font-size:16px;margin-bottom:16px}
-.shot{width:min(64%,250px);border-radius:18px}
-section{padding:16px 14px;border-radius:16px;margin-top:14px}
-h2{font-size:19px;margin-bottom:10px}
-.grid{grid-template-columns:1fr 1fr;gap:8px}.grid div{padding:11px 12px;border-radius:12px}.grid h3{font-size:14.5px;line-height:1.35;margin-bottom:4px}.grid p{font-size:13px;line-height:1.55}
-.duo{gap:14px}.duo img{max-width:220px}
-.more{grid-template-columns:1fr}
-.mcta{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(80,55,30,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+nav.top .links a{flex:none;white-space:nowrap;padding:4px 0}
+.hero{grid-template-columns:1fr;gap:44px;padding:48px 0 8px}
+.hero h1{font-size:31px;line-height:1.45;margin-bottom:20px}
+:lang(en) .hero h1,:lang(vi) .hero h1{font-size:32px;line-height:1.22}
+.hero .lead{font-size:16.5px;margin-bottom:28px}
+.shot{width:min(68%,260px);border-radius:22px}
+section{padding-top:60px}
+section.art{padding-top:56px}
+h2{font-size:22px;margin-bottom:20px;padding-top:18px}
+.grid{grid-template-columns:1fr;gap:0}.grid div{padding:18px 0 20px}
+.duo{grid-template-columns:1fr;gap:36px}.duo img{max-width:230px}
+.seasons{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.season h3{font-size:24px}
+.next{padding:24px 22px;gap:14px}
+.next b{font-size:20px}
+footer{margin-top:72px}
+.mcta{display:flex;position:fixed;left:22px;right:22px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:8px;background:var(--accent);color:#fffaf4;font-weight:600;letter-spacing:.08em;text-decoration:none;box-shadow:0 14px 30px -12px rgba(70,48,28,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
 .mcta.on{opacity:1;transform:none;pointer-events:auto}
 }
-@media (max-width:360px){.grid{grid-template-columns:1fr}}
 
-.lk{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunk);border-radius:14px;padding:12px 14px;margin-top:10px}
-.lk span{display:block;color:var(--muted);font-size:14px}.lk code{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
-.cp{flex:none;font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
-ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;background:var(--sunk);border-radius:16px;padding:16px}
-.stx h3{font-size:18px;margin:6px 0 4px}.stx p{margin:0}
-.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
+.lk{display:flex;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:16px 0}
+.lk:last-child{border-bottom:1px solid var(--line)}
+.lk b{font-family:var(--serif);font-weight:600}
+.lk span{display:block;color:var(--muted);font-size:14.5px}.lk code{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.cp{flex:none;font:inherit;font-weight:600;letter-spacing:.06em;background:var(--accent);color:#fffaf4;border:0;border-radius:6px;padding:10px 20px;min-height:44px;cursor:pointer}
+ol.sts{list-style:none;margin:0;padding:0;display:grid}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:32px;align-items:center;border-top:1px solid var(--line);padding:28px 0}
+.st:first-child{border-top:0;padding-top:4px}
+.stx h3{font-size:19px;margin:10px 0 6px}.stx p{margin:0;color:var(--muted)}
+.no{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-family:var(--serif);font-weight:600}
 .ph{width:170px;height:auto;display:block}
-@media (max-width:560px){.st{grid-template-columns:1fr}.ph{width:min(62%,200px);justify-self:center}}
+.intro-note{margin:28px 0 0;padding:16px 20px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted);font-size:15px;line-height:1.9}
+.intro-note b{color:var(--ink);font-family:var(--serif)}
+ul.places{margin:0;padding:0;list-style:none}ul.places li{border-top:1px solid var(--line);padding:14px 0}ul.places li:first-child{border-top:0;padding-top:0}
+ul.places b{font-family:var(--serif)}
+@media (max-width:560px){.st{grid-template-columns:1fr;gap:20px}.ph{width:min(62%,200px);justify-self:center}}
 </style>
 <script>if(location.hostname.endsWith('.github.io')){window.goatcounter={path:function(){return location.pathname}};var gcS=document.createElement('script');gcS.async=true;gcS.src='https://gc.zgo.at/count.js';gcS.setAttribute('data-goatcounter','https://lientien.goatcounter.com/count');document.head.appendChild(gcS)}</script>
 </head>
 <body>
 <div class="wrap">
 <nav class="top"><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">Inkday</a><span class="links"><a href="en.html">Overview</a><a href="iphone-en.html">iPhone one-tap</a><a href="install-en.html">Install</a></span></nav>
-<div style="padding:28px 0 6px"><h1 style="font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 10px">iPhone one-tap start:<br>make a home-screen button</h1>
-<p class="lead" style="font-size:17px;margin:0">Use the iPhone’s built-in Shortcuts app to make an app-like button. No more opening Inkday to find the button — one tap starts the timer. Takes about 2 minutes.</p></div>
-<p class="note" style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><b>Before you start</b>：The shortcut always opens Inkday in Safari. If you usually use the Inkday icon on your home screen, that’s a separate copy of your data, so the shortcut won’t show your records. First, connect the same Google account in “Settings → Data protection & sync” in both the home-screen Inkday and the Inkday Safari opens — then both will have the same records.</p>
-<section><h2>First, copy the link you need</h2><p style="margin:0" class="note">One button per link. For your first one, try “Start a pomodoro”.</p><div class="lk"><div><b>Start a pomodoro (focus)</b><span>Most used: one tap starts a focus timer</span><code>https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo</code></div><button class="cp" data-u="https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo">Copy</button></div><div class="lk"><div><b>Start a 10-minute meditation</b><span>You can change the number — med20 means 20 minutes</span><code>https://chuanchishi-cmyk.github.io/daily-practice/#go=med10</code></div><button class="cp" data-u="https://chuanchishi-cmyk.github.io/daily-practice/#go=med10">Copy</button></div><div class="lk"><div><b>Pause or resume</b><span>Pauses a running timer, resumes a paused one</span><code>https://chuanchishi-cmyk.github.io/daily-practice/#go=pause</code></div><button class="cp" data-u="https://chuanchishi-cmyk.github.io/daily-practice/#go=pause">Copy</button></div></section>
+<div class="hero" style="display:block;padding-bottom:0"><h1>iPhone one-tap start:<br>make a home-screen button</h1>
+<p class="lead" style="margin:0">Use the iPhone’s built-in Shortcuts app to make an app-like button. No more opening Inkday to find the button — one tap starts the timer. Takes about 2 minutes.</p></div>
+<p class="intro-note"><b>Before you start</b>：The shortcut always opens Inkday in Safari. If you usually use the Inkday icon on your home screen, that’s a separate copy of your data, so the shortcut won’t show your records. First, connect the same Google account in “Settings → Data protection & sync” in both the home-screen Inkday and the Inkday Safari opens — then both will have the same records.</p>
+<section><h2>First, copy the link you need</h2><p style="margin:0 0 12px" class="muted">One button per link. For your first one, try “Start a pomodoro”.</p><div class="lk"><div><b>Start a pomodoro (focus)</b><span>Most used: one tap starts a focus timer</span><code>https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo</code></div><button class="cp" data-u="https://chuanchishi-cmyk.github.io/daily-practice/#go=pomo">Copy</button></div><div class="lk"><div><b>Start a 10-minute meditation</b><span>You can change the number — med20 means 20 minutes</span><code>https://chuanchishi-cmyk.github.io/daily-practice/#go=med10</code></div><button class="cp" data-u="https://chuanchishi-cmyk.github.io/daily-practice/#go=med10">Copy</button></div><div class="lk"><div><b>Pause or resume</b><span>Pauses a running timer, resumes a paused one</span><code>https://chuanchishi-cmyk.github.io/daily-practice/#go=pause</code></div><button class="cp" data-u="https://chuanchishi-cmyk.github.io/daily-practice/#go=pause">Copy</button></div></section>
 <section><h2>Six steps</h2><ol class="sts"><li class="st"><div class="stx"><span class="no">1</span><h3>Open the Shortcuts app</h3><p>Find the blue-purple Shortcuts icon (two overlapping squares) on your home screen or in the App Library. If it isn’t there, search “Shortcuts” in the App Store — it’s free and made by Apple.</p></div><svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph"><rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/><rect x="22" y="52" width="32" height="32" rx="8" fill="#d9d4cc" stroke="none"/><rect x="64" y="52" width="32" height="32" rx="8" fill="#e2ddd5" stroke="none"/><rect x="106" y="52" width="32" height="32" rx="8" fill="#d5d9d2" stroke="none"/><rect x="148" y="52" width="32" height="32" rx="8" fill="#ddd6d0" stroke="none"/><rect x="22" y="102" width="32" height="32" rx="8" fill="#d9d4cc" stroke="none"/><rect x="64" y="102" width="32" height="32" rx="8" fill="#e2ddd5" stroke="none"/><rect x="106" y="102" width="32" height="32" rx="8" fill="#d5d9d2" stroke="none"/><rect x="148" y="102" width="32" height="32" rx="8" fill="#ddd6d0" stroke="none"/><rect x="22" y="152" width="32" height="32" rx="8" fill="#d9d4cc" stroke="none"/><rect x="106" y="152" width="32" height="32" rx="8" fill="#d5d9d2" stroke="none"/><rect x="148" y="152" width="32" height="32" rx="8" fill="#ddd6d0" stroke="none"/><rect x="22" y="202" width="32" height="32" rx="8" fill="#d9d4cc" stroke="none"/><rect x="64" y="202" width="32" height="32" rx="8" fill="#e2ddd5" stroke="none"/><rect x="106" y="202" width="32" height="32" rx="8" fill="#d5d9d2" stroke="none"/><rect x="148" y="202" width="32" height="32" rx="8" fill="#ddd6d0" stroke="none"/><rect x="64" y="152" width="32" height="32" rx="8" fill="#5b5bd6" stroke="none"/><rect x="70" y="158" width="20" height="20" rx="5" fill="#ff5f87" stroke="none"/><text x="80" y="196" font-size="9" font-weight="600" fill="#3b3631" text-anchor="middle" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Shortcuts</text><circle cx="80" cy="168" r="22" fill="none" stroke="#c2704f" stroke-width="3"/><circle cx="80" cy="168" r="29" fill="none" stroke="#c2704f" stroke-width="1.5" opacity=".45"/></svg></li><li class="st"><div class="stx"><span class="no">2</span><h3>Tap “+” at the top right</h3><p>In the Shortcuts tab (first at the bottom), tap “+” at the top right to create a shortcut.</p></div><svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph"><rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/><text x="20" y="60" font-size="15" font-weight="700" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">All Shortcuts</text><text x="176" y="60" font-size="20" font-weight="400" fill="#3b6fd6" text-anchor="middle" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">＋</text><rect x="20" y="80" width="76" height="54" rx="12" fill="#e8a0a0" stroke="none"/><rect x="104" y="80" width="76" height="54" rx="12" fill="#9fc4e8" stroke="none"/><rect x="20" y="144" width="76" height="54" rx="12" fill="#a8d3a8" stroke="none"/><rect x="104" y="144" width="76" height="54" rx="12" fill="#e8cf9a" stroke="none"/><circle cx="176" cy="55" r="15" fill="none" stroke="#c2704f" stroke-width="3"/><circle cx="176" cy="55" r="22" fill="none" stroke="#c2704f" stroke-width="1.5" opacity=".45"/></svg></li><li class="st"><div class="stx"><span class="no">3</span><h3>Add the “Open URLs” action</h3><p>Tap “Add Action”, type “URL” in the search box at the top, and tap “Open URLs” in the results.</p></div><svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph"><rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/><text x="20" y="58" font-size="13" font-weight="700" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">New Shortcut</text><rect x="20" y="76" width="160" height="36" rx="10" fill="#e7eefb" stroke="none"/><text x="100" y="99" font-size="12" font-weight="600" fill="#3b6fd6" text-anchor="middle" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">＋ Add Action</text><rect x="20" y="128" width="160" height="28" rx="9" fill="#ecebe7" stroke="none"/><text x="32" y="146" font-size="11" font-weight="400" fill="#6b645c" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">🔍 URL</text><rect x="20" y="166" width="160" height="34" rx="9" fill="#fff" stroke="#ddd8cf"/><text x="34" y="188" font-size="12" font-weight="600" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">🧭  Open URLs</text><rect x="20" y="206" width="160" height="34" rx="9" fill="#fff" stroke="#ddd8cf"/><text x="34" y="228" font-size="12" font-weight="400" fill="#6b645c" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">URL</text><rect x="16" y="162" width="168" height="42" rx="10" fill="none" stroke="#c2704f" stroke-width="2.5"/></svg></li><li class="st"><div class="stx"><span class="no">4</span><h3>Paste the link</h3><p>First tap “Copy” below (or in Inkday) to copy the link, then tap the blue “URL” and choose “Paste”.</p></div><svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph"><rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/><text x="20" y="58" font-size="13" font-weight="700" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">New Shortcut</text><rect x="20" y="76" width="160" height="44" rx="12" fill="#fff" stroke="#ddd8cf"/><text x="34" y="103" font-size="12" font-weight="600" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Open</text><rect x="76" y="89" width="44" height="20" rx="6" fill="#dce7fb" stroke="none"/><text x="98" y="103" font-size="11" font-weight="600" fill="#3b6fd6" text-anchor="middle" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">URL</text><rect x="60" y="128" width="70" height="26" rx="8" fill="#2b2622" stroke="none"/><text x="95" y="145" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Paste</text><rect x="72" y="85" width="52" height="28" rx="10" fill="none" stroke="#c2704f" stroke-width="2.5"/></svg></li><li class="st"><div class="stx"><span class="no">5</span><h3>Name it and tap “Done”</h3><p>Tap the name at the top, choose “Rename” and type something like “Start focus”. Then tap “Done” at the top right — your shortcut is ready.</p></div><svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph"><rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/><rect x="30" y="44" width="140" height="26" rx="9" fill="#ecebe7" stroke="none"/><text x="100" y="61" font-size="12" font-weight="700" fill="#3b3631" text-anchor="middle" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Open URLs ⌄</text><text x="178" y="61" font-size="11" font-weight="600" fill="#3b6fd6" text-anchor="end" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Done</text><rect x="40" y="76" width="120" height="92" rx="12" fill="#fff" stroke="#ddd8cf"/><text x="54" y="98" font-size="11" font-weight="600" fill="#3b6fd6" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Rename</text><text x="54" y="122" font-size="11" font-weight="400" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Choose Icon</text><text x="54" y="146" font-size="11" font-weight="400" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Add to Home Screen</text><rect x="42" y="80" width="108" height="28" rx="10" fill="none" stroke="#c2704f" stroke-width="2.5"/></svg></li><li class="st"><div class="stx"><span class="no">6</span><h3>Put it on your home screen</h3><p>In “All Shortcuts”, long-press your new shortcut, tap “Share”, then “Add to Home Screen”, and finally “Add” at the top right. A button appears on your home screen — one tap starts the timer.</p></div><svg viewBox="0 0 200 360" role="img" aria-hidden="true" class="ph"><rect x="4" y="4" width="192" height="352" rx="30" fill="#fbfaf7" stroke="#cfc8bd" stroke-width="2"/><rect x="72" y="14" width="56" height="14" rx="7" fill="#2b2622"/><rect x="20" y="60" width="104" height="54" rx="12" fill="#9fc4e8" stroke="none"/><text x="28" y="104" font-size="10" font-weight="600" fill="#fff" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Start focus</text><rect x="28" y="124" width="140" height="96" rx="12" fill="#fff" stroke="#ddd8cf"/><text x="42" y="146" font-size="11" font-weight="600" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Share</text><text x="42" y="170" font-size="11" font-weight="400" fill="#3b3631" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Details</text><text x="42" y="194" font-size="11" font-weight="400" fill="#c0392b" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Delete</text><rect x="20" y="236" width="160" height="70" rx="14" fill="#f3f2ef" stroke="none"/><text x="36" y="262" font-size="12" font-weight="700" fill="#3b6fd6" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">＋ Add to Home Screen</text><text x="36" y="288" font-size="11" font-weight="400" fill="#6b645c" text-anchor="start" font-family="-apple-system,PingFang TC,Noto Sans TC,sans-serif">Copy iCloud Link</text><rect x="22" y="242" width="156" height="32" rx="10" fill="none" stroke="#c2704f" stroke-width="2.5"/></svg></li></ol></section>
-<section><h2>You can also put it here</h2><ul style="margin:0;padding-left:20px">
+<section><h2>You can also put it here</h2><ul class="places">
 <li><b>Home-screen widget</b>: long-press an empty spot on the home screen → “Edit” at the top left → “Add Widget” → search “Shortcuts” → choose a size → “Add Widget”. One widget can hold several shortcuts.</li>
 <li><b>Siri</b>: just say “Hey Siri, start focus” (the name you gave the shortcut).</li>
 <li><b>Control Center</b> (iOS 18 and later): swipe down from the top right → “+” at the top left → “Add a Control” → search “Shortcuts” → choose your shortcut.</li>
@@ -118,8 +163,9 @@ ol.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 <details><summary>Turn on Do Not Disturb at the same time?</summary><p>In step 3, add another action, “Set Focus”, choose “Do Not Disturb” → “On”, and drag it above “Open URLs”.</p></details>
 <details><summary>Can it start a 20-minute pomodoro?</summary><p>The pomodoro length follows your Inkday settings; change it to 20 minutes under “Settings → Pomodoro” and the shortcut will start 20-minute sessions.</p></details>
 </section>
-<p style="text-align:center;margin-top:22px"><a class="cta" href="./">Open Inkday →</a></p>
-<footer>Inkday · <a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<span>v2026.12.31.6</span></footer>
+<section class="go"><a class="next" href="guide-en.html"><span class="nx"><small>Next</small><b>Guide</b><span>Where your data is kept and how to sync your phone and computer — it’s all here.</span></span><i aria-hidden="true">→</i></a>
+<p style="text-align:center;margin:40px 0 0"><a class="cta" href="./">Open Inkday →</a></p></section>
+<footer>Inkday · <a href="guide-en.html">Guide</a>・<a href="privacy.html">Privacy (Chinese)</a>・<a href="mailto:chuanchi.shi@dila.edu.tw">Contact the author</a>・<span>v2027.1.1.1</span></footer>
 </div>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.cp');if(!b)return;var u=b.dataset.u;function done(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('Long-press to select and copy:',u)})}else{prompt('Long-press to select and copy:',u)}});</script>
 </body>
